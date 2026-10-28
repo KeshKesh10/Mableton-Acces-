@@ -54,6 +54,20 @@ export const translations = {
     } satisfies Record<ServiceCategory, string>,
     cityResources: "Official City website",
     footerLabel: "An independent student project, made with care for our community.",
+    residentHelp: "A hand finding the right place",
+    aiComingSoon: "AI guide coming soon",
+    helperDescription:
+      "Tell us what you're looking for. For now, this simple guide searches the links on this page.",
+    helperInputLabel: "What do you need help finding?",
+    helperPlaceholder: "Try a short phrase, like “planning” or “city clerk”",
+    helperSubmit: "Find a place to start",
+    helperFootnote: "No AI is connected yet. Your search stays in this browser.",
+    helperResults: (count: number) =>
+      `I found ${count} ${count === 1 ? "possible starting point" : "possible starting points"} in the local directory below.`,
+    helperNoResults:
+      "I couldn't find a close match in this small directory. Try a shorter phrase or browse all the links below.",
+    skipToContent: "Skip to main content",
+    homeLabel: "home",
   },
   es: {
     brand: "Mableton Access",
@@ -110,6 +124,20 @@ export const translations = {
     } satisfies Record<ServiceCategory, string>,
     cityResources: "Sitio web oficial de la Ciudad",
     footerLabel: "Un proyecto estudiantil independiente, creado con cariño para la comunidad.",
+    residentHelp: "Le ayudamos a encontrar el camino",
+    aiComingSoon: "Guía con IA próximamente",
+    helperDescription:
+      "Cuéntenos qué busca. Por ahora, esta guía sencilla busca entre los enlaces de esta página.",
+    helperInputLabel: "¿Qué necesita encontrar?",
+    helperPlaceholder: "Pruebe una frase corta, como «planificación» o «secretaría»",
+    helperSubmit: "Encontrar por dónde empezar",
+    helperFootnote: "La IA aún no está conectada. Su búsqueda permanece en este navegador.",
+    helperResults: (count: number) =>
+      `Encontré ${count} ${count === 1 ? "posible punto de partida" : "posibles puntos de partida"} en el directorio.`,
+    helperNoResults:
+      "No encontré una coincidencia cercana en este directorio pequeño. Pruebe una frase más corta o explore los enlaces.",
+    skipToContent: "Saltar al contenido principal",
+    homeLabel: "inicio",
   },
   zh: {
     brand: "Mableton Access",
@@ -158,6 +186,17 @@ export const translations = {
     } satisfies Record<ServiceCategory, string>,
     cityResources: "市政府官方网站",
     footerLabel: "这是一个独立的学生项目，旨在服务本地社区。",
+    residentHelp: "帮您找到合适的信息",
+    aiComingSoon: "AI 指引即将推出",
+    helperDescription: "告诉我们您在寻找什么。目前，此简易指引会搜索本页中的链接。",
+    helperInputLabel: "您需要查找什么？",
+    helperPlaceholder: "试试简短词语，例如“规划”或“市书记官”",
+    helperSubmit: "查找起点",
+    helperFootnote: "AI 尚未接入。您的搜索仅在此浏览器中进行。",
+    helperResults: (count: number) => `我在下方目录中找到 ${count} 个可能的起点。`,
+    helperNoResults: "在这个小型目录中没有找到接近的结果。请尝试更短的词语，或浏览下方所有链接。",
+    skipToContent: "跳转到主要内容",
+    homeLabel: "首页",
   },
   vi: {
     brand: "Mableton Access",
@@ -206,6 +245,17 @@ export const translations = {
     } satisfies Record<ServiceCategory, string>,
     cityResources: "Trang web chính thức của Thành phố",
     footerLabel: "Dự án độc lập của sinh viên, được thực hiện vì cộng đồng địa phương.",
+    residentHelp: "Giúp bạn tìm đúng nơi",
+    aiComingSoon: "Hướng dẫn AI sắp ra mắt",
+    helperDescription: "Hãy cho chúng tôi biết bạn đang tìm gì. Hiện tại, hướng dẫn đơn giản này tìm kiếm các liên kết trên trang.",
+    helperInputLabel: "Bạn cần tìm thông tin gì?",
+    helperPlaceholder: "Thử một cụm từ ngắn như “quy hoạch” hoặc “thư ký thành phố”",
+    helperSubmit: "Tìm nơi để bắt đầu",
+    helperFootnote: "AI chưa được kết nối. Tìm kiếm chỉ diễn ra trong trình duyệt này.",
+    helperResults: (count: number) => `Tôi tìm thấy ${count} điểm bắt đầu có thể hữu ích trong danh mục bên dưới.`,
+    helperNoResults: "Tôi chưa tìm thấy kết quả phù hợp trong danh mục nhỏ này. Hãy thử cụm từ ngắn hơn hoặc xem tất cả liên kết bên dưới.",
+    skipToContent: "Chuyển đến nội dung chính",
+    homeLabel: "trang chủ",
   },
   ko: {
     brand: "Mableton Access",
@@ -254,6 +304,17 @@ export const translations = {
     } satisfies Record<ServiceCategory, string>,
     cityResources: "시 공식 웹사이트",
     footerLabel: "지역사회를 위해 만든 독립적인 학생 프로젝트입니다.",
+    residentHelp: "필요한 정보를 찾도록 도와드릴게요",
+    aiComingSoon: "AI 안내 기능 준비 중",
+    helperDescription: "찾으시는 내용을 알려 주세요. 현재 이 간단한 안내는 이 페이지의 링크를 검색합니다.",
+    helperInputLabel: "어떤 정보를 찾고 계신가요?",
+    helperPlaceholder: "“도시 계획” 또는 “시 서기실”처럼 짧게 입력해 보세요",
+    helperSubmit: "정보 찾기",
+    helperFootnote: "아직 AI가 연결되지 않았습니다. 검색은 이 브라우저에서만 진행됩니다.",
+    helperResults: (count: number) => `아래 목록에서 참고할 만한 시작점 ${count}개를 찾았습니다.`,
+    helperNoResults: "이 작은 목록에서 가까운 결과를 찾지 못했습니다. 짧은 검색어를 쓰거나 아래 링크를 둘러보세요.",
+    skipToContent: "본문으로 건너뛰기",
+    homeLabel: "홈",
   },
   pt: {
     brand: "Mableton Access",
@@ -303,6 +364,17 @@ export const translations = {
     } satisfies Record<ServiceCategory, string>,
     cityResources: "Site oficial da Cidade",
     footerLabel: "Um projeto estudantil independente, feito com carinho para a comunidade local.",
+    residentHelp: "Uma ajuda para encontrar o caminho",
+    aiComingSoon: "Guia com IA em breve",
+    helperDescription: "Conte o que você está procurando. Por enquanto, este guia simples busca nos links desta página.",
+    helperInputLabel: "O que você precisa encontrar?",
+    helperPlaceholder: "Experimente uma frase curta, como “planejamento” ou “secretaria municipal”",
+    helperSubmit: "Encontrar por onde começar",
+    helperFootnote: "A IA ainda não está conectada. Sua busca fica neste navegador.",
+    helperResults: (count: number) => `Encontrei ${count} ${count === 1 ? "possível ponto de partida" : "possíveis pontos de partida"} no diretório abaixo.`,
+    helperNoResults: "Não encontrei uma correspondência próxima neste diretório pequeno. Tente uma frase mais curta ou explore todos os links.",
+    skipToContent: "Pular para o conteúdo principal",
+    homeLabel: "início",
   },
 } satisfies Record<Language, Translation>;
 
@@ -311,4 +383,15 @@ type Translation = {
   brand: string;
   tagline: string;
   categoryNames: Record<ServiceCategory, string>;
+  residentHelp: string;
+  aiComingSoon: string;
+  helperDescription: string;
+  helperInputLabel: string;
+  helperPlaceholder: string;
+  helperSubmit: string;
+  helperFootnote: string;
+  helperResults: (count: number) => string;
+  helperNoResults: string;
+  skipToContent: string;
+  homeLabel: string;
 };

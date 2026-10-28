@@ -75,9 +75,32 @@ const services = servicesJson.map((service, index) => {
   return service;
 });
 
+function findServices(
+  query: string,
+  language: Language,
+  categoryNames: Record<ServiceCategory, string>,
+): Service[] {
+  const normalizedQuery = query.trim().toLocaleLowerCase(language);
+  if (!normalizedQuery) return services;
+
+  return services.filter((service) => {
+    const searchableText = [
+      service.name[language],
+      service.description[language],
+      service.agency[language],
+      categoryNames[service.category],
+    ]
+      .join(" ")
+      .toLocaleLowerCase(language);
+    return searchableText.includes(normalizedQuery);
+  });
+}
+
 function App() {
   const [language, setLanguage] = useState<Language>("en");
   const [query, setQuery] = useState("");
+  const [residentQuestion, setResidentQuestion] = useState("");
+  const [residentHelpMessage, setResidentHelpMessage] = useState("");
   const [category, setCategory] = useState<ServiceCategory | "all">("all");
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [textScale, setTextScale] = useState(100);
@@ -95,21 +118,31 @@ function App() {
   }, [language, textScale, t.brand, t.tagline]);
 
   const filteredServices = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase(language);
-    return services.filter((service) => {
-      const matchesCategory =
-        category === "all" || service.category === category;
-      const searchableText = [
-        service.name[language],
-        service.description[language],
-        service.agency[language],
-        t.categoryNames[service.category],
-      ]
-        .join(" ")
-        .toLocaleLowerCase(language);
-      return matchesCategory && searchableText.includes(normalizedQuery);
-    });
+    const results = findServices(query, language, t.categoryNames);
+    return category === "all"
+      ? results
+      : results.filter((service) => service.category === category);
   }, [category, language, query, t.categoryNames]);
+
+  function getResidentHelp(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const question = residentQuestion.trim();
+    if (!question) return;
+
+    const matches = findServices(question, language, t.categoryNames);
+    setQuery(question);
+    setCategory("all");
+    setSelectedService(null);
+    setResidentHelpMessage(
+      matches.length > 0
+        ? t.helperResults(matches.length)
+        : t.helperNoResults,
+    );
+    requestAnimationFrame(() => {
+      document.getElementById("directory-heading")?.scrollIntoView();
+      document.getElementById("service-search")?.focus({ preventScroll: true });
+    });
+  }
 
   function readDescription(service: Service) {
     setSpeechMessage("");
@@ -149,14 +182,14 @@ function App() {
       className={`app-shell${highContrast ? " high-contrast" : ""}`}
     >
       <a className="skip-link" href="#main-content">
-        {language === "en" ? "Skip to main content" : "Saltar al contenido principal"}
+        {t.skipToContent}
       </a>
       <header className="site-header">
         <div className="header-inner">
           <a
             className="brand"
             href="#top"
-            aria-label={`${t.brand} — ${language === "en" ? "home" : "inicio"}`}
+            aria-label={`${t.brand} — ${t.homeLabel}`}
             onClick={() => setSelectedService(null)}
           >
             <span className="brand-mark" aria-hidden="true">M</span>
@@ -192,6 +225,39 @@ function App() {
             <p className="hero-description">{t.introduction}</p>
             <p className="prototype-notice">{t.prototypeNotice}</p>
           </div>
+        </section>
+
+        <section className="resident-helper" aria-labelledby="resident-helper-heading">
+          <div className="helper-copy">
+            <div className="helper-heading-row">
+              <span className="helper-mark" aria-hidden="true">✦</span>
+              <h2 id="resident-helper-heading">{t.residentHelp}</h2>
+              <span className="ai-coming-soon">{t.aiComingSoon}</span>
+            </div>
+            <p>{t.helperDescription}</p>
+            <p className="helper-footnote">{t.helperFootnote}</p>
+          </div>
+          <form className="helper-form" onSubmit={getResidentHelp}>
+            <label htmlFor="resident-question">{t.helperInputLabel}</label>
+            <div className="helper-input-row">
+              <input
+                id="resident-question"
+                type="search"
+                value={residentQuestion}
+                onChange={(event) => setResidentQuestion(event.target.value)}
+                placeholder={t.helperPlaceholder}
+                required
+              />
+              <button type="submit" className="helper-submit">
+                {t.helperSubmit}<span aria-hidden="true">→</span>
+              </button>
+            </div>
+            {residentHelpMessage && (
+              <p className="helper-status" role="status" aria-live="polite">
+                {residentHelpMessage}
+              </p>
+            )}
+          </form>
         </section>
 
         <div className="content-layout">

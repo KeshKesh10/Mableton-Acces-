@@ -17,6 +17,7 @@ It does not itself answer service questions, verify eligibility or agency jurisd
 - Make a small selection of official resources searchable by name and description.
 - Let visitors filter five resource categories and open a clear detail view.
 - Present interface labels and draft resource descriptions in English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese.
+- Offer a resident-help prompt that currently searches the local directory and displays matching official links.
 - Offer speech playback using the device's browser speech engine and language voices when available.
 - Provide text-size controls, a high-contrast setting, visible focus, and keyboard access.
 - Send users to the original government source for authoritative, current information.
@@ -35,7 +36,11 @@ The prototype puts a few source links behind a consistent search and category in
 
 ## Technology and responsible data use
 
-React, TypeScript, Vite, CSS, and local JSON provide a small static application suitable for free static hosting, subject to provider terms and availability. No database, account system, API keys, analytics, AI answers, or user submissions are included. Content is curated as static records and changes require code review and redeployment.
+React, TypeScript, Vite, CSS, and local JSON provide a small static application suitable for free static hosting, subject to provider terms and availability. The resident-help prompt is a local directory search only: it does not use a language model, send the prompt to a server, or generate an answer. No database, account, API keys, analytics, or user submissions are included. Content is curated as static records and changes require code review and redeployment.
+
+### AI-ready direction (not connected in this prototype)
+
+The interface marks AI guidance as coming soon. The current prompt is usable as a transparent local search so residents can try the same starting workflow before AI is added. A future implementation should connect through a server-side component, keep provider credentials out of browser code, answer only from City-reviewed sources, link each recommendation to its source, say when the available information is insufficient, and avoid retaining personal resident questions. Human review is required for resident-facing translations and content. The static app remains useful if no AI service is configured or available.
 
 ## Expected benefits and evaluation
 
@@ -43,4 +48,4 @@ Expected outcomes to test include whether residents can locate a selected source
 
 ## MVP limitations and future work
 
-The content is link-only pending direct source review, all non-English text is draft translation, the record set is intentionally limited, and Web Speech availability varies by device and language. The language set is an inclusive starting point, not a ranking of Mableton's language communities. No city or resident validation has occurred. Future work should first verify services and agency roles, review translations with qualified speakers, conduct accessibility and resident testing, set a content owner and update schedule, and only then consider expanding the directory or languages.
+The content is link-only pending direct source review, all non-English text is draft translation, the record set is intentionally limited, and Web Speech availability varies by device and language. The AI guide is not connected; the prompt only searches the local directory. The language set is an inclusive starting point, not a ranking of Mableton's language communities. No city or resident validation has occurred. Future work should first verify services and agency roles, review translations with qualified speakers, conduct accessibility and resident testing, set a content owner and update schedule, and only then consider expanding the directory or adding a carefully bounded AI service.

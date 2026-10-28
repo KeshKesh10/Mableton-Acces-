@@ -7,6 +7,7 @@
 - A high-contrast mode with stronger foreground/background contrast.
 - Semantic header, main, navigation-like controls, sections, headings, lists, and footer.
 - Associated labels for search and category controls; accessible names for text-size controls.
+- A labeled resident-help search prompt with keyboard operation and a polite status announcement when local directory matches are found.
 - Keyboard-operable native inputs, buttons, selects, and links, plus a skip-to-main-content link.
 - A visible `:focus-visible` outline.
 - Text alternatives for the meaning of controls and result-count / status announcements.

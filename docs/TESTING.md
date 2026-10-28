@@ -12,6 +12,7 @@ Date: **October 28, 2026**
 | Service details open | Pass | Opened a resource detail and confirmed its source link target. |
 | Language switching works | Pass with limitation | Browser-checked English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese. For each, the document `lang` changed correctly and searching a localized resource title returned a match. Translation quality still requires qualified review. |
 | Localized service details | Pass with limitation | Opened the City Clerk resource in Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese; titles, agency labels, and back-navigation were displayed. Translation quality still requires qualified review. |
+| Resident-help prompt | Pass with limitation | Browser-checked “planning” returning the local comprehensive-plan link and “emergency” showing clear no-match guidance. It only filters local directory data; it is not connected to AI and does not send queries to a server. |
 | Text-to-speech works where supported | Not tested | Uses browser SpeechSynthesis and matching installed voices; runtime voice availability was not tested. |
 | Font-size controls work | Pass | Increased from 100% to 105%; document root font size changed from 16 px to 16.8 px in the browser. |
 | High-contrast mode works | Pass with limitation | Enabled the high-contrast class via the interface. Color contrast has not been systematically measured. |
@@ -27,6 +28,7 @@ Date: **October 28, 2026**
 
 - [ ] Start the dev server and confirm page load with no console errors.
 - [x] Search localized resource titles in each of the six supported languages; each returned the matching card in the browser.
+- [x] Submit “planning” and confirm a local match; submit “emergency” and confirm no-match guidance. The implementation uses local data only and makes no AI/server request.
 - [ ] Have qualified reviewers assess the quality and cultural suitability of translations.
 - [ ] Select each category and verify the result set; verify the empty-results message.
 - [ ] Open each resource detail, use back navigation, and open the correct source in a new tab.

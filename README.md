@@ -18,10 +18,11 @@ Residents can have trouble finding a useful starting point among government page
 - Client-side search and category filtering across five official resource links.
 - English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese interface and resource summaries.
 - A resource details view with agency attribution, usage instructions, and source link.
+- A resident-help prompt that searches local resource links; the AI guide is labeled as coming soon and is not connected.
 - Browser text-to-speech when a matching device voice is available.
 - Adjustable text size, high-contrast mode, visible keyboard focus, and skip navigation.
 - A visible student-prototype disclaimer and source-verification notice.
-- No account, resident data collection, database, or AI service.
+- No account, resident data collection, database, external AI service, or API key.
 
 ## Technology
 
