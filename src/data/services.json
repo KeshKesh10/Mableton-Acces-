@@ -1,0 +1,202 @@
+[
+  {
+    "id": "city-website",
+    "category": "government",
+    "name": {
+      "en": "City of Mableton website",
+      "es": "Sitio web de la Ciudad de Mableton",
+      "zh": "Mableton 市官方网站",
+      "vi": "Trang web của Thành phố Mableton",
+      "ko": "Mableton 시 웹사이트",
+      "pt": "Site da Cidade de Mableton"
+    },
+    "description": {
+      "en": "Open the official city website to look for current government information. This prototype does not reproduce or verify the page's contents.",
+      "es": "Visite el sitio web oficial de la ciudad para buscar información gubernamental vigente. Este prototipo no reproduce ni verifica el contenido de esa página.",
+      "zh": "访问市政府官方网站，查找最新的政府信息。本原型不复制或核实该网页的内容。",
+      "vi": "Truy cập trang web chính thức của Thành phố để tìm thông tin hiện hành. Dự án mẫu này không sao chép hoặc xác minh nội dung trang.",
+      "ko": "최신 시 정보를 보려면 시 공식 웹사이트를 방문하세요. 이 프로토타입은 해당 페이지의 내용을 복사하거나 확인하지 않습니다.",
+      "pt": "Acesse o site oficial da Cidade para buscar informações atuais. Este protótipo não reproduz nem verifica o conteúdo da página."
+    },
+    "agency": {
+      "en": "City of Mableton",
+      "es": "Ciudad de Mableton",
+      "zh": "Mableton 市",
+      "vi": "Thành phố Mableton",
+      "ko": "Mableton 시",
+      "pt": "Cidade de Mableton"
+    },
+    "instructions": {
+      "en": "Select the official source link and confirm current information on the city website.",
+      "es": "Seleccione el enlace oficial y confirme la información vigente en el sitio web de la ciudad.",
+      "zh": "打开官方来源链接，并在市政府网站上确认最新信息。",
+      "vi": "Chọn liên kết nguồn chính thức và xác nhận thông tin mới nhất trên trang web của Thành phố.",
+      "ko": "공식 출처 링크를 선택하고 시 웹사이트에서 최신 정보를 확인하세요.",
+      "pt": "Acesse o link da fonte oficial e confirme as informações atuais no site da Cidade."
+    },
+    "sourceName": "City of Mableton",
+    "sourceUrl": "https://www.mableton.gov/",
+    "checkedAt": "2026-10-28",
+    "verificationStatus": "link-only"
+  },
+  {
+    "id": "resident-resource-guide",
+    "category": "resident-resources",
+    "name": {
+      "en": "Resident Resource Guide",
+      "es": "Guía de recursos para residentes",
+      "zh": "居民资源指南",
+      "vi": "Cẩm nang tài nguyên dành cho cư dân",
+      "ko": "주민 자료 안내서",
+      "pt": "Guia de Recursos para Moradores"
+    },
+    "description": {
+      "en": "Open the city's Resident Resource Guide. Its specific listings could not be reviewed for this prototype.",
+      "es": "Consulte la Guía de recursos para residentes de la ciudad. No fue posible revisar sus listados específicos para este prototipo.",
+      "zh": "打开市政府居民资源指南。本原型无法查看其中的具体内容。",
+      "vi": "Mở Cẩm nang tài nguyên dành cho cư dân của Thành phố. Dự án mẫu này chưa thể xem các mục cụ thể trong tài liệu.",
+      "ko": "시 주민 자료 안내서를 확인하세요. 이 프로토타입에서는 안내서의 구체적인 내용을 검토하지 못했습니다.",
+      "pt": "Acesse o Guia de Recursos para Moradores da Cidade. Este protótipo não conseguiu analisar as informações específicas do guia."
+    },
+    "agency": {
+      "en": "City of Mableton",
+      "es": "Ciudad de Mableton",
+      "zh": "Mableton 市",
+      "vi": "Thành phố Mableton",
+      "ko": "Mableton 시",
+      "pt": "Cidade de Mableton"
+    },
+    "instructions": {
+      "en": "Use the official source link to view the guide and verify details directly with the responsible organization.",
+      "es": "Use el enlace oficial para consultar la guía y verificar los detalles directamente con la organización responsable.",
+      "zh": "使用官方来源链接查看指南，并直接向负责机构核实详情。",
+      "vi": "Dùng liên kết nguồn chính thức để xem cẩm nang và xác minh thông tin trực tiếp với cơ quan phụ trách.",
+      "ko": "공식 출처 링크에서 안내서를 확인하고 담당 기관에 세부 내용을 직접 문의하세요.",
+      "pt": "Use o link oficial para consultar o guia e confirmar os detalhes diretamente com a organização responsável."
+    },
+    "sourceName": "Mableton Resident Resource Guide",
+    "sourceUrl": "https://www.mableton.gov/1212/Resident-Resource-Guide",
+    "checkedAt": "2026-10-28",
+    "verificationStatus": "link-only"
+  },
+  {
+    "id": "comprehensive-plan",
+    "category": "planning",
+    "name": {
+      "en": "Mableton 2045 Comprehensive Plan",
+      "es": "Plan integral de Mableton 2045",
+      "zh": "Mableton 2045 综合规划",
+      "vi": "Quy hoạch tổng thể Mableton 2045",
+      "ko": "Mableton 2045 종합 계획",
+      "pt": "Plano Abrangente de Mableton 2045"
+    },
+    "description": {
+      "en": "Open the official Mableton 2045 Comprehensive Plan page. This prototype does not summarize or verify the plan's contents.",
+      "es": "Consulte la página oficial del Plan integral de Mableton 2045. Este prototipo no resume ni verifica el contenido del plan.",
+      "zh": "访问 Mableton 2045 综合规划官方网站。本原型不概述或核实规划内容。",
+      "vi": "Mở trang chính thức về Quy hoạch tổng thể Mableton 2045. Dự án mẫu này không tóm tắt hoặc xác minh nội dung quy hoạch.",
+      "ko": "Mableton 2045 종합 계획 공식 페이지를 확인하세요. 이 프로토타입은 계획 내용을 요약하거나 확인하지 않습니다.",
+      "pt": "Acesse a página oficial do Plano Abrangente de Mableton 2045. Este protótipo não resume nem verifica o conteúdo do plano."
+    },
+    "agency": {
+      "en": "City of Mableton",
+      "es": "Ciudad de Mableton",
+      "zh": "Mableton 市",
+      "vi": "Thành phố Mableton",
+      "ko": "Mableton 시",
+      "pt": "Cidade de Mableton"
+    },
+    "instructions": {
+      "en": "Select the official source link and consult the city page for current documents and details.",
+      "es": "Seleccione el enlace oficial y consulte la página de la ciudad para ver documentos y detalles vigentes.",
+      "zh": "打开官方来源链接，在市政府网页上查看最新文件和详情。",
+      "vi": "Chọn liên kết nguồn chính thức và xem các tài liệu, thông tin hiện hành trên trang của Thành phố.",
+      "ko": "공식 출처 링크를 선택하고 시 웹사이트에서 최신 문서와 세부 정보를 확인하세요.",
+      "pt": "Acesse o link oficial para consultar os documentos e detalhes atuais no site da Cidade."
+    },
+    "sourceName": "Mableton 2045 Comprehensive Plan",
+    "sourceUrl": "https://www.mableton.gov/1274/Mableton-2045-Comprehensive-Plan",
+    "checkedAt": "2026-10-28",
+    "verificationStatus": "link-only"
+  },
+  {
+    "id": "city-clerk",
+    "category": "city-clerk",
+    "name": {
+      "en": "Office of the City Clerk",
+      "es": "Oficina de la Secretaría Municipal",
+      "zh": "市书记官办公室",
+      "vi": "Văn phòng Thư ký Thành phố",
+      "ko": "시 서기실",
+      "pt": "Secretaria Municipal"
+    },
+    "description": {
+      "en": "Open the official Office of the City Clerk page to review information published by the city. Individual duties and procedures have not been verified here.",
+      "es": "Consulte la página oficial de la Oficina de la Secretaría Municipal para revisar la información publicada por la ciudad. Aquí no se han verificado funciones ni procedimientos específicos.",
+      "zh": "访问市书记官办公室官方页面，查看市政府发布的信息。本原型未核实其具体职责或办事流程。",
+      "vi": "Mở trang chính thức của Văn phòng Thư ký Thành phố để xem thông tin do Thành phố đăng tải. Dự án này chưa xác minh nhiệm vụ hoặc thủ tục cụ thể.",
+      "ko": "시 서기실 공식 페이지에서 시가 게시한 정보를 확인하세요. 이곳에서는 구체적인 업무나 절차를 확인하지 않았습니다.",
+      "pt": "Acesse a página oficial da Secretaria Municipal para consultar as informações publicadas pela Cidade. As funções e os procedimentos específicos não foram verificados aqui."
+    },
+    "agency": {
+      "en": "City of Mableton",
+      "es": "Ciudad de Mableton",
+      "zh": "Mableton 市",
+      "vi": "Thành phố Mableton",
+      "ko": "Mableton 시",
+      "pt": "Cidade de Mableton"
+    },
+    "instructions": {
+      "en": "Use the official source link and confirm any requirements or procedures on the city website.",
+      "es": "Use el enlace oficial y confirme los requisitos o procedimientos en el sitio web de la ciudad.",
+      "zh": "使用官方来源链接，并在市政府网站上确认要求或流程。",
+      "vi": "Dùng liên kết nguồn chính thức và xác nhận các yêu cầu hoặc thủ tục trên trang web của Thành phố.",
+      "ko": "공식 출처 링크를 사용하고 시 웹사이트에서 요구 사항이나 절차를 확인하세요.",
+      "pt": "Use o link oficial e confirme os requisitos ou procedimentos no site da Cidade."
+    },
+    "sourceName": "Office of the City Clerk",
+    "sourceUrl": "https://www.mableton.gov/1194/Office-of-the-City-Clerk",
+    "checkedAt": "2026-10-28",
+    "verificationStatus": "link-only"
+  },
+  {
+    "id": "public-meeting-record",
+    "category": "public-participation",
+    "name": {
+      "en": "January 24, 2024 special meeting materials",
+      "es": "Materiales de la reunión especial del 24 de enero de 2024",
+      "zh": "2024 年 1 月 24 日特别会议资料",
+      "vi": "Tài liệu cuộc họp đặc biệt ngày 24 tháng 1 năm 2024",
+      "ko": "2024년 1월 24일 특별 회의 자료",
+      "pt": "Materiais da reunião especial de 24 de janeiro de 2024"
+    },
+    "description": {
+      "en": "Open the publicly provided agenda and supporting documents for a Mableton special meeting. The document is historical and is not a current meeting notice.",
+      "es": "Consulte la agenda y los documentos públicos proporcionados para una reunión especial de Mableton. El documento es histórico y no es un aviso de una reunión actual.",
+      "zh": "查看提供的 Mableton 特别会议公开议程和相关文件。该文件为历史资料，并非当前会议通知。",
+      "vi": "Xem chương trình nghị sự và tài liệu công khai được cung cấp cho cuộc họp đặc biệt của Mableton. Đây là tài liệu lịch sử, không phải thông báo cuộc họp hiện tại.",
+      "ko": "제공된 Mableton 특별 회의의 공개 안건과 관련 문서를 확인하세요. 이 문서는 과거 자료이며 현재 회의 공지가 아닙니다.",
+      "pt": "Consulte a agenda pública e os documentos fornecidos para uma reunião especial de Mableton. O documento é histórico e não é um aviso de reunião atual."
+    },
+    "agency": {
+      "en": "City of Mableton",
+      "es": "Ciudad de Mableton",
+      "zh": "Mableton 市",
+      "vi": "Thành phố Mableton",
+      "ko": "Mableton 시",
+      "pt": "Cidade de Mableton"
+    },
+    "instructions": {
+      "en": "Open the PDF source. For current meetings or participation instructions, confirm details using the official city website.",
+      "es": "Abra el PDF de la fuente. Para reuniones actuales o instrucciones de participación, confirme los detalles en el sitio web oficial de la ciudad.",
+      "zh": "打开来源 PDF。如需了解当前会议或参与方式，请在市政府官方网站确认详情。",
+      "vi": "Mở tệp PDF nguồn. Để biết về các cuộc họp hiện tại hoặc cách tham gia, hãy xác nhận thông tin trên trang web chính thức của Thành phố.",
+      "ko": "출처 PDF를 여세요. 현재 회의나 참여 방법은 시 공식 웹사이트에서 확인하세요.",
+      "pt": "Abra o PDF da fonte. Para obter informações sobre reuniões atuais ou participação, confirme os detalhes no site oficial da Cidade."
+    },
+    "sourceName": "Mableton special meeting agenda and documents (January 24, 2024)",
+    "sourceUrl": "https://www.mableton.org/wp-content/uploads/2024/01/01.24.24-AGENDA-with-docs-Mableton-Special-Meeting.pdf",
+    "checkedAt": "2026-10-28",
+    "verificationStatus": "link-only"
+  }
+]
