@@ -7,17 +7,17 @@
 
 ### Problem
 
-As one of Georgia's newest cities, Mableton faces the challenge of making government services, public information, and community resources accessible to its diverse population. Residents who face language barriers, disabilities, limited digital literacy, or difficulty navigating government websites may struggle to locate and understand essential city services. Project materials describe translation, disability accommodations, technology access, and inclusive engagement as relevant planning considerations. Some services may also be administered by Cobb County rather than the City, which can make it difficult for residents to identify the correct agency.
+As one of Georgia's newest cities, Mableton is working to make public information and resources easier to reach. A resident may not know which page to open, which agency to ask, or how to find information in a usable format. Language, disability, and digital-literacy barriers can add to that effort. Some responsibilities may also sit with Cobb County rather than the City.
 
-These are the problem areas the team intends to address, not claims about every resident's experience. The prototype has not yet been tested with residents and does not report survey findings or measured impact.
+These are the issues our project is designed around. They are not a claim that every resident has the same experience. We have not tested the prototype with residents or measured its impact.
 
 ### Evidence and limits
 
-The public resources supplied for this project include the City of Mableton website, its Resident Resource Guide, the Mableton 2045 Comprehensive Plan, the Office of the City Clerk page, and a special-meeting agenda packet. From the development environment, the four `mableton.gov` pages returned HTTP 403 on October 28, 2026. The PDF URL was reachable, but its text could not be extracted. The team therefore does not claim independent verification of service details or planning findings in this build. Before a pilot, city staff should review each source and the problem evidence; the source access limitation is recorded in [DATA_SOURCES.md](./DATA_SOURCES.md).
+We started with five public links provided for the project: the City website, Resident Resource Guide, 2045 Comprehensive Plan, City Clerk page, and a 2024 meeting packet. On October 28, 2026, the four `mableton.gov` pages returned HTTP 403 from our development environment. We could open the PDF URL, but could not extract its text. The current build therefore does not claim that we verified service procedures or the plan's findings. The source limitation is documented in [DATA_SOURCES.md](./DATA_SOURCES.md).
 
 ### Residents and proposed solution
 
-Mableton Access is a mobile-friendly, no-cost-to-use starting point for five official resource links. It is intended for residents seeking government information, including people who prefer Spanish, Simplified Chinese, Vietnamese, Korean, or Portuguese, use assistive technology, benefit from larger text, or want simpler navigation. It complements existing city resources; it is not an official City service, an emergency reporting system, or a replacement for government staff.
+Mableton Access puts those five links in a searchable, mobile-friendly directory. Residents can browse by topic, choose from six interface languages, adjust text size or contrast, and open the original page. The site complements existing City resources. It is a student prototype, not an official City service or an emergency reporting system.
 
 ### Main features
 
@@ -47,7 +47,7 @@ The adoption path is a limited city-reviewed pilot, resident usability/accessibi
 
 ### Civic impact and judging
 
-The intended civic benefit is a shorter, clearer route from a resident's question to a relevant official web page. The directory can reduce the need to know a page title in advance by providing search, topic filters, plain-language summaries, and six language options. It does not answer service questions or guarantee that source websites are translated or accessible. No outcome has been measured, so impact should be evaluated through resident task-completion testing and feedback. The project addresses the judging categories as design goals: civic impact through access; working prototype through directory interactions; equity through language and accessibility features; responsible data use through static public links and no collection; feasibility through a simple static architecture; and communication through the demo and public documentation.
+We hope the directory makes it easier to reach a useful official page without knowing its exact title. We have not measured that yet. A pilot could test whether residents can find assigned information, which searches fail, and whether the language and accessibility options help. The prototype addresses the judging categories through its directory, multilingual interface, accessibility controls, public-source links, no-data-collection design, and low-cost static hosting. Those are features and goals, not measured results.
 
 ### Sources
 

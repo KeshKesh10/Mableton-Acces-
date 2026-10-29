@@ -2,15 +2,15 @@
 
 ## Overview
 
-Mableton Access is a free, responsive web prototype that helps residents find a starting point among selected public Mableton resources. It complements rather than replaces the official city website. It is a student project, not an official City of Mableton service or an emergency reporting system.
+We built Mableton Access as a small, responsive directory of public Mableton links. Residents can search by word, browse by topic, and open the original source. It is a student project, not a City service or an emergency reporting system.
 
-Because the official website pages could not be reviewed from the development environment, the current MVP provides five source links with explicit link-only descriptions. It does not claim to contain verified instructions for individual city services. City staff and qualified language reviewers should verify and approve content before any public pilot.
+We could not review the City pages from our development environment, so the five current entries are starting points only. They are not verified instructions for city services. City staff should confirm the pages and details before a pilot, and qualified reviewers should check the translations.
 
 ## What problem it solves
 
-The app solves a limited wayfinding problem: public information may be spread across pages, and a resident may not know which page to open first. Instead of asking residents to navigate a list of unrelated URLs, it brings five supplied official links into one place where people can search, browse by topic, read a brief description, and continue to the source. Six language options, text-size and contrast controls, keyboard navigation, and optional speech give residents different ways to use that directory.
+The app addresses a practical question: “Where should I start?” It puts five supplied links in one place, lets residents search or browse by topic, and gives a short explanation before sending them to the source. English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese are available in the interface and resource summaries. Residents can also adjust text size, switch contrast, use a keyboard, or listen to a description when their device supports it.
 
-It does not itself answer service questions, verify eligibility or agency jurisdiction, translate the linked City websites, or guarantee successful access to an external page. It reduces one navigation step and makes the handoff clearer; it cannot replace City confirmation or direct service delivery.
+The directory cannot answer service questions, decide whether the City or County is responsible, or translate the linked pages. It makes a starting point easier to find; residents still need to confirm current details with the source.
 
 ## Objectives and features
 
@@ -32,15 +32,15 @@ It does not itself answer service questions, verify eligibility or agency jurisd
 
 ## Why this may improve access
 
-The prototype puts a few source links behind a consistent search and category interface, with larger text, language switching, and an accessible path to the original. It does not assert that city information is absent from existing channels or that the prototype improves outcomes before evaluation. Its value should be tested with residents and city staff.
+The app gives residents one consistent way to search a handful of links instead of needing to know a page title first. Whether that makes tasks easier is something we still need to test with residents and City staff.
 
 ## Technology and responsible data use
 
-React, TypeScript, Vite, CSS, and local JSON provide a small static application suitable for free static hosting, subject to provider terms and availability. The resident-help prompt is a local directory search only: it does not use a language model, send the prompt to a server, or generate an answer. No database, account, API keys, analytics, or user submissions are included. Content is curated as static records and changes require code review and redeployment.
+The app uses React, TypeScript, Vite, CSS, and a local JSON file. The resident-help box currently searches that same file. It does not send questions anywhere or generate answers. There is no database, account, analytics, or AI service. Updating the links means changing the data file and deploying the site again.
 
 ### AI-ready direction (not connected in this prototype)
 
-The interface marks AI guidance as coming soon. The current prompt is usable as a transparent local search so residents can try the same starting workflow before AI is added. A future implementation should connect through a server-side component, keep provider credentials out of browser code, answer only from City-reviewed sources, link each recommendation to its source, say when the available information is insufficient, and avoid retaining personal resident questions. Human review is required for resident-facing translations and content. The static app remains useful if no AI service is configured or available.
+We may add an AI guide later. For now, the box is a local search and the page says so. If we add AI, it should use City-reviewed information, show links for its suggestions, be clear when it cannot answer, and keep credentials out of the browser. The app should still work if the AI service is unavailable. Any resident-facing answers and translations need human review.
 
 ## Expected benefits and evaluation
 
@@ -48,4 +48,4 @@ Expected outcomes to test include whether residents can locate a selected source
 
 ## MVP limitations and future work
 
-The content is link-only pending direct source review, all non-English text is draft translation, the record set is intentionally limited, and Web Speech availability varies by device and language. The AI guide is not connected; the prompt only searches the local directory. The language set is an inclusive starting point, not a ranking of Mableton's language communities. No city or resident validation has occurred. Future work should first verify services and agency roles, review translations with qualified speakers, conduct accessibility and resident testing, set a content owner and update schedule, and only then consider expanding the directory or adding a carefully bounded AI service.
+The links still need City review, and all non-English text is draft translation. The AI is not connected; the prompt only searches the directory. We have not tested the app with residents or the City. Before expanding it, we need to verify the entries, review translations with fluent speakers, test accessibility, and decide who will keep the information current.
