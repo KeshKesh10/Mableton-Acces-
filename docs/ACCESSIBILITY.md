@@ -2,13 +2,15 @@
 
 ## Implemented in the prototype
 
-- English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese labels and draft resource summaries, switchable through a labeled language selector.
+- English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese labels and draft department summaries, switchable through a labeled language selector.
 - Text-size buttons that adjust the application text from 85% to 140%.
 - A high-contrast mode with stronger foreground/background contrast.
-- Semantic header, main, navigation-like controls, sections, headings, lists, and footer.
+- A labeled tab list for switching among services, departments, and meetings/documents without navigating through one long list. Left/right arrow keys and Home/End move between tabs.
+- Semantic header, main, tabs and tab panel, sections, headings, lists, and footer.
 - Associated labels for search and category controls; accessible names for text-size controls.
 - A labeled resident-help search prompt with keyboard operation and a polite status announcement when local directory matches are found.
 - Keyboard-operable native inputs, buttons, selects, and links, plus a skip-to-main-content link.
+- Department search across translated department names and summaries; live City calendar, agenda, and archive links.
 - A visible `:focus-visible` outline.
 - Text alternatives for the meaning of controls and result-count / status announcements.
 - Optional browser speech output for the selected resource description in the selected language. A language-matched installed voice is required; the page displays a fallback message if speech or a matching voice is unavailable.

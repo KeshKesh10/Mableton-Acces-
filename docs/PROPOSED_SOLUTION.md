@@ -2,21 +2,23 @@
 
 ## Overview
 
-We built Mableton Access as a small, responsive directory of public Mableton links. Residents can search by word, browse by topic, and open the original source. It is a student project, not a City service or an emergency reporting system.
+Mableton Access gives residents three direct ways into City information: find a service, browse City departments, or open the City's current calendar and document pages. Short department summaries use plain language and are translated into six prototype languages. Each department links to its official City page so residents can confirm current details.
 
-We could not review the City pages from our development environment, so the five current entries are starting points only. They are not verified instructions for city services. City staff should confirm the pages and details before a pilot, and qualified reviewers should check the translations.
+The project is an independent student prototype, not a City service or an emergency reporting system. The summaries are a guide to where to start, not complete service instructions.
 
 ## What problem it solves
 
-The app addresses a practical question: “Where should I start?” It puts five supplied links in one place, lets residents search or browse by topic, and gives a short explanation before sending them to the source. English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese are available in the interface and resource summaries. Residents can also adjust text size, switch contrast, use a keyboard, or listen to a description when their device supports it.
+The app addresses a practical question: “Where should I start?” Separate top-level views let residents search a small set of supplied resources, browse summaries of 11 City departments, or go straight to live official calendar and document pages. The interface and department summaries are available in English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese. Residents can also adjust text size, switch contrast, use a keyboard, or listen to a description when their device supports it.
 
-The directory cannot answer service questions, decide whether the City or County is responsible, or translate the linked pages. It makes a starting point easier to find; residents still need to confirm current details with the source.
+The directory cannot answer individual service questions, decide whether the City or County is responsible, or translate the linked City pages. Department translations are drafts and the app does not cache or reproduce current agendas, event dates, or archive files. Residents still need to confirm current details with the official source.
 
 ## Objectives and features
 
+- Offer distinct navigation for service search, department browsing, and current City updates.
 - Make a small selection of official resources searchable by name and description.
-- Let visitors filter five resource categories and open a clear detail view.
-- Present interface labels and draft resource descriptions in English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese.
+- Summarize the responsibilities of 11 City departments and link each summary to its official page.
+- Link to the live City Calendar, Agenda Center, and Archive Center instead of maintaining potentially stale event listings.
+- Present interface labels and draft department summaries in English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese.
 - Offer a resident-help prompt that currently searches the local directory and displays matching official links.
 - Offer speech playback using the device's browser speech engine and language voices when available.
 - Provide text-size controls, a high-contrast setting, visible focus, and keyboard access.
@@ -24,19 +26,19 @@ The directory cannot answer service questions, decide whether the City or County
 
 ## Resident journey
 
-1. A resident opens the prototype and sees its student-project disclaimer and source-review notice.
-2. They search for a word or select a resource category.
-3. They open a result to see its source title, agency attribution, and guidance to verify current details.
-4. They may change languages, increase text size, enable high contrast, or request speech playback.
-5. They follow the external link and confirm information with the official source.
+1. A resident opens the prototype and sees its student-project disclaimer and language control.
+2. They choose a top-level path: find a service, browse departments, or view meetings and documents.
+3. They search resources or departments, or open a live City calendar/document page.
+4. They may change languages, increase text size, enable high contrast, or request speech playback where available.
+5. They confirm detailed or current information with the official source.
 
 ## Why this may improve access
 
-The app gives residents one consistent way to search a handful of links instead of needing to know a page title first. Whether that makes tasks easier is something we still need to test with residents and City staff.
+The app gives residents a small set of plain-language paths without requiring them to know a department or page title first. Whether these choices and translations make tasks easier is something we still need to test with residents and City staff.
 
 ## Technology and responsible data use
 
-The app uses React, TypeScript, Vite, CSS, and a local JSON file. The resident-help box currently searches that same file. It does not send questions anywhere or generate answers. There is no database, account, analytics, or AI service. Updating the links means changing the data file and deploying the site again.
+The app uses React, TypeScript, Vite, CSS, and local JSON data. The resident-help box currently searches the local resource directory; it does not send questions anywhere or generate answers. There is no database, account, analytics, or AI service. Department summaries are static and must be reviewed and redeployed when they change. Calendar, agenda, and document links open the live official pages.
 
 ### AI-ready direction (not connected in this prototype)
 
@@ -48,4 +50,4 @@ Expected outcomes to test include whether residents can locate a selected source
 
 ## MVP limitations and future work
 
-The links still need City review, and all non-English text is draft translation. The AI is not connected; the prompt only searches the directory. We have not tested the app with residents or the City. Before expanding it, we need to verify the entries, review translations with fluent speakers, test accessibility, and decide who will keep the information current.
+The City should review the department summaries and links, and qualified reviewers should check all non-English text. The AI is not connected; the prompt only searches the local resource directory. We have not tested the app with residents or the City. Before expanding it, we need resident testing, accessibility review, and a clear owner and schedule for checking the static department information.

@@ -18,7 +18,7 @@ The solution must be practical for residents to use independently and realistic 
 
 The supplied public-source list includes the City of Mableton website and Resident Resource Guide, the Mableton 2045 Comprehensive Plan, the Office of the City Clerk page, and a January 24, 2024 special-meeting packet. These sources identify official starting points for city information, resident resources, planning material, city clerk information, and a public meeting record.
 
-**Source-access limitation:** On October 28, 2026, the four cited `mableton.gov` web pages responded with HTTP 403 to requests from the development environment. The special-meeting PDF URL was reachable, but its text was not extractable using available tools. This prototype therefore does not claim to have confirmed specific needs or service procedures from the documents. The statement above that planning materials identify particular considerations is part of the project brief supplied by the team and must be checked against the source documents before it is treated as independently verified evidence.
+**Source-access limitation:** On October 28, 2026, direct requests from the development environment to the four initially supplied `mableton.gov` pages returned HTTP 403. On October 29, the official Departments page and the current Calendar, Agenda Center, and Archive Center were reviewed through a browser research tool. Department summaries use the City's department descriptions, but do not reproduce detailed procedures. The special-meeting PDF URL was reachable, but its text was not extractable using available tools. The statement above that planning materials identify particular considerations is part of the project brief supplied by the team and must be checked against the source documents before it is treated as independently verified evidence.
 
 ## Residents and barriers
 
@@ -32,9 +32,11 @@ If people cannot find a reliable source or identify the responsible government o
 
 ## What Mableton Access is designed to solve
 
-The app addresses a narrow information-navigation problem: a resident may know they need city information but not know which official page is a useful place to begin. Mableton Access gathers five supplied public links in one searchable directory, groups them by topic, explains what each link points to in plain language, and lets residents choose among six interface languages. Text scaling, contrast, keyboard support, and optional speech provide additional ways to use that starting point.
+The app addresses a narrow information-navigation problem: a resident may know they need City information but not know which department or official page to open. Mableton Access offers separate paths to search five supplied resource links, browse short summaries of 11 City departments, or open the City's current calendar and document pages. The interface and department summaries have six language options. Text scaling, contrast, keyboard support, and optional speech provide additional ways to use the app.
 
-The app does **not** solve the underlying city/county responsibility split, provide verified step-by-step service instructions, make government websites accessible, or guarantee that a linked page is available in the chosen language. Its purpose is to reduce the effort of finding an official next step, then hand the resident off to the source organization. The current source-page access limits mean entries are link-only until city review.
+The app is especially intended to reduce the extra work of navigating City information for residents who are not comfortable using English. The translations are drafts, and the linked Mableton.gov pages may still be in English; the prototype does not guarantee translated source documents or City-approved translations.
+
+The app does **not** resolve the City/county responsibility split, provide verified step-by-step service instructions, make the official website accessible, or guarantee that an external page is available in a selected language. It helps residents find a likely official next step, then hands them off to the source organization. The calendar, Agenda Center, and Archive Center are live external links; the app does not cache or reproduce their current contents.
 
 ## Language selection and local context
 

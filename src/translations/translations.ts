@@ -10,7 +10,7 @@ export const translations = {
     prototypeNotice:
       "Student prototype developed for the Georgia 311 Challenge. Not an official City of Mableton website.",
     sourceNotice:
-      "These are starting points, not verified service instructions. Please confirm current details with the City.",
+      "These are starting points, not verified service instructions. City pages may be in English; confirm current details with the City.",
     resourcesHeading: "What can we help you find?",
     searchLabel: "Search city resources",
     searchPlaceholder: "Try “city clerk” or “planning”",
@@ -68,6 +68,38 @@ export const translations = {
       "I didn’t find a match. Try a shorter search or browse all the links below.",
     skipToContent: "Skip to main content",
     homeLabel: "home",
+    mainNavigation: "Main navigation",
+    primaryNavigation: "Explore city information",
+    navServices: "Find a service",
+    navDepartments: "Departments",
+    navUpdates: "Meetings & documents",
+    departmentsHeading: "City departments",
+    departmentsDescription:
+      "See what each department handles and open its official City page for current details.",
+    departmentSearchLabel: "Search departments",
+    departmentSearchPlaceholder: "Try “parks”, “permits”, or “records”",
+    departmentResultCount: (count: number) =>
+      `${count} ${count === 1 ? "department" : "departments"}`,
+    departmentNoResults: "No departments match. Try another word.",
+    departmentSourceNotice:
+      "These plain-language summaries are based on City department pages and were checked October 29, 2026. Translations are drafts, and official pages may be in English. Use each official page for current details.",
+    departmentSource: "Official City page",
+    departmentChecked: "Summary checked",
+    updatesHeading: "Meetings, agendas & City documents",
+    updatesDescription:
+      "Go straight to the City's live calendar and document pages. They show the latest postings and upcoming meetings.",
+    updatesSourceNotice:
+      "These links open Mableton.gov directly, and pages may be in English. This prototype does not copy event dates or documents, so check the official pages for the latest information.",
+    calendarTitle: "City calendar",
+    calendarDescription:
+      "See upcoming City meetings and community events, with dates, times, locations, and event details.",
+    agendasTitle: "Agendas and minutes",
+    agendasDescription:
+      "Search current and past agendas and minutes for City boards and commissions.",
+    archivesTitle: "City archives",
+    archivesDescription:
+      "Browse recent City records and search for budgets, ordinances, plans, meeting materials, and other published documents.",
+    openOfficialPage: "Open official City page",
   },
   es: {
     brand: "Mableton Access",
@@ -78,7 +110,7 @@ export const translations = {
     prototypeNotice:
       "Prototipo estudiantil desarrollado para el Georgia 311 Challenge. No es un sitio web oficial de la Ciudad de Mableton.",
     sourceNotice:
-      "Estos son puntos de partida, no instrucciones de servicios verificadas. Confirme los detalles vigentes con la Ciudad.",
+      "Estos son puntos de partida, no instrucciones de servicios verificadas. Las páginas municipales pueden estar en inglés. Confirme los detalles vigentes con la Ciudad.",
     resourcesHeading: "¿Qué le gustaría encontrar?",
     searchLabel: "Buscar recursos municipales",
     searchPlaceholder: "Pruebe «secretaría municipal» o «planificación»",
@@ -138,6 +170,38 @@ export const translations = {
       "No encontré resultados. Pruebe una búsqueda más corta o explore todos los enlaces.",
     skipToContent: "Saltar al contenido principal",
     homeLabel: "inicio",
+    mainNavigation: "Navegación principal",
+    primaryNavigation: "Explorar información municipal",
+    navServices: "Buscar un servicio",
+    navDepartments: "Departamentos",
+    navUpdates: "Reuniones y documentos",
+    departmentsHeading: "Departamentos municipales",
+    departmentsDescription:
+      "Consulte las funciones de cada departamento y abra su página oficial para ver información vigente.",
+    departmentSearchLabel: "Buscar departamentos",
+    departmentSearchPlaceholder: "Pruebe «parques», «permisos» o «registros»",
+    departmentResultCount: (count: number) =>
+      `${count} ${count === 1 ? "departamento" : "departamentos"}`,
+    departmentNoResults: "No hay departamentos que coincidan. Pruebe otra palabra.",
+    departmentSourceNotice:
+      "Estos resúmenes sencillos se basan en páginas municipales y se revisaron el 29 de octubre de 2026. Las traducciones son borradores y las páginas oficiales pueden estar en inglés. Para información vigente, consulte cada página oficial.",
+    departmentSource: "Página oficial municipal",
+    departmentChecked: "Resumen revisado",
+    updatesHeading: "Reuniones, agendas y documentos municipales",
+    updatesDescription:
+      "Acceda directamente al calendario y a las páginas de documentos vigentes de la Ciudad. Allí encontrará publicaciones recientes y próximas reuniones.",
+    updatesSourceNotice:
+      "Estos enlaces abren Mableton.gov directamente y las páginas pueden estar en inglés. Este prototipo no copia fechas ni documentos; consulte las páginas oficiales para ver la información más reciente.",
+    calendarTitle: "Calendario municipal",
+    calendarDescription:
+      "Consulte próximas reuniones y actividades comunitarias, con fechas, horas, lugares y detalles.",
+    agendasTitle: "Agendas y actas",
+    agendasDescription:
+      "Busque agendas y actas actuales y anteriores de las juntas y comisiones municipales.",
+    archivesTitle: "Archivo municipal",
+    archivesDescription:
+      "Consulte archivos recientes de la Ciudad y busque presupuestos, ordenanzas, planes, materiales de reuniones y otros documentos publicados.",
+    openOfficialPage: "Abrir página oficial municipal",
   },
   zh: {
     brand: "Mableton Access",
@@ -145,7 +209,7 @@ export const translations = {
     heroEyebrow: "为您提供贴心指引",
     introduction: "搜索城市资源，并打开官方链接查看详细信息。",
     prototypeNotice: "本项目为 Georgia 311 Challenge 学生原型，并非 Mableton 市官方网站。",
-    sourceNotice: "以下内容仅供查找入口，并非已核实的服务说明。请向市政府确认最新信息。",
+    sourceNotice: "以下内容仅供查找入口，并非已核实的服务说明。市政府网页可能只有英文版。请向市政府确认最新信息。",
     resourcesHeading: "您想查找什么？",
     searchLabel: "搜索城市资源",
     searchPlaceholder: "试试“市书记官”或“规划”",
@@ -197,6 +261,32 @@ export const translations = {
     helperNoResults: "没有找到匹配结果。请缩短搜索内容，或浏览下方所有链接。",
     skipToContent: "跳转到主要内容",
     homeLabel: "首页",
+    mainNavigation: "主导航",
+    primaryNavigation: "浏览市政信息",
+    navServices: "查找服务",
+    navDepartments: "部门",
+    navUpdates: "会议与文件",
+    departmentsHeading: "市政府部门",
+    departmentsDescription: "了解各部门的职责，并打开市政府官方网站查看最新详情。",
+    departmentSearchLabel: "搜索部门",
+    departmentSearchPlaceholder: "试试“公园”、“许可证”或“记录”",
+    departmentResultCount: (count: number) => `${count} 个部门`,
+    departmentNoResults: "没有匹配的部门。请换个词搜索。",
+    departmentSourceNotice:
+      "这些简明摘要根据市政府部门网页整理，并于 2026 年 10 月 29 日核对。译文为草稿，官方网页可能只有英文版。最新详情请查看各部门官方网页。",
+    departmentSource: "市政府官方网页",
+    departmentChecked: "摘要核对日期",
+    updatesHeading: "会议、议程与市政文件",
+    updatesDescription: "直接打开市政府实时日历和文件页面，查看最新发布内容和即将举行的会议。",
+    updatesSourceNotice:
+      "这些链接会直接打开 Mableton.gov，网页可能只有英文版。本原型不复制活动日期或文件；请查看官方网站获取最新信息。",
+    calendarTitle: "市政日历",
+    calendarDescription: "查看即将举行的市政会议和社区活动，包括日期、时间、地点和详情。",
+    agendasTitle: "议程与会议记录",
+    agendasDescription: "搜索市政府委员会和各类委员会的当前及历史议程和会议记录。",
+    archivesTitle: "市政档案",
+    archivesDescription: "浏览市政府近期档案，并搜索预算、条例、规划、会议资料及其他已发布文件。",
+    openOfficialPage: "打开市政府官方网页",
   },
   vi: {
     brand: "Mableton Access",
@@ -204,7 +294,7 @@ export const translations = {
     heroEyebrow: "CHÚNG TÔI SẴN SÀNG GIÚP BẠN",
     introduction: "Tìm kiếm một số tài nguyên của Thành phố, sau đó mở liên kết chính thức để xem chi tiết.",
     prototypeNotice: "Dự án mẫu của sinh viên cho Georgia 311 Challenge. Đây không phải trang web chính thức của Thành phố Mableton.",
-    sourceNotice: "Đây là các liên kết tham khảo, không phải hướng dẫn dịch vụ đã được xác minh. Vui lòng xác nhận thông tin mới nhất với Thành phố.",
+    sourceNotice: "Đây là các liên kết tham khảo, không phải hướng dẫn dịch vụ đã được xác minh. Trang của Thành phố có thể chỉ bằng tiếng Anh. Vui lòng xác nhận thông tin mới nhất với Thành phố.",
     resourcesHeading: "Bạn muốn tìm thông tin gì?",
     searchLabel: "Tìm kiếm tài nguyên thành phố",
     searchPlaceholder: "Thử “văn phòng thư ký” hoặc “quy hoạch”",
@@ -256,6 +346,37 @@ export const translations = {
     helperNoResults: "Tôi chưa tìm thấy kết quả. Hãy thử từ khóa ngắn hơn hoặc xem tất cả liên kết bên dưới.",
     skipToContent: "Chuyển đến nội dung chính",
     homeLabel: "trang chủ",
+    mainNavigation: "Điều hướng chính",
+    primaryNavigation: "Khám phá thông tin của Thành phố",
+    navServices: "Tìm dịch vụ",
+    navDepartments: "Phòng ban",
+    navUpdates: "Cuộc họp và tài liệu",
+    departmentsHeading: "Các phòng ban của Thành phố",
+    departmentsDescription:
+      "Tìm hiểu nhiệm vụ của từng phòng ban và mở trang chính thức của Thành phố để xem thông tin hiện hành.",
+    departmentSearchLabel: "Tìm phòng ban",
+    departmentSearchPlaceholder: "Thử “công viên”, “giấy phép” hoặc “hồ sơ”",
+    departmentResultCount: (count: number) => `${count} phòng ban`,
+    departmentNoResults: "Không tìm thấy phòng ban phù hợp. Hãy thử từ khác.",
+    departmentSourceNotice:
+      "Các bản tóm tắt dễ hiểu này dựa trên trang của Thành phố và được kiểm tra ngày 29 tháng 10 năm 2026. Bản dịch vẫn là bản nháp; trang chính thức có thể chỉ bằng tiếng Anh. Hãy xem trang chính thức để biết thông tin hiện hành.",
+    departmentSource: "Trang chính thức của Thành phố",
+    departmentChecked: "Ngày kiểm tra nội dung",
+    updatesHeading: "Cuộc họp, chương trình nghị sự và tài liệu",
+    updatesDescription:
+      "Mở trực tiếp lịch và trang tài liệu hiện hành của Thành phố để xem thông báo mới nhất và các cuộc họp sắp tới.",
+    updatesSourceNotice:
+      "Các liên kết này mở trực tiếp Mableton.gov; trang có thể chỉ bằng tiếng Anh. Dự án mẫu này không sao chép ngày sự kiện hoặc tài liệu; hãy kiểm tra trang chính thức để biết thông tin mới nhất.",
+    calendarTitle: "Lịch của Thành phố",
+    calendarDescription:
+      "Xem các cuộc họp và sự kiện cộng đồng sắp tới cùng ngày, giờ, địa điểm và chi tiết.",
+    agendasTitle: "Chương trình nghị sự và biên bản",
+    agendasDescription:
+      "Tìm chương trình nghị sự và biên bản hiện tại hoặc trước đây của các hội đồng và ủy ban Thành phố.",
+    archivesTitle: "Kho lưu trữ của Thành phố",
+    archivesDescription:
+      "Xem hồ sơ gần đây của Thành phố và tìm ngân sách, sắc lệnh, quy hoạch, tài liệu họp cùng các tài liệu đã đăng khác.",
+    openOfficialPage: "Mở trang chính thức của Thành phố",
   },
   ko: {
     brand: "Mableton Access",
@@ -263,7 +384,7 @@ export const translations = {
     heroEyebrow: "필요한 정보를 찾도록 도와드릴게요",
     introduction: "시 자료를 검색한 뒤 공식 링크에서 자세한 내용을 확인하세요.",
     prototypeNotice: "Georgia 311 Challenge를 위해 만든 학생 프로토타입입니다. Mableton 시 공식 웹사이트가 아닙니다.",
-    sourceNotice: "아래 링크는 정보를 찾기 위한 출발점이며, 확인된 서비스 안내가 아닙니다. 최신 내용은 시에 확인해 주세요.",
+    sourceNotice: "아래 링크는 정보를 찾기 위한 출발점이며, 확인된 서비스 안내가 아닙니다. 시 페이지는 영어로만 제공될 수 있습니다. 최신 내용은 시에 확인해 주세요.",
     resourcesHeading: "어떤 정보를 찾고 계신가요?",
     searchLabel: "시 자료 검색",
     searchPlaceholder: "“시 서기실” 또는 “도시 계획” 검색",
@@ -315,6 +436,32 @@ export const translations = {
     helperNoResults: "검색 결과가 없습니다. 검색어를 짧게 바꾸거나 아래 링크를 둘러보세요.",
     skipToContent: "본문으로 건너뛰기",
     homeLabel: "홈",
+    mainNavigation: "주요 탐색",
+    primaryNavigation: "시 정보 둘러보기",
+    navServices: "서비스 찾기",
+    navDepartments: "부서",
+    navUpdates: "회의 및 문서",
+    departmentsHeading: "시 부서",
+    departmentsDescription: "각 부서의 업무를 확인하고 최신 정보는 공식 시 페이지에서 확인하세요.",
+    departmentSearchLabel: "부서 검색",
+    departmentSearchPlaceholder: "“공원”, “허가”, “기록” 검색",
+    departmentResultCount: (count: number) => `부서 ${count}개`,
+    departmentNoResults: "일치하는 부서가 없습니다. 다른 검색어를 입력해 보세요.",
+    departmentSourceNotice:
+      "이 쉬운 설명은 시 부서 페이지를 바탕으로 작성했으며 2026년 10월 29일 확인했습니다. 번역은 초안이며 공식 페이지는 영어로만 제공될 수 있습니다. 최신 정보는 각 공식 페이지에서 확인하세요.",
+    departmentSource: "시 공식 페이지",
+    departmentChecked: "요약 확인일",
+    updatesHeading: "회의, 의제 및 시 문서",
+    updatesDescription: "시의 실시간 일정과 문서 페이지를 열어 최신 게시물과 예정된 회의를 확인하세요.",
+    updatesSourceNotice:
+      "이 링크는 Mableton.gov를 직접 엽니다. 공식 페이지는 영어로만 제공될 수 있습니다. 이 프로토타입은 일정이나 문서를 복사하지 않으므로 최신 정보는 공식 페이지에서 확인하세요.",
+    calendarTitle: "시 일정",
+    calendarDescription: "예정된 시 회의와 지역 행사의 날짜, 시간, 장소 및 세부 정보를 확인하세요.",
+    agendasTitle: "의제 및 회의록",
+    agendasDescription: "시 위원회와 각종 위원회의 최신 및 과거 의제와 회의록을 검색하세요.",
+    archivesTitle: "시 기록 보관소",
+    archivesDescription: "최근 시 기록을 둘러보고 예산, 조례, 계획, 회의 자료 및 기타 게시 문서를 검색하세요.",
+    openOfficialPage: "시 공식 페이지 열기",
   },
   pt: {
     brand: "Mableton Access",
@@ -322,7 +469,7 @@ export const translations = {
     heroEyebrow: "ESTAMOS AQUI PARA AJUDAR",
     introduction: "Busque recursos da Cidade e abra o link oficial para ver os detalhes.",
     prototypeNotice: "Protótipo estudantil desenvolvido para o Georgia 311 Challenge. Não é o site oficial da Cidade de Mableton.",
-    sourceNotice: "Estes são pontos de partida, não instruções de serviços verificadas. Confirme as informações atuais com a Cidade.",
+    sourceNotice: "Estes são pontos de partida, não instruções de serviços verificadas. As páginas da Cidade podem estar apenas em inglês. Confirme as informações atuais com a Cidade.",
     resourcesHeading: "O que você gostaria de encontrar?",
     searchLabel: "Buscar recursos da cidade",
     searchPlaceholder: "Experimente “secretaria municipal” ou “planejamento”",
@@ -375,6 +522,38 @@ export const translations = {
     helperNoResults: "Não encontrei resultados. Tente uma busca mais curta ou explore todos os links.",
     skipToContent: "Pular para o conteúdo principal",
     homeLabel: "início",
+    mainNavigation: "Navegação principal",
+    primaryNavigation: "Explore informações municipais",
+    navServices: "Buscar serviço",
+    navDepartments: "Departamentos",
+    navUpdates: "Reuniões e documentos",
+    departmentsHeading: "Departamentos municipais",
+    departmentsDescription:
+      "Veja as funções de cada departamento e abra a página oficial da Cidade para consultar informações atuais.",
+    departmentSearchLabel: "Buscar departamentos",
+    departmentSearchPlaceholder: "Experimente “parques”, “licenças” ou “registros”",
+    departmentResultCount: (count: number) =>
+      `${count} ${count === 1 ? "departamento" : "departamentos"}`,
+    departmentNoResults: "Nenhum departamento encontrado. Tente outra palavra.",
+    departmentSourceNotice:
+      "Estes resumos em linguagem simples foram baseados nas páginas municipais e conferidos em 29 de outubro de 2026. As traduções são rascunhos e as páginas oficiais podem estar apenas em inglês. Para informações atuais, consulte cada página oficial.",
+    departmentSource: "Página oficial da Cidade",
+    departmentChecked: "Resumo conferido",
+    updatesHeading: "Reuniões, pautas e documentos municipais",
+    updatesDescription:
+      "Acesse diretamente o calendário e as páginas de documentos da Cidade para ver publicações recentes e próximas reuniões.",
+    updatesSourceNotice:
+      "Estes links abrem Mableton.gov diretamente, e as páginas podem estar apenas em inglês. Este protótipo não copia datas de eventos ou documentos; consulte as páginas oficiais para obter as informações mais recentes.",
+    calendarTitle: "Calendário municipal",
+    calendarDescription:
+      "Veja próximas reuniões municipais e eventos comunitários, com datas, horários, locais e detalhes.",
+    agendasTitle: "Pautas e atas",
+    agendasDescription:
+      "Pesquise pautas e atas atuais e anteriores das juntas e comissões municipais.",
+    archivesTitle: "Arquivo municipal",
+    archivesDescription:
+      "Consulte registros recentes da Cidade e pesquise orçamentos, decretos, planos, materiais de reuniões e outros documentos publicados.",
+    openOfficialPage: "Abrir página oficial da Cidade",
   },
 } satisfies Record<Language, Translation>;
 
@@ -394,4 +573,28 @@ type Translation = {
   helperNoResults: string;
   skipToContent: string;
   homeLabel: string;
+  mainNavigation: string;
+  primaryNavigation: string;
+  navServices: string;
+  navDepartments: string;
+  navUpdates: string;
+  departmentsHeading: string;
+  departmentsDescription: string;
+  departmentSearchLabel: string;
+  departmentSearchPlaceholder: string;
+  departmentResultCount: (count: number) => string;
+  departmentNoResults: string;
+  departmentSourceNotice: string;
+  departmentSource: string;
+  departmentChecked: string;
+  updatesHeading: string;
+  updatesDescription: string;
+  updatesSourceNotice: string;
+  calendarTitle: string;
+  calendarDescription: string;
+  agendasTitle: string;
+  agendasDescription: string;
+  archivesTitle: string;
+  archivesDescription: string;
+  openOfficialPage: string;
 };

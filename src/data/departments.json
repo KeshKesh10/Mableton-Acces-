@@ -1,0 +1,244 @@
+[
+  {
+    "id": "city-manager",
+    "name": {
+      "en": "Office of the City Manager",
+      "es": "Oficina del administrador municipal",
+      "zh": "市经理办公室",
+      "vi": "Văn phòng Quản lý Thành phố",
+      "ko": "시 관리자실",
+      "pt": "Gabinete do administrador municipal"
+    },
+    "description": {
+      "en": "Leads the City's day-to-day administration and coordinates municipal operations. The City Manager is appointed by the Mayor and Council.",
+      "es": "Dirige la administración diaria de la Ciudad y coordina las operaciones municipales. El alcalde y el Concejo nombran al administrador municipal.",
+      "zh": "负责市政府日常行政工作并协调市政运营。市经理由市长和市议会任命。",
+      "vi": "Điều hành công việc hành chính hằng ngày và phối hợp hoạt động của Thành phố. Thị trưởng và Hội đồng bổ nhiệm Quản lý Thành phố.",
+      "ko": "시의 일상 행정을 이끌고 시 운영을 조정합니다. 시 관리자는 시장과 시의회가 임명합니다.",
+      "pt": "Coordena a administração diária e as operações municipais. O administrador municipal é nomeado pelo prefeito e pelo Conselho."
+    },
+    "sourceName": "Office of the City Manager",
+    "sourceUrl": "https://www.mableton.gov/1197/Office-of-the-City-Manager",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "city-clerk",
+    "name": {
+      "en": "Office of the City Clerk",
+      "es": "Oficina de la Secretaría Municipal",
+      "zh": "市书记官办公室",
+      "vi": "Văn phòng Thư ký Thành phố",
+      "ko": "시 서기실",
+      "pt": "Secretaria Municipal"
+    },
+    "description": {
+      "en": "Helps residents find election information, submit open-records requests, and access agendas, minutes, resolutions, and ordinances.",
+      "es": "Ayuda a encontrar información electoral, presentar solicitudes de acceso a registros y consultar agendas, actas, resoluciones y ordenanzas.",
+      "zh": "协助居民查找选举信息、提交公开记录申请，以及查阅议程、会议记录、决议和条例。",
+      "vi": "Hỗ trợ cư dân tìm thông tin bầu cử, gửi yêu cầu hồ sơ công khai và xem chương trình họp, biên bản, nghị quyết, sắc lệnh.",
+      "ko": "선거 정보를 찾고, 공개 기록을 요청하며, 의제·회의록·결의안·조례를 확인하도록 돕습니다.",
+      "pt": "Ajuda a encontrar informações eleitorais, solicitar registros públicos e consultar pautas, atas, resoluções e decretos."
+    },
+    "sourceName": "Office of the City Clerk",
+    "sourceUrl": "https://www.mableton.gov/1194/Office-of-the-City-Clerk",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "code-enforcement",
+    "name": {
+      "en": "Code Enforcement",
+      "es": "Cumplimiento de códigos municipales",
+      "zh": "市政法规执法",
+      "vi": "Thực thi quy định của Thành phố",
+      "ko": "시 규정 집행",
+      "pt": "Fiscalização do código municipal"
+    },
+    "description": {
+      "en": "Promotes safe neighborhoods through inspections, resident education, and fair enforcement of City codes.",
+      "es": "Promueve vecindarios seguros mediante inspecciones, orientación a residentes y aplicación justa de los códigos municipales.",
+      "zh": "通过检查、居民教育和公平执行市政法规，促进社区安全。",
+      "vi": "Góp phần tạo khu dân cư an toàn thông qua kiểm tra, hướng dẫn cư dân và thực thi quy định công bằng.",
+      "ko": "점검, 주민 안내, 공정한 시 규정 집행을 통해 안전한 지역사회를 지원합니다.",
+      "pt": "Promove bairros seguros por meio de inspeções, orientação aos moradores e aplicação justa das normas municipais."
+    },
+    "sourceName": "Code Enforcement Department",
+    "sourceUrl": "https://www.mableton.gov/1201/Code-Enforcement-Department",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "community-development",
+    "name": {
+      "en": "Community Development",
+      "es": "Desarrollo comunitario",
+      "zh": "社区发展",
+      "vi": "Phát triển Cộng đồng",
+      "ko": "지역사회 개발",
+      "pt": "Desenvolvimento comunitário"
+    },
+    "description": {
+      "en": "The starting point for City information about permits, licenses, planning, zoning, and neighborhood development.",
+      "es": "Punto de partida para información municipal sobre permisos, licencias, planificación, zonificación y desarrollo de vecindarios.",
+      "zh": "查找市政府有关许可证、执照、规划、分区和社区发展的信息。",
+      "vi": "Nơi bắt đầu tìm thông tin của Thành phố về giấy phép, cấp phép, quy hoạch, phân vùng và phát triển khu dân cư.",
+      "ko": "허가, 면허, 계획, 용도지역, 지역 개발에 관한 시 정보를 찾는 곳입니다.",
+      "pt": "Ponto de partida para informações municipais sobre alvarás, licenças, planejamento, zoneamento e desenvolvimento dos bairros."
+    },
+    "sourceName": "Community Development Department",
+    "sourceUrl": "https://www.mableton.gov/1203/Community-Development-Department",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "communications",
+    "name": {
+      "en": "Communications",
+      "es": "Comunicaciones",
+      "zh": "通讯部门",
+      "vi": "Truyền thông",
+      "ko": "홍보·소통 부서",
+      "pt": "Comunicações"
+    },
+    "description": {
+      "en": "Shares City information and supports transparency, public trust, and civic engagement.",
+      "es": "Comparte información municipal y promueve la transparencia, la confianza pública y la participación cívica.",
+      "zh": "发布市政府信息，促进透明度、公众信任和公民参与。",
+      "vi": "Chia sẻ thông tin của Thành phố, hỗ trợ tính minh bạch, niềm tin của công chúng và sự tham gia của cư dân.",
+      "ko": "시 정보를 알리고 투명성, 공공 신뢰, 시민 참여를 지원합니다.",
+      "pt": "Divulga informações da Cidade e apoia a transparência, a confiança pública e a participação cívica."
+    },
+    "sourceName": "Communications Department",
+    "sourceUrl": "https://www.mableton.gov/1202/Communications-Department",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "economic-development",
+    "name": {
+      "en": "Economic Development (ONEMableton)",
+      "es": "Desarrollo económico (ONEMableton)",
+      "zh": "经济发展部门（ONEMableton）",
+      "vi": "Phát triển Kinh tế (ONEMableton)",
+      "ko": "경제 개발 부서 (ONEMableton)",
+      "pt": "Desenvolvimento econômico (ONEMableton)"
+    },
+    "description": {
+      "en": "Supports responsible investment, local businesses, and public-private partnerships to strengthen Mableton's economy.",
+      "es": "Apoya la inversión responsable, los negocios locales y las alianzas público-privadas para fortalecer la economía de Mableton.",
+      "zh": "支持负责任的投资、本地企业和公私合作伙伴关系，促进 Mableton 经济发展。",
+      "vi": "Hỗ trợ đầu tư có trách nhiệm, doanh nghiệp địa phương và quan hệ đối tác công tư để củng cố kinh tế Mableton.",
+      "ko": "책임 있는 투자, 지역 기업, 민관 협력을 지원해 Mableton 경제를 강화합니다.",
+      "pt": "Apoia investimentos responsáveis, empresas locais e parcerias público-privadas para fortalecer a economia de Mableton."
+    },
+    "sourceName": "Economic Development",
+    "sourceUrl": "https://www.mableton.gov/1204/Economic-Development",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "finance",
+    "name": {
+      "en": "Finance",
+      "es": "Finanzas",
+      "zh": "财政部门",
+      "vi": "Tài chính",
+      "ko": "재무 부서",
+      "pt": "Finanças"
+    },
+    "description": {
+      "en": "Manages City finances with a focus on integrity, accountability, and sound financial management.",
+      "es": "Administra las finanzas municipales con integridad, responsabilidad y una gestión financiera sólida.",
+      "zh": "以诚信、问责和稳健的财务管理为重点，负责市政府财务。",
+      "vi": "Quản lý tài chính của Thành phố với trọng tâm là liêm chính, trách nhiệm giải trình và quản lý tài chính vững chắc.",
+      "ko": "정직성, 책임성, 건전한 재정 관리를 중심으로 시 재정을 관리합니다.",
+      "pt": "Administra as finanças municipais com integridade, responsabilidade e gestão financeira sólida."
+    },
+    "sourceName": "Finance Department",
+    "sourceUrl": "https://www.mableton.gov/1205/Finance-Department",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "human-resources",
+    "name": {
+      "en": "Human Resources",
+      "es": "Recursos Humanos",
+      "zh": "人力资源部门",
+      "vi": "Nhân sự",
+      "ko": "인사 부서",
+      "pt": "Recursos Humanos"
+    },
+    "description": {
+      "en": "Works with City departments as a strategic partner and supports the City's workforce.",
+      "es": "Colabora con los departamentos municipales como socio estratégico y apoya al personal de la Ciudad.",
+      "zh": "作为战略合作伙伴与市政府各部门协作，并为市政府员工提供支持。",
+      "vi": "Là đối tác chiến lược của các phòng ban Thành phố và hỗ trợ đội ngũ nhân viên của Thành phố.",
+      "ko": "시 부서와 전략적 협력 관계를 맺고 시 직원들을 지원합니다.",
+      "pt": "Atua como parceira estratégica dos departamentos municipais e apoia os funcionários da Cidade."
+    },
+    "sourceName": "Human Resources Department",
+    "sourceUrl": "https://www.mableton.gov/1236/Human-Resources-Department",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "information-technology",
+    "name": {
+      "en": "Information Technology & Security Risk",
+      "es": "Tecnología de la información y gestión de riesgos de seguridad",
+      "zh": "信息技术与安全风险部门",
+      "vi": "Công nghệ Thông tin và Rủi ro An ninh",
+      "ko": "정보 기술 및 보안 위험 부서",
+      "pt": "Tecnologia da Informação e Riscos de Segurança"
+    },
+    "description": {
+      "en": "Supports secure, reliable technology services for City operations and public-facing services.",
+      "es": "Apoya servicios tecnológicos seguros y confiables para las operaciones municipales y los servicios al público.",
+      "zh": "为市政府运营和面向公众的服务提供安全、可靠的技术支持。",
+      "vi": "Hỗ trợ các dịch vụ công nghệ an toàn, đáng tin cậy cho hoạt động của Thành phố và các dịch vụ công.",
+      "ko": "시 운영과 대민 서비스를 위한 안전하고 안정적인 기술 서비스를 지원합니다.",
+      "pt": "Apoia serviços de tecnologia seguros e confiáveis para as operações municipais e os serviços ao público."
+    },
+    "sourceName": "Information Technology & Security Risk",
+    "sourceUrl": "https://www.mableton.gov/1352/Information-Technology-Security-Risk",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "parks-recreation",
+    "name": {
+      "en": "Parks and Recreation",
+      "es": "Parques y recreación",
+      "zh": "公园与休闲部门",
+      "vi": "Công viên và Giải trí",
+      "ko": "공원 및 레크리에이션",
+      "pt": "Parques e Recreação"
+    },
+    "description": {
+      "en": "Provides welcoming parks, recreation opportunities, and dependable services that support community quality of life.",
+      "es": "Ofrece parques acogedores, actividades recreativas y servicios confiables que apoyan la calidad de vida comunitaria.",
+      "zh": "提供友好的公园、休闲活动和可靠服务，支持社区生活质量。",
+      "vi": "Cung cấp công viên thân thiện, hoạt động giải trí và dịch vụ đáng tin cậy nhằm nâng cao chất lượng sống cộng đồng.",
+      "ko": "지역사회 삶의 질을 위해 편안한 공원, 여가 활동, 믿을 수 있는 서비스를 제공합니다.",
+      "pt": "Oferece parques acolhedores, atividades recreativas e serviços confiáveis que apoiam a qualidade de vida da comunidade."
+    },
+    "sourceName": "Parks and Recreation Department",
+    "sourceUrl": "https://www.mableton.gov/1394/Parks-and-Recreation-Department",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "sustainability",
+    "name": {
+      "en": "Sustainability, Greenspace & Beautification",
+      "es": "Sostenibilidad, espacios verdes y embellecimiento",
+      "zh": "可持续发展、绿地与美化部门",
+      "vi": "Phát triển Bền vững, Không gian Xanh và Làm đẹp",
+      "ko": "지속 가능성·녹지·환경 미화 부서",
+      "pt": "Sustentabilidade, Áreas Verdes e Embelezamento"
+    },
+    "description": {
+      "en": "Find City information about sustainability, waste services, approved haulers, greenspace, and beautification programs.",
+      "es": "Consulte información municipal sobre sostenibilidad, residuos, transportistas aprobados, espacios verdes y programas de embellecimiento.",
+      "zh": "查找市政府关于可持续发展、废弃物服务、获批清运公司、绿地和环境美化项目的信息。",
+      "vi": "Tìm thông tin của Thành phố về phát triển bền vững, dịch vụ rác thải, đơn vị thu gom được chấp thuận, không gian xanh và chương trình làm đẹp.",
+      "ko": "지속 가능성, 폐기물 서비스, 승인된 수거업체, 녹지 및 환경 미화 프로그램에 관한 시 정보를 확인하세요.",
+      "pt": "Encontre informações municipais sobre sustentabilidade, resíduos, empresas de coleta aprovadas, áreas verdes e programas de embelezamento."
+    },
+    "sourceName": "Sustainability, Greenspace & Beautification Department",
+    "sourceUrl": "https://www.mableton.gov/1206/Sustainability-Greenspace-Beautification",
+    "checkedAt": "2026-10-29"
+  }
+]

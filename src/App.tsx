@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
+import departmentsJson from "./data/departments.json";
 import servicesJson from "./data/services.json";
 import { translations } from "./translations/translations";
 import type {
+  Department,
   Language,
   LocalizedText,
   Service,
@@ -15,6 +17,27 @@ const categories: ServiceCategory[] = [
   "city-clerk",
   "public-participation",
 ];
+
+const appViews = ["services", "departments", "updates"] as const;
+type AppView = (typeof appViews)[number];
+
+const officialUpdateLinks = [
+  {
+    id: "calendar",
+    url: "https://www.mableton.gov/Calendar.aspx",
+    icon: "▦",
+  },
+  {
+    id: "agendas",
+    url: "https://www.mableton.gov/AgendaCenter",
+    icon: "☷",
+  },
+  {
+    id: "archives",
+    url: "https://www.mableton.gov/ArchiveCenter",
+    icon: "▤",
+  },
+] as const;
 
 const speechLocales: Record<Language, string> = {
   en: "en-US",
@@ -68,11 +91,31 @@ function isService(value: unknown): value is Service {
   );
 }
 
+function isDepartment(value: unknown): value is Department {
+  return (
+    isRecord(value) &&
+    typeof value.id === "string" &&
+    isLocalizedText(value.name) &&
+    isLocalizedText(value.description) &&
+    typeof value.sourceName === "string" &&
+    typeof value.sourceUrl === "string" &&
+    value.sourceUrl.startsWith("https://") &&
+    typeof value.checkedAt === "string"
+  );
+}
+
 const services = servicesJson.map((service, index) => {
   if (!isService(service)) {
     throw new Error(`Invalid service data at index ${index} in services.json`);
   }
   return service;
+});
+
+const departments = departmentsJson.map((department, index) => {
+  if (!isDepartment(department)) {
+    throw new Error(`Invalid department data at index ${index} in departments.json`);
+  }
+  return department;
 });
 
 function findServices(
@@ -96,9 +139,23 @@ function findServices(
   });
 }
 
+function findDepartments(query: string, language: Language): Department[] {
+  const normalizedQuery = query.trim().toLocaleLowerCase(language);
+  if (!normalizedQuery) return departments;
+
+  return departments.filter((department) =>
+    [department.name[language], department.description[language]]
+      .join(" ")
+      .toLocaleLowerCase(language)
+      .includes(normalizedQuery),
+  );
+}
+
 function App() {
   const [language, setLanguage] = useState<Language>("en");
+  const [activeView, setActiveView] = useState<AppView>("services");
   const [query, setQuery] = useState("");
+  const [departmentQuery, setDepartmentQuery] = useState("");
   const [residentQuestion, setResidentQuestion] = useState("");
   const [residentHelpMessage, setResidentHelpMessage] = useState("");
   const [category, setCategory] = useState<ServiceCategory | "all">("all");
@@ -107,15 +164,27 @@ function App() {
   const [highContrast, setHighContrast] = useState(false);
   const [speechMessage, setSpeechMessage] = useState("");
   const t = translations[language];
+  const pageHeading =
+    activeView === "services"
+      ? t.tagline
+      : activeView === "departments"
+        ? t.departmentsHeading
+        : t.updatesHeading;
+  const pageDescription =
+    activeView === "services"
+      ? t.introduction
+      : activeView === "departments"
+        ? t.departmentsDescription
+        : t.updatesDescription;
 
   useEffect(() => {
     document.documentElement.lang = language === "zh" ? "zh-Hans" : language;
     document.documentElement.style.fontSize = `${textScale}%`;
-    document.title = `${t.brand} | ${t.tagline}`;
+    document.title = `${t.brand} | ${pageHeading}`;
     return () => {
       document.documentElement.style.fontSize = "";
     };
-  }, [language, textScale, t.brand, t.tagline]);
+  }, [language, pageHeading, textScale, t.brand]);
 
   const filteredServices = useMemo(() => {
     const results = findServices(query, language, t.categoryNames);
@@ -123,6 +192,54 @@ function App() {
       ? results
       : results.filter((service) => service.category === category);
   }, [category, language, query, t.categoryNames]);
+
+  const filteredDepartments = useMemo(
+    () => findDepartments(departmentQuery, language),
+    [departmentQuery, language],
+  );
+
+  const localizedUpdateLinks = [
+    {
+      ...officialUpdateLinks[0],
+      title: t.calendarTitle,
+      description: t.calendarDescription,
+    },
+    {
+      ...officialUpdateLinks[1],
+      title: t.agendasTitle,
+      description: t.agendasDescription,
+    },
+    {
+      ...officialUpdateLinks[2],
+      title: t.archivesTitle,
+      description: t.archivesDescription,
+    },
+  ];
+
+  function handleTabKeyDown(
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number,
+  ) {
+    let nextIndex: number | undefined;
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % appViews.length;
+    if (event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + appViews.length) % appViews.length;
+    }
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = appViews.length - 1;
+    if (nextIndex === undefined) return;
+
+    event.preventDefault();
+    const nextView = appViews[nextIndex];
+    navigateToView(nextView);
+    document.getElementById(`tab-${nextView}`)?.focus();
+  }
+
+  function navigateToView(view: AppView) {
+    setActiveView(view);
+    stopSpeech();
+    window.scrollTo(0, 0);
+  }
 
   function getResidentHelp(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -190,11 +307,46 @@ function App() {
             className="brand"
             href="#top"
             aria-label={`${t.brand} — ${t.homeLabel}`}
-            onClick={() => setSelectedService(null)}
+            onClick={() => {
+              setSelectedService(null);
+              navigateToView("services");
+            }}
           >
-            <span className="brand-mark" aria-hidden="true">M</span>
-            <span>{t.brand}</span>
+            <img
+              className="brand-logo"
+              src="mableton-access-logo.svg"
+              alt=""
+              width="360"
+              height="72"
+            />
           </a>
+          <nav className="main-navigation" aria-label={t.mainNavigation}>
+            <div
+              className="navigation-tabs"
+              role="tablist"
+              aria-label={t.primaryNavigation}
+            >
+              {appViews.map((view, index) => (
+                <button
+                  key={view}
+                  id={`tab-${view}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeView === view}
+                  aria-controls="main-view"
+                  tabIndex={activeView === view ? 0 : -1}
+                  onClick={() => navigateToView(view)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                >
+                  {view === "services"
+                    ? t.navServices
+                    : view === "departments"
+                      ? t.navDepartments
+                      : t.navUpdates}
+                </button>
+              ))}
+            </div>
+          </nav>
           <div className="header-controls">
             <label htmlFor="language-select">{t.language}</label>
             <select
@@ -218,15 +370,26 @@ function App() {
       </header>
 
       <main id="main-content">
-        <section className="hero" id="top" aria-labelledby="page-title">
+        <section
+          className={`hero${activeView === "services" ? "" : " hero-compact"}`}
+          id="top"
+          aria-labelledby="page-title"
+        >
           <div className="hero-content">
-            <p className="eyebrow">{t.heroEyebrow}</p>
-            <h1 id="page-title">{t.tagline}</h1>
-            <p className="hero-description">{t.introduction}</p>
+            <p className="eyebrow">
+              {activeView === "services"
+                ? t.heroEyebrow
+                : activeView === "departments"
+                  ? t.navDepartments
+                  : t.navUpdates}
+            </p>
+            <h1 id="page-title">{pageHeading}</h1>
+            <p className="hero-description">{pageDescription}</p>
             <p className="prototype-notice">{t.prototypeNotice}</p>
           </div>
         </section>
 
+        {activeView === "services" && (
         <section className="resident-helper" aria-labelledby="resident-helper-heading">
           <div className="helper-copy">
             <div className="helper-heading-row">
@@ -259,6 +422,7 @@ function App() {
             )}
           </form>
         </section>
+        )}
 
         <div className="content-layout">
           <aside className="accessibility-panel" aria-labelledby="accessibility-heading">
@@ -294,6 +458,14 @@ function App() {
             </label>
           </aside>
 
+          <section
+            className="view-panel"
+            id="main-view"
+            role="tabpanel"
+            aria-labelledby={`tab-${activeView}`}
+            tabIndex={0}
+          >
+          {activeView === "services" && (
           <section className="directory" aria-labelledby="directory-heading">
             <div className="directory-heading">
               <div>
@@ -433,6 +605,101 @@ function App() {
                 <p>{t.noResults}</p>
               </div>
             )}
+          </section>
+          )}
+
+          {activeView === "departments" && (
+            <section className="directory" aria-labelledby="page-title">
+              <div className="directory-heading department-count">
+                <p className="result-count" aria-live="polite">
+                  {t.departmentResultCount(filteredDepartments.length)}
+                </p>
+              </div>
+
+              <div className="source-notice" role="note">
+                <span className="notice-icon" aria-hidden="true">i</span>
+                <p>{t.departmentSourceNotice}</p>
+              </div>
+
+              <div className="search-filters department-search">
+                <div className="field-group">
+                  <label htmlFor="department-search">{t.departmentSearchLabel}</label>
+                  <div className="search-input-wrap">
+                    <span className="search-icon" aria-hidden="true">⌕</span>
+                    <input
+                      id="department-search"
+                      type="search"
+                      value={departmentQuery}
+                      onChange={(event) => setDepartmentQuery(event.target.value)}
+                      placeholder={t.departmentSearchPlaceholder}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {filteredDepartments.length > 0 ? (
+                <div className="service-grid">
+                  {filteredDepartments.map((department) => (
+                    <article className="service-card department-card" key={department.id}>
+                      <p className="card-category">{t.navDepartments}</p>
+                      <h3>{department.name[language]}</h3>
+                      <p className="card-description">{department.description[language]}</p>
+                      <p className="verification-note">
+                        {t.departmentSource}: {department.sourceName}
+                        <span aria-hidden="true"> · </span>
+                        {t.departmentChecked}: {department.checkedAt}
+                      </p>
+                      <a
+                        className="primary-button"
+                        href={department.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${t.openOfficialPage}: ${department.name[language]}`}
+                      >
+                        {t.openOfficialPage}
+                        <span className="external-icon" aria-hidden="true">↗</span>
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state" role="status">
+                  <span aria-hidden="true">⌕</span>
+                  <p>{t.departmentNoResults}</p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {activeView === "updates" && (
+            <section className="directory" aria-labelledby="page-title">
+              <div className="source-notice" role="note">
+                <span className="notice-icon" aria-hidden="true">i</span>
+                <p>{t.updatesSourceNotice}</p>
+              </div>
+
+              <div className="service-grid updates-grid">
+                {localizedUpdateLinks.map((item) => (
+                  <article className="service-card update-card" key={item.id}>
+                    <span className="card-icon" aria-hidden="true">{item.icon}</span>
+                    <p className="card-category">{t.navUpdates}</p>
+                    <h3>{item.title}</h3>
+                    <p className="card-description">{item.description}</p>
+                    <a
+                      className="primary-button"
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${t.openOfficialPage}: ${item.title}`}
+                    >
+                      {t.openOfficialPage}
+                      <span className="external-icon" aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
           </section>
         </div>
       </main>

@@ -13,16 +13,18 @@ These are the issues our project is designed around. They are not a claim that e
 
 ### Evidence and limits
 
-We started with five public links provided for the project: the City website, Resident Resource Guide, 2045 Comprehensive Plan, City Clerk page, and a 2024 meeting packet. On October 28, 2026, the four `mableton.gov` pages returned HTTP 403 from our development environment. We could open the PDF URL, but could not extract its text. The current build therefore does not claim that we verified service procedures or the plan's findings. The source limitation is documented in [DATA_SOURCES.md](./DATA_SOURCES.md).
+We started with five public links provided for the project: the City website, Resident Resource Guide, 2045 Comprehensive Plan, City Clerk page, and a 2024 meeting packet. On October 28, 2026, direct requests to the four supplied `mableton.gov` pages returned HTTP 403 from our development environment. On October 29, we reviewed the City's Departments page and its current Calendar, Agenda Center, and Archive Center through a browser research tool. The department summaries use the City's public department descriptions; they are not detailed service instructions. The special-meeting PDF text could not be extracted, and the 2045 plan's findings are not summarized here. See [DATA_SOURCES.md](./DATA_SOURCES.md).
 
 ### Residents and proposed solution
 
-Mableton Access puts those five links in a searchable, mobile-friendly directory. Residents can browse by topic, choose from six interface languages, adjust text size or contrast, and open the original page. The site complements existing City resources. It is a student prototype, not an official City service or an emergency reporting system.
+Mableton Access gives residents three direct paths: find a service, browse plain-language summaries of 11 City departments, or open the City's live calendar and document pages. Residents can choose from six interface languages, adjust text size or contrast, and follow an official link for current details. The site complements existing City resources. It is a student prototype, not an official City service or an emergency reporting system.
 
 ### Main features
 
+- Three top-level tabs for service search, department browsing, and meetings/documents.
 - Search and category filters for government information, resident resources, planning, City Clerk information, and a public meeting record.
-- English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese interface labels and draft translated text.
+- Summaries and source links for 11 City departments, with translated draft summaries in English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese.
+- Live links to the City Calendar, Agenda Center, and Archive Center. The prototype does not copy dates or documents that could go stale.
 - Detail views with source links, agency attribution, and a reminder to confirm current information.
 - Browser speech output when a matching voice is installed.
 - Keyboard-operable navigation, adjustable text size, high contrast, visible focus, and responsive layouts.
@@ -35,9 +37,9 @@ The prototype uses React, TypeScript, Vite, CSS, and static JSON. Search runs lo
 
 ### Accessibility and responsible information
 
-The interface uses semantic page regions and labeled controls, a skip link, visible keyboard focus, font-size controls, high contrast, and optional browser SpeechSynthesis. Five non-English languages are included as draft translations, not approved municipal translations. The language set is a pilot choice, not a measured ranking of Mableton residents' languages. Neither accessibility conformance nor language quality has been audited. Human review and resident testing are prerequisites to public use.
+The interface uses semantic page regions and labeled controls, keyboard-operable tabs, a skip link, visible keyboard focus, font-size controls, high contrast, and optional browser SpeechSynthesis. Five non-English languages are included as draft translations, not approved municipal translations. The language set is a pilot choice, not a measured ranking of Mableton residents' languages. The official source pages may still be in English. Neither accessibility conformance nor language quality has been audited. Human review and resident testing are prerequisites to public use.
 
-All records point to public resources supplied for the challenge. The app reproduces only resource titles and generic navigation guidance; it intentionally omits unverified phone numbers, hours, procedures, and service claims. It collects no personal resident information and sends no messages. A city content owner should confirm agency responsibility, current URLs, and update cadence before adoption.
+The app links to public City pages and short department summaries based on official department descriptions. It intentionally omits unverified phone numbers, hours, detailed procedures, and service eligibility claims. It collects no personal resident information and sends no messages. A City content owner should confirm agency responsibility, current URLs, and update cadence before adoption.
 
 ### Feasibility, cost, and adoption
 
@@ -47,7 +49,7 @@ The adoption path is a limited city-reviewed pilot, resident usability/accessibi
 
 ### Civic impact and judging
 
-We hope the directory makes it easier to reach a useful official page without knowing its exact title. We have not measured that yet. A pilot could test whether residents can find assigned information, which searches fail, and whether the language and accessibility options help. The prototype addresses the judging categories through its directory, multilingual interface, accessibility controls, public-source links, no-data-collection design, and low-cost static hosting. Those are features and goals, not measured results.
+We hope the separate paths and summaries make it easier to reach a useful official page without knowing its exact title. We have not measured that yet. A pilot could test whether residents can find assigned information, which searches fail, and whether the language and accessibility options help. The prototype addresses the judging categories through its service directory, department guide, multilingual interface, accessibility controls, live public-source links, no-data-collection design, and low-cost static hosting. Those are features and goals, not measured results.
 
 ### Sources
 

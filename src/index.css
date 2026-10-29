@@ -1,7 +1,7 @@
 :root {
   font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-  color: #253b3a;
-  background: #f8f7f2;
+  color: #26352d;
+  background: #f4f6f4;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -9,14 +9,14 @@
   font-optical-sizing: auto;
   font-size: 16px;
   font-weight: 400;
-  --navy: #183f49;
-  --blue: #176b71;
-  --blue-dark: #13565d;
-  --ink: #253b3a;
-  --muted: #667873;
-  --line: #dce5df;
+  --navy: #233d2d;
+  --blue: #287a49;
+  --blue-dark: #1d6038;
+  --ink: #26352d;
+  --muted: #66736b;
+  --line: #d9e0db;
   --surface: #ffffff;
-  --page: #f8f7f2;
+  --page: #f4f6f4;
   --text-scale: 100%;
 }
 
@@ -78,10 +78,12 @@ select:focus-visible {
 }
 
 .site-header {
-  position: relative;
-  height: 78px;
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  height: 88px;
   background: var(--surface);
-  border-bottom: 1px solid #e8e8df;
+  border-bottom: 1px solid #dfe5e0;
 }
 
 .site-header::after {
@@ -90,7 +92,7 @@ select:focus-visible {
   bottom: -1px;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, #176b71 0 42%, #d89c5b 42% 56%, #f8f7f2 56%);
+  background: #287a49;
   content: "";
 }
 
@@ -104,27 +106,59 @@ select:focus-visible {
   margin: 0 auto;
 }
 
+.header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1.5rem;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--navy);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.28rem;
-  font-weight: 700;
+  min-width: 0;
   text-decoration: none;
 }
 
-.brand-mark {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  place-items: center;
-  border-radius: 50% 50% 50% 12%;
-  color: #fff;
-  background: #176b71;
-  box-shadow: 0 3px 8px rgb(23 107 113 / 20%);
-  font-size: 1.05rem;
+.brand-logo {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+}
+
+.main-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navigation-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.9rem, 2vw, 2rem);
+}
+
+.navigation-tabs button {
+  min-height: 44px;
+  padding: 0.6rem 0.45rem 0.5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #26352d;
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.navigation-tabs button:hover,
+.navigation-tabs button[aria-selected="true"] {
+  border-color: #287a49;
+  color: #1d6038;
+}
+
+.navigation-tabs button[aria-selected="true"] {
+  background: #edf4ee;
 }
 
 .header-controls {
@@ -150,37 +184,7 @@ select:focus-visible {
   position: relative;
   overflow: hidden;
   color: var(--navy);
-  background:
-    radial-gradient(ellipse at 90% 15%, rgb(255 255 255 / 70%), transparent 38%),
-    linear-gradient(112deg, #eaf2ec 0%, #e1efea 58%, #d9eae5 100%);
-}
-
-.hero::after {
-  position: absolute;
-  top: 50%;
-  right: max(calc((100vw - 1050px) / 2), 7%);
-  width: 235px;
-  height: 235px;
-  border: 1px solid rgb(23 107 113 / 18%);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 24px rgb(23 107 113 / 5%),
-    0 0 0 52px rgb(23 107 113 / 4%),
-    inset 0 0 0 22px rgb(255 255 255 / 20%);
-  transform: translateY(-42%);
-  content: "";
-}
-
-.hero::before {
-  position: absolute;
-  top: 27%;
-  right: max(calc((100vw - 980px) / 2), 13%);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #d89c5b;
-  box-shadow: 86px 134px 0 -7px #176b71;
-  content: "";
+  background: linear-gradient(90deg, #edf3ee 0%, #f7f9f7 70%, #e8f0e9 100%);
 }
 
 .hero-content {
@@ -188,12 +192,20 @@ select:focus-visible {
   z-index: 1;
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 70px 0 68px;
+  padding: 54px 0 52px;
+}
+
+.hero-compact .hero-content {
+  padding: 25px 0 24px;
+}
+
+.hero-compact .hero-description {
+  margin: 0.55rem 0 0.8rem;
 }
 
 .eyebrow {
   margin: 0 0 0.8rem;
-  color: #176b71;
+  color: #287a49;
   font-size: 0.73rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -203,11 +215,11 @@ select:focus-visible {
 .hero h1 {
   max-width: 720px;
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: clamp(2.2rem, 5vw, 3.65rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
 }
 
 .hero-description {
@@ -238,7 +250,7 @@ select:focus-visible {
   margin: 30px auto 0;
   padding: 1.45rem 1.65rem;
   border: 1px solid #d5e4d9;
-  border-radius: 15px;
+  border-radius: 8px;
   background:
     radial-gradient(ellipse at 100% 0%, rgb(222 239 229 / 70%), transparent 48%),
     #fff;
@@ -259,15 +271,15 @@ select:focus-visible {
   height: 38px;
   place-items: center;
   border-radius: 12px;
-  color: #155e62;
-  background: #e6f1e9;
+  color: #1d6038;
+  background: #e9f2eb;
   font-size: 1.2rem;
 }
 
 .helper-heading-row h2 {
   margin: 0;
   color: var(--navy);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.35rem;
   line-height: 1.25;
 }
@@ -334,10 +346,10 @@ select:focus-visible {
   justify-content: center;
   gap: 0.55rem;
   padding: 0.65rem 0.95rem;
-  border: 1px solid #155e62;
-  border-radius: 9px;
+  border: 1px solid #1d6038;
+  border-radius: 4px;
   color: #fff;
-  background: #176b71;
+  background: #287a49;
   font-size: 0.83rem;
   font-weight: 700;
   cursor: pointer;
@@ -345,7 +357,7 @@ select:focus-visible {
 }
 
 .helper-submit:hover {
-  background: #13565d;
+  background: #1d6038;
   transform: translateY(-1px);
 }
 
@@ -369,7 +381,7 @@ select:focus-visible {
   align-self: start;
   padding: 1.25rem;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: 8px;
   background: #fff;
   box-shadow: 0 8px 24px rgb(35 67 56 / 4%);
 }
@@ -377,7 +389,7 @@ select:focus-visible {
 .accessibility-panel h2 {
   margin: 0 0 1rem;
   color: var(--navy);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.04rem;
 }
 
@@ -387,7 +399,7 @@ select:focus-visible {
   justify-content: space-between;
   gap: 0.5rem;
   padding-bottom: 1rem;
-  color: #435568;
+  color: #43584c;
   font-size: 0.83rem;
 }
 
@@ -418,8 +430,8 @@ select:focus-visible {
   align-items: center;
   gap: 0.6rem;
   padding-top: 0.9rem;
-  border-top: 1px solid #e8edf1;
-  color: #435568;
+  border-top: 1px solid #e4e9e5;
+  color: #43584c;
   font-size: 0.87rem;
   cursor: pointer;
 }
@@ -445,9 +457,24 @@ select:focus-visible {
 .directory-heading h2 {
   margin: 0;
   color: var(--navy);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.65rem;
   letter-spacing: -0.025em;
+}
+
+.view-panel {
+  min-width: 0;
+}
+
+.department-card .verification-note,
+.update-card .card-description {
+  margin-top: 0.25rem;
+}
+
+.department-card .primary-button,
+.update-card .primary-button {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .result-count {
@@ -462,10 +489,10 @@ select:focus-visible {
   gap: 0.7rem;
   margin-bottom: 1.35rem;
   padding: 0.85rem 1rem;
-  border: 1px solid #ead9b9;
-  border-radius: 10px;
-  color: #5e4d2e;
-  background: #fffaf1;
+  border: 1px solid #dfd6bf;
+  border-radius: 6px;
+  color: #594c31;
+  background: #fffdf7;
   font-size: 0.85rem;
   line-height: 1.5;
 }
@@ -501,7 +528,7 @@ select:focus-visible {
 }
 
 .field-group label {
-  color: #415267;
+  color: #405349;
   font-size: 0.83rem;
   font-weight: 600;
 }
@@ -515,7 +542,7 @@ select:focus-visible {
   min-height: 45px;
   padding: 0.65rem 0.8rem 0.65rem 2.45rem;
   border: 1px solid #cbd8d1;
-  border-radius: 9px;
+  border-radius: 5px;
   color: var(--ink);
   background: #fff;
 }
@@ -524,7 +551,7 @@ select:focus-visible {
   position: absolute;
   top: 50%;
   left: 0.8rem;
-  color: #708093;
+  color: #68796e;
   font-size: 1.4rem;
   line-height: 1;
   transform: translateY(-54%);
@@ -548,7 +575,7 @@ select:focus-visible {
   min-height: 250px;
   padding: 1.3rem 1.35rem 1.15rem;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: 6px;
   background: var(--surface);
   box-shadow: 0 8px 24px rgb(35 67 56 / 4%);
   transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
@@ -566,9 +593,9 @@ select:focus-visible {
   height: 38px;
   place-items: center;
   margin-bottom: 0.9rem;
-  border-radius: 11px;
-  color: #13565d;
-  background: #e4f0e9;
+  border-radius: 5px;
+  color: #1d6038;
+  background: #e7f0e8;
   font-size: 1.25rem;
 }
 
@@ -583,7 +610,7 @@ select:focus-visible {
 .service-card h3 {
   margin: 0 0 0.5rem;
   color: var(--navy);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.05rem;
   line-height: 1.35;
 }
@@ -600,7 +627,7 @@ select:focus-visible {
   margin-top: auto;
   padding: 0.25rem 0;
   border: 0;
-  color: #13565d;
+  color: var(--blue-dark);
   background: transparent;
   font-size: 0.85rem;
   font-weight: 700;
@@ -619,9 +646,9 @@ select:focus-visible {
   place-content: center;
   justify-items: center;
   padding: 1.5rem;
-  border: 1px dashed #bfcbd5;
-  border-radius: 8px;
-  color: #536477;
+  border: 1px dashed #bdc9c0;
+  border-radius: 6px;
+  color: #53635a;
   background: #fff;
   text-align: center;
 }
@@ -638,7 +665,7 @@ select:focus-visible {
 .detail-card {
   padding: 1.35rem;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: 6px;
   background: var(--surface);
   box-shadow: 0 8px 24px rgb(35 67 56 / 4%);
 }
@@ -660,7 +687,7 @@ select:focus-visible {
   padding: 0.32rem 0.6rem;
   border-radius: 20px;
   color: var(--blue-dark);
-  background: #eaf3fa;
+  background: #e8f1e9;
   font-size: 0.76rem;
   font-weight: 700;
 }
@@ -668,15 +695,48 @@ select:focus-visible {
 .detail-card h2 {
   margin: 0.8rem 0 0.55rem;
   color: var(--navy);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: 1.7rem;
   line-height: 1.3;
+}
+
+@media (max-width: 960px) {
+  .site-header {
+    height: auto;
+  }
+
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand controls"
+      "navigation navigation";
+    gap: 0.15rem 1rem;
+    height: auto;
+    padding: 0.55rem 0;
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+
+  .main-navigation {
+    grid-area: navigation;
+    justify-content: flex-start;
+  }
+
+  .navigation-tabs {
+    justify-content: flex-start;
+  }
+
+  .header-controls {
+    grid-area: controls;
+  }
 }
 
 .detail-description {
   max-width: 760px;
   margin: 0 0 1.4rem;
-  color: #526477;
+  color: #526258;
   line-height: 1.65;
 }
 
@@ -817,6 +877,10 @@ select:focus-visible {
   background: #fff;
 }
 
+.high-contrast .navigation-tabs button {
+  color: #000;
+}
+
 .high-contrast .helper-copy > p,
 .high-contrast .helper-form > label,
 .high-contrast .helper-status {
@@ -880,18 +944,26 @@ select:focus-visible {
     width: min(100% - 32px, 1120px);
   }
 
-  .site-header {
-    height: 68px;
+  .brand-logo {
+    width: 190px;
   }
 
-  .brand {
-    gap: 0.5rem;
-    font-size: 1rem;
+  .main-navigation {
+    justify-content: space-between;
   }
 
-  .brand-mark {
-    width: 31px;
-    height: 31px;
+  .navigation-tabs {
+    width: 100%;
+    gap: 0.25rem;
+  }
+
+  .navigation-tabs button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.5rem 0.2rem;
+    font-size: 0.73rem;
+    line-height: 1.2;
+    text-align: center;
   }
 
   .header-controls {
@@ -906,7 +978,7 @@ select:focus-visible {
   }
 
   .hero-content {
-    padding: 49px 0 42px;
+    padding: 42px 0 38px;
   }
 
   .resident-helper {
@@ -930,18 +1002,6 @@ select:focus-visible {
 
   .helper-submit {
     align-self: stretch;
-  }
-
-  .hero::after {
-    right: -120px;
-    width: 200px;
-    height: 200px;
-  }
-
-  .hero::before {
-    right: 20px;
-    width: 20px;
-    height: 20px;
   }
 
   .hero h1 {
@@ -1006,6 +1066,21 @@ select:focus-visible {
     flex-direction: column;
     justify-content: center;
     padding: 1.25rem 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "controls"
+      "navigation";
+    gap: 0.35rem;
+  }
+
+  .header-controls {
+    justify-self: start;
   }
 }
 

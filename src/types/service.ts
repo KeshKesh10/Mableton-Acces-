@@ -28,3 +28,12 @@ export interface Service {
   checkedAt: string;
   verificationStatus: "link-only";
 }
+
+export interface Department {
+  id: string;
+  name: LocalizedText;
+  description: LocalizedText;
+  sourceName: string;
+  sourceUrl: string;
+  checkedAt: string;
+}
