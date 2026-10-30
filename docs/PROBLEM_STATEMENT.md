@@ -36,7 +36,7 @@ The app addresses a narrow information-navigation problem: a resident may know t
 
 The app is especially intended to reduce the extra work of navigating City information for residents who are not comfortable using English. The translations are drafts, and the linked Mableton.gov pages may still be in English; the prototype does not guarantee translated source documents or City-approved translations.
 
-The app does **not** resolve the City/county responsibility split, provide verified step-by-step service instructions, make the official website accessible, or guarantee that an external page is available in a selected language. It helps residents find a likely official next step, then hands them off to the source organization. The calendar, Agenda Center, and Archive Center are live external links; the app does not cache or reproduce their current contents.
+The app does **not** resolve the City/county responsibility split, provide verified step-by-step service instructions, make the official website accessible, or guarantee that an external page is available in a selected language. It helps residents find a likely official next step, then hands them off to the source organization. The meetings view fetches a short-lived rolling calendar from the public CivicClerk feed; official City Calendar, Agenda Center, and Archive Center links remain available and should be checked for authoritative notices.
 
 ## Language selection and local context
 

@@ -24,15 +24,19 @@ English summaries are adapted from the City's department descriptions. English, 
 
 ## Current meetings and documents
 
-The meetings and documents view links directly to the City's live pages:
+The meetings and documents view shows a rolling three-month calendar of upcoming and recent CivicClerk meeting records. It displays posted meeting details, agendas and minutes, links to recordings when available, and an in-page PDF preview. The browser fetches this feed directly from `https://mabletonga.api.civicclerk.com/v1` using the shared calendar loader. This works locally and on static GitHub Pages without a Gemini key or a serverless deployment. An optional server-side `/api/city-calendar` endpoint reuses the same loader. Mock records exist only in automated tests, not the application.
+
+The view also links directly to the City's live pages:
 
 | Source | What residents can find | Link |
 |---|---|---|
-| City Calendar | Upcoming meetings and community events | [Calendar](https://www.mableton.gov/Calendar.aspx) |
+| City Calendar | Official City calendar; check here for the latest notices | [Calendar](https://www.mableton.gov/Calendar.aspx) |
 | Agenda Center | Current and past agendas and minutes for boards and commissions | [Agendas and minutes](https://www.mableton.gov/AgendaCenter) |
 | Archive Center | Recent City archives and searchable categories such as budgets, ordinances, plans, and meeting materials | [City archives](https://www.mableton.gov/ArchiveCenter) |
 
-The app does not cache, copy, or summarize event dates or documents. Residents follow the official links for the most recent notices and files. The Archive Center page was checked on October 29, 2026 and listed 2026 planning and zoning materials, budgets, and City ordinances. If Mableton.gov changes its pages or blocks access, the links remain the handoff point; the app does not claim that a particular event or document is current.
+The live meeting feed is a convenience view, not a replacement for official City notices. CivicClerk may publish items before they appear in this app; verify current details and authoritative notices on Mableton.gov or the linked CivicClerk record. Meeting times are displayed as the local wall-clock times published by the City. Published PDFs are fetched from CivicClerk and rendered using a self-hosted PDF.js worker, with previous/next-page controls and extracted page text for assistive technology. This avoids CivicClerk's download-only headers and browsers without native PDF embedding. Original document and meeting-record links remain available; non-PDF files and unsupported PDFs show a preview error rather than an empty frame. Meeting titles and document contents remain in the source language.
+
+The Archive Center page was checked on October 29, 2026 and listed 2026 planning and zoning materials, budgets, and City ordinances. If Mableton.gov or CivicClerk changes its pages or blocks access, the live feed may be unavailable; official-source links remain available as handoffs.
 
 ## Original resource links
 
@@ -56,7 +60,7 @@ The nearby Cobb County School District's [International Welcome Center](https://
 
 - Department summaries were checked against the City's Departments page on October 29, 2026. Individual pages are linked for residents to confirm current details.
 - Summaries do not establish service eligibility, responsible agency for a specific case, office hours, contact details, or step-by-step procedures.
-- The calendar, Agenda Center, and Archive Center are live external handoffs. The app does not automatically ingest or monitor their content.
+- The calendar feed is fetched on demand from the public CivicClerk API. The optional serverless endpoint caches successful responses briefly, but the browser loads the public feed directly. Neither is a permanent archive or a guarantee that every City posting is represented.
 - Non-English text is draft translation and has not received qualified human review or City approval.
 - Review every source before a pilot and update the static JSON data when a department summary or link changes.
 - The prototype does not collect, store, or send resident search text or personal information.

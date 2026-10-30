@@ -8,12 +8,14 @@
 - A labeled tab list for switching among services, departments, and meetings/documents without navigating through one long list. Left/right arrow keys and Home/End move between tabs.
 - Semantic header, main, tabs and tab panel, sections, headings, lists, and footer.
 - Associated labels for search and category controls; accessible names for text-size controls.
-- A labeled resident-help search prompt with keyboard operation and a polite status announcement when local directory matches are found.
+- Top-right language, text-size, and contrast controls in the shared site header.
+- A labeled local service-directory search with keyboard operation and a polite status announcement when local matches are found.
+- A labeled English/Spanish assistant form, visible loading and error messages, focus moved to completed responses, screen-reader announcements, source links, and text-to-speech controls for answers.
 - Keyboard-operable native inputs, buttons, selects, and links, plus a skip-to-main-content link.
 - Department search across translated department names and summaries; live City calendar, agenda, and archive links.
 - A visible `:focus-visible` outline.
 - Text alternatives for the meaning of controls and result-count / status announcements.
-- Optional browser speech output for the selected resource description in the selected language. A language-matched installed voice is required; the page displays a fallback message if speech or a matching voice is unavailable.
+- Optional browser speech output for a selected resource description or assistant answer. A language-matched installed voice is required; the page displays a fallback message if speech or a matching voice is unavailable.
 - A reduced-motion media query.
 
 ## Testing procedure
@@ -22,4 +24,4 @@ Before any pilot, complete the manual checks in [TESTING.md](./TESTING.md), incl
 
 ## Limitations
 
-No formal WCAG audit, screen-reader test, resident usability test, or systematic color-contrast measurement has been completed. High-contrast mode and text scaling are prototype controls, not proof of conformance. Speech synthesis depends on browser and operating-system voices, which may not be installed for every language. Non-English text is a draft and has not been professionally reviewed. The project does not claim WCAG 2.2 AA conformance.
+No formal WCAG audit, screen-reader test, resident usability test, or systematic color-contrast measurement has been completed. High-contrast mode and text scaling are prototype controls, not proof of conformance. Assistant screen-reader announcements and speech have not been formally tested. Speech synthesis depends on browser and operating-system voices, which may not be installed for every language. Non-English text is a draft and has not been professionally reviewed. The project does not claim WCAG 2.2 AA conformance.

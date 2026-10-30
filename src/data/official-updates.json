@@ -1,0 +1,23 @@
+[
+  {
+    "id": "calendar",
+    "url": "https://www.mableton.gov/Calendar.aspx",
+    "icon": "▦",
+    "sourceName": "Mableton City Calendar",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "agendas",
+    "url": "https://www.mableton.gov/AgendaCenter",
+    "icon": "☷",
+    "sourceName": "Mableton Agenda Center",
+    "checkedAt": "2026-10-29"
+  },
+  {
+    "id": "archives",
+    "url": "https://www.mableton.gov/ArchiveCenter",
+    "icon": "▤",
+    "sourceName": "Mableton Archive Center",
+    "checkedAt": "2026-10-29"
+  }
+]

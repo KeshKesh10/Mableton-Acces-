@@ -5,10 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && npm run check:api && vite build",
+    "check:api": "tsc -p tsconfig.api.json --noEmit",
+    "test": "node --experimental-strip-types --test api/assistant.test.ts api/ask.test.ts api/city-calendar.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@google/genai": "^2.32.0",
+    "pdfjs-dist": "^6.4.299",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

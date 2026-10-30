@@ -1,7 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import departmentsJson from "./data/departments.json";
+import officialUpdateLinks from "./data/official-updates.json";
 import servicesJson from "./data/services.json";
-import { translations } from "./translations/translations";
+import { fetchCityCalendar } from "./lib/city-calendar";
+import {
+  assistantTranslations,
+  translations,
+} from "./translations/translations";
+import { meetingTranslations } from "./translations/meeting";
 import type {
   Department,
   Language,
@@ -9,6 +15,13 @@ import type {
   Service,
   ServiceCategory,
 } from "./types/service";
+import type {
+  CityCalendarData,
+  CityMeeting,
+  MeetingDocument,
+} from "./types/meeting";
+
+const PdfPreview = lazy(() => import("./components/PdfPreview"));
 
 const categories: ServiceCategory[] = [
   "government",
@@ -21,23 +34,18 @@ const categories: ServiceCategory[] = [
 const appViews = ["services", "departments", "updates"] as const;
 type AppView = (typeof appViews)[number];
 
-const officialUpdateLinks = [
-  {
-    id: "calendar",
-    url: "https://www.mableton.gov/Calendar.aspx",
-    icon: "▦",
-  },
-  {
-    id: "agendas",
-    url: "https://www.mableton.gov/AgendaCenter",
-    icon: "☷",
-  },
-  {
-    id: "archives",
-    url: "https://www.mableton.gov/ArchiveCenter",
-    icon: "▤",
-  },
-] as const;
+interface AssistantSource {
+  id: string;
+  title: string;
+  url: string;
+  checkedAt: string;
+}
+
+interface AssistantResponse {
+  answer: string;
+  sources: AssistantSource[];
+  status: "answered" | "unsupported";
+}
 
 const speechLocales: Record<Language, string> = {
   en: "en-US",
@@ -104,6 +112,59 @@ function isDepartment(value: unknown): value is Department {
   );
 }
 
+function isAssistantResponse(value: unknown): value is AssistantResponse {
+  if (
+    !isRecord(value) ||
+    typeof value.answer !== "string" ||
+    (value.status !== "answered" && value.status !== "unsupported") ||
+    !Array.isArray(value.sources) ||
+    value.sources.length > 4 ||
+    (value.status === "answered" && value.sources.length === 0) ||
+    (value.status === "unsupported" && value.sources.length > 0)
+  ) {
+    return false;
+  }
+
+  return value.sources.every(
+    (source) =>
+      isRecord(source) &&
+      typeof source.id === "string" &&
+      typeof source.title === "string" &&
+      typeof source.checkedAt === "string" &&
+      typeof source.url === "string" &&
+      (() => {
+        try {
+          return (
+            new URL(source.url).protocol === "https:" &&
+            trustedSourceUrls.has(source.url)
+          );
+        } catch {
+          return false;
+        }
+      })(),
+  );
+}
+
+function meetingDateTime(value: string, language: Language): string {
+  // CivicClerk encodes the City's published wall-clock time with a Z suffix.
+  return new Intl.DateTimeFormat(speechLocales[language], {
+    dateStyle: "full",
+    timeStyle: "short",
+    timeZone: "UTC",
+  }).format(new Date(value));
+}
+
+function documentTypeLabel(
+  document: MeetingDocument,
+  labels: (typeof meetingTranslations)[Language],
+): string {
+  const type = `${document.type} ${document.name}`.toLocaleLowerCase();
+  if (type.includes("minute")) return labels.minutes;
+  if (type.includes("packet")) return labels.agendaPacket;
+  if (type.includes("agenda")) return labels.agenda;
+  return labels.document;
+}
+
 const services = servicesJson.map((service, index) => {
   if (!isService(service)) {
     throw new Error(`Invalid service data at index ${index} in services.json`);
@@ -117,6 +178,12 @@ const departments = departmentsJson.map((department, index) => {
   }
   return department;
 });
+
+const trustedSourceUrls = new Set([
+  ...services.map((service) => service.sourceUrl),
+  ...departments.map((department) => department.sourceUrl),
+  ...officialUpdateLinks.map((update) => update.url),
+]);
 
 function findServices(
   query: string,
@@ -158,12 +225,30 @@ function App() {
   const [departmentQuery, setDepartmentQuery] = useState("");
   const [residentQuestion, setResidentQuestion] = useState("");
   const [residentHelpMessage, setResidentHelpMessage] = useState("");
+  const [assistantQuestion, setAssistantQuestion] = useState("");
+  const [assistantAnswer, setAssistantAnswer] = useState<AssistantResponse | null>(null);
+  const [assistantMessage, setAssistantMessage] = useState("");
+  const [assistantLoading, setAssistantLoading] = useState(false);
   const [category, setCategory] = useState<ServiceCategory | "all">("all");
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [textScale, setTextScale] = useState(100);
   const [highContrast, setHighContrast] = useState(false);
   const [speechMessage, setSpeechMessage] = useState("");
+  const [calendarData, setCalendarData] = useState<CityCalendarData | null>(null);
+  const [calendarLoading, setCalendarLoading] = useState(false);
+  const [calendarError, setCalendarError] = useState(false);
+  const [calendarRequestId, setCalendarRequestId] = useState(0);
+  const [selectedDocument, setSelectedDocument] = useState<MeetingDocument | null>(
+    null,
+  );
+  const assistantResponseRef = useRef<HTMLDivElement>(null);
+  const documentPreviewRef = useRef<HTMLElement>(null);
+  const previewTriggerRef = useRef<HTMLButtonElement | null>(null);
   const t = translations[language];
+  const meetingText = meetingTranslations[language];
+  const ai = assistantTranslations[language];
+  const assistantLanguage = language === "es" ? "es" : language === "en" ? "en" : null;
+  const assistantEnabled = import.meta.env.VITE_AI_ENABLED === "true";
   const pageHeading =
     activeView === "services"
       ? t.tagline
@@ -175,7 +260,7 @@ function App() {
       ? t.introduction
       : activeView === "departments"
         ? t.departmentsDescription
-        : t.updatesDescription;
+        : meetingText.description;
 
   useEffect(() => {
     document.documentElement.lang = language === "zh" ? "zh-Hans" : language;
@@ -185,6 +270,44 @@ function App() {
       document.documentElement.style.fontSize = "";
     };
   }, [language, pageHeading, textScale, t.brand]);
+
+  useEffect(() => {
+    if (activeView !== "updates" || calendarData) return;
+
+    const controller = new AbortController();
+    let isCurrent = true;
+    setCalendarLoading(true);
+    setCalendarError(false);
+
+    async function loadCalendar() {
+      try {
+        const body = await fetchCityCalendar(controller.signal);
+        if (isCurrent) setCalendarData(body);
+      } catch {
+        if (isCurrent && !controller.signal.aborted) setCalendarError(true);
+      } finally {
+        if (isCurrent) setCalendarLoading(false);
+      }
+    }
+
+    void loadCalendar();
+    return () => {
+      isCurrent = false;
+      controller.abort();
+    };
+  }, [activeView, calendarData, calendarRequestId]);
+
+  useEffect(() => {
+    if (selectedDocument && activeView === "updates") {
+      documentPreviewRef.current?.focus({ preventScroll: true });
+      documentPreviewRef.current?.scrollIntoView({ block: "start" });
+    }
+  }, [selectedDocument, activeView]);
+
+  function closeDocumentPreview() {
+    setSelectedDocument(null);
+    previewTriggerRef.current?.focus();
+  }
 
   const filteredServices = useMemo(() => {
     const results = findServices(query, language, t.categoryNames);
@@ -215,6 +338,105 @@ function App() {
       description: t.archivesDescription,
     },
   ];
+
+  function renderMeetingSection(
+    heading: string,
+    emptyMessage: string,
+    meetings: CityMeeting[],
+  ) {
+    return (
+      <section className="meeting-section" aria-label={heading}>
+        <h2>{heading}</h2>
+        {meetings.length > 0 ? (
+          <div className="meeting-grid">
+            {meetings.map((meeting) => (
+              <article className="meeting-card" key={meeting.id}>
+                <p className="meeting-date">
+                  {meetingDateTime(meeting.startsAt, language)}
+                </p>
+                <h3>{meeting.title}</h3>
+                {meeting.category && (
+                  <p className="meeting-category">{meeting.category}</p>
+                )}
+                {meeting.description && (
+                  <p className="meeting-description">{meeting.description}</p>
+                )}
+                {meeting.location && (
+                  <p className="meeting-location">
+                    <strong>{meetingText.location}:</strong> {meeting.location}
+                  </p>
+                )}
+                {meeting.documents.length > 0 && (
+                  <div className="meeting-documents">
+                    <h4>{meetingText.documentsHeading}</h4>
+                    <ul>
+                      {meeting.documents.map((document) => (
+                        <li key={document.id}>
+                          <span>
+                            <span className="meeting-document-type">
+                              {documentTypeLabel(document, meetingText)}
+                            </span>
+                            <a
+                              href={document.url}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {document.name}
+                              <span className="external-icon" aria-hidden="true">↗</span>
+                            </a>
+                          </span>
+                          <button
+                            type="button"
+                            className="text-link"
+                            aria-controls="document-preview"
+                            aria-expanded={selectedDocument?.id === document.id}
+                            onClick={(event) => {
+                              previewTriggerRef.current = event.currentTarget;
+                              setSelectedDocument((current) =>
+                                current?.id === document.id ? null : document,
+                              );
+                            }}
+                          >
+                            {selectedDocument?.id === document.id
+                              ? meetingText.hidePreview
+                              : meetingText.previewDocument}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div className="meeting-actions">
+                  {meeting.videoUrl && (
+                    <a
+                      className="secondary-button"
+                      href={meeting.videoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {meetingText.watchMeeting}
+                      <span className="external-icon" aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  <a
+                    className="text-link"
+                    href={meeting.eventUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {meetingText.openMeeting}
+                    <span className="external-icon" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="meeting-empty">{emptyMessage}</p>
+        )}
+      </section>
+    );
+  }
 
   function handleTabKeyDown(
     event: React.KeyboardEvent<HTMLButtonElement>,
@@ -261,7 +483,64 @@ function App() {
     });
   }
 
+  async function askAssistant(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const question = assistantQuestion.trim();
+    if (!question || !assistantLanguage || !assistantEnabled) {
+      setAssistantMessage(
+        assistantEnabled ? ai.languageNotice : ai.staticUnavailable,
+      );
+      return;
+    }
+
+    setAssistantLoading(true);
+    setAssistantMessage("");
+    setAssistantAnswer(null);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 25_000);
+
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, language: assistantLanguage }),
+        signal: controller.signal,
+      });
+      const body: unknown = await response.json();
+
+      if (response.status === 429) {
+        setAssistantMessage(ai.rateLimited);
+        return;
+      }
+      if (!response.ok || !isAssistantResponse(body)) {
+        setAssistantMessage(ai.unavailable);
+        return;
+      }
+
+      setAssistantAnswer(body);
+      requestAnimationFrame(() => assistantResponseRef.current?.focus());
+    } catch {
+      setAssistantMessage(ai.unavailable);
+    } finally {
+      window.clearTimeout(timeout);
+      setAssistantLoading(false);
+    }
+  }
+
   function readDescription(service: Service) {
+    speakText(
+      `${service.name[language]}. ${service.description[language]} ${service.instructions[language]}`,
+      language,
+    );
+  }
+
+  function readAssistantAnswer() {
+    if (assistantAnswer) {
+      speakText(assistantAnswer.answer, assistantLanguage ?? "en");
+    }
+  }
+
+  function speakText(text: string, speechLanguage: Language) {
     setSpeechMessage("");
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
       setSpeechMessage(t.speechUnavailable);
@@ -269,18 +548,16 @@ function App() {
     }
 
     window.speechSynthesis.cancel();
-    const locale = speechLocales[language];
+    const locale = speechLocales[speechLanguage];
     const voice = window.speechSynthesis
       .getVoices()
-      .find((item) => item.lang.toLowerCase().startsWith(language));
+      .find((item) => item.lang.toLowerCase().startsWith(speechLanguage));
     if (!voice) {
-      setSpeechMessage(t.voiceUnavailable(languageNames[language]));
+      setSpeechMessage(t.voiceUnavailable(languageNames[speechLanguage]));
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(
-      `${service.name[language]}. ${service.description[language]} ${service.instructions[language]}`,
-    );
+    const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = voice.lang || locale;
     utterance.voice = voice;
     utterance.onerror = () => setSpeechMessage(t.speechError);
@@ -348,23 +625,57 @@ function App() {
             </div>
           </nav>
           <div className="header-controls">
-            <label htmlFor="language-select">{t.language}</label>
-            <select
-              id="language-select"
-              value={language}
-              onChange={(event) => {
-                setLanguage(event.target.value as Language);
-                setSpeechMessage("");
-                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-              }}
-            >
-              <option value="en">English</option>
-              <option value="es">Español</option>
-              <option value="zh">中文（简体）</option>
-              <option value="vi">Tiếng Việt</option>
-              <option value="ko">한국어</option>
-              <option value="pt">Português</option>
-            </select>
+            <div className="language-control">
+              <label htmlFor="language-select">{t.language}</label>
+              <select
+                id="language-select"
+                value={language}
+                onChange={(event) => {
+                  setLanguage(event.target.value as Language);
+                  setSpeechMessage("");
+                  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                }}
+              >
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="zh">中文（简体）</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="ko">한국어</option>
+                <option value="pt">Português</option>
+              </select>
+            </div>
+            <aside className="accessibility-panel" aria-labelledby="accessibility-heading">
+              <h2 id="accessibility-heading">{t.accessibilityHeading}</h2>
+              <div className="text-size-control">
+                <span>{t.textSize}: {textScale}%</span>
+                <div className="button-pair">
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label={t.decreaseText}
+                    onClick={() => setTextScale((size) => Math.max(85, size - 5))}
+                  >
+                    A−
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label={t.increaseText}
+                    onClick={() => setTextScale((size) => Math.min(140, size + 5))}
+                  >
+                    A+
+                  </button>
+                </div>
+              </div>
+              <label className="contrast-toggle">
+                <input
+                  type="checkbox"
+                  checked={highContrast}
+                  onChange={(event) => setHighContrast(event.target.checked)}
+                />
+                <span>{t.highContrast}</span>
+              </label>
+            </aside>
           </div>
         </div>
       </header>
@@ -390,12 +701,125 @@ function App() {
         </section>
 
         {activeView === "services" && (
+          <section className="assistant-panel" aria-labelledby="assistant-heading">
+            <div className="assistant-copy">
+              <p className="eyebrow">{ai.automatedLabel}</p>
+              <h2 id="assistant-heading">{ai.title}</h2>
+              <p>{ai.description}</p>
+              <p className="assistant-disclaimer">{ai.disclaimer}</p>
+            </div>
+            <div className="assistant-content">
+              <form className="helper-form" onSubmit={askAssistant}>
+                <label htmlFor="assistant-question">{ai.questionLabel}</label>
+                <div className="helper-input-row">
+                  <input
+                    id="assistant-question"
+                    type="search"
+                    value={assistantQuestion}
+                    onChange={(event) => setAssistantQuestion(event.target.value)}
+                    placeholder={ai.placeholder}
+                    maxLength={500}
+                    required
+                    disabled={assistantLoading || !assistantLanguage || !assistantEnabled}
+                  />
+                  <button
+                    type="submit"
+                    className="helper-submit"
+                    disabled={assistantLoading || !assistantLanguage || !assistantEnabled}
+                  >
+                    {assistantLoading ? ai.loading : ai.submit}
+                  </button>
+                </div>
+              </form>
+              <div className="assistant-suggestions" aria-label={ai.suggestionsLabel}>
+                {ai.suggestions.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    className="assistant-suggestion"
+                    onClick={() => setAssistantQuestion(suggestion)}
+                    disabled={assistantLoading || !assistantLanguage || !assistantEnabled}
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+              {!assistantEnabled ? (
+                <p className="assistant-language-note" role="note">
+                  {ai.staticUnavailable}
+                </p>
+              ) : !assistantLanguage ? (
+                <p className="assistant-language-note">{ai.languageNotice}</p>
+              ) : null}
+              {assistantLoading && (
+                <p className="helper-status" role="status" aria-live="polite">
+                  {ai.loading}
+                </p>
+              )}
+              {assistantMessage && (
+                <p className="helper-status" role="status" aria-live="polite">
+                  {assistantMessage}
+                </p>
+              )}
+              {assistantAnswer && (
+                <div
+                  className="assistant-response"
+                  ref={assistantResponseRef}
+                  tabIndex={-1}
+                  role="region"
+                  aria-label={ai.responseLabel}
+                  aria-live="polite"
+                >
+                  <p>{assistantAnswer.answer}</p>
+                  {assistantAnswer.sources.length > 0 && (
+                    <div className="assistant-sources">
+                      <h3>{ai.sourcesLabel}</h3>
+                      <ul>
+                        {assistantAnswer.sources.map((source) => (
+                          <li key={source.id}>
+                            <a href={source.url} target="_blank" rel="noreferrer">
+                              {source.title}
+                              <span className="external-icon" aria-hidden="true">↗</span>
+                            </a>
+                            <span className="assistant-source-date">
+                              {ai.checkedLabel}: {source.checkedAt}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={readAssistantAnswer}
+                  >
+                    {ai.listen}
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={stopSpeech}
+                  >
+                    {t.stopSpeech}
+                  </button>
+                  {speechMessage && (
+                    <p className="status-message" role="status">
+                      {speechMessage}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {activeView === "services" && (
         <section className="resident-helper" aria-labelledby="resident-helper-heading">
           <div className="helper-copy">
             <div className="helper-heading-row">
               <span className="helper-mark" aria-hidden="true">✦</span>
               <h2 id="resident-helper-heading">{t.residentHelp}</h2>
-              <span className="ai-coming-soon">{t.aiComingSoon}</span>
             </div>
             <p>{t.helperDescription}</p>
             <p className="helper-footnote">{t.helperFootnote}</p>
@@ -425,39 +849,6 @@ function App() {
         )}
 
         <div className="content-layout">
-          <aside className="accessibility-panel" aria-labelledby="accessibility-heading">
-            <h2 id="accessibility-heading">{t.accessibilityHeading}</h2>
-            <div className="text-size-control">
-              <span>{t.textSize}: {textScale}%</span>
-              <div className="button-pair">
-                <button
-                  type="button"
-                  className="icon-button"
-                  aria-label={t.decreaseText}
-                  onClick={() => setTextScale((size) => Math.max(85, size - 5))}
-                >
-                  A−
-                </button>
-                <button
-                  type="button"
-                  className="icon-button"
-                  aria-label={t.increaseText}
-                  onClick={() => setTextScale((size) => Math.min(140, size + 5))}
-                >
-                  A+
-                </button>
-              </div>
-            </div>
-            <label className="contrast-toggle">
-              <input
-                type="checkbox"
-                checked={highContrast}
-                onChange={(event) => setHighContrast(event.target.checked)}
-              />
-              <span>{t.highContrast}</span>
-            </label>
-          </aside>
-
           <section
             className="view-panel"
             id="main-view"
@@ -675,7 +1066,94 @@ function App() {
             <section className="directory" aria-labelledby="page-title">
               <div className="source-notice" role="note">
                 <span className="notice-icon" aria-hidden="true">i</span>
-                <p>{t.updatesSourceNotice}</p>
+                <p>{meetingText.sourceNotice}</p>
+              </div>
+
+              <div className="meeting-calendar">
+                <div className="calendar-toolbar">
+                  {calendarData && (
+                    <p className="calendar-checked">
+                      {meetingText.calendarChecked}:{" "}
+                      {new Intl.DateTimeFormat(speechLocales[language], {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                        timeZone: "America/New_York",
+                      }).format(new Date(calendarData.checkedAt))}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    disabled={calendarLoading}
+                    onClick={() => {
+                      setCalendarData(null);
+                      setCalendarError(false);
+                      setSelectedDocument(null);
+                      setCalendarRequestId((current) => current + 1);
+                    }}
+                  >
+                    {meetingText.refresh}
+                  </button>
+                </div>
+                {calendarLoading && (
+                  <p className="meeting-status" role="status" aria-live="polite">
+                    {meetingText.loading}
+                  </p>
+                )}
+                {calendarError && (
+                  <p className="meeting-error" role="alert">
+                    {meetingText.error}
+                  </p>
+                )}
+                {selectedDocument && (
+                  <section
+                    id="document-preview"
+                    className="document-preview"
+                    aria-label={selectedDocument.name}
+                    ref={documentPreviewRef}
+                    tabIndex={-1}
+                  >
+                    <div className="document-preview-heading">
+                      <h2>{selectedDocument.name}</h2>
+                      <button
+                        type="button"
+                        className="secondary-button"
+                        onClick={closeDocumentPreview}
+                      >
+                        {meetingText.closePreview}
+                      </button>
+                    </div>
+                    <Suspense fallback={<p role="status">{meetingText.pdfLoading}</p>}>
+                      <PdfPreview
+                        key={selectedDocument.id}
+                        document={selectedDocument}
+                        language={language}
+                      />
+                    </Suspense>
+                    <a
+                      href={selectedDocument.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {meetingText.openDocument}
+                      <span className="external-icon" aria-hidden="true">↗</span>
+                    </a>
+                  </section>
+                )}
+                {calendarData && (
+                  <>
+                    {renderMeetingSection(
+                      meetingText.upcomingHeading,
+                      meetingText.noUpcoming,
+                      calendarData.upcomingEvents,
+                    )}
+                    {renderMeetingSection(
+                      meetingText.recentHeading,
+                      meetingText.noRecent,
+                      calendarData.recentEvents,
+                    )}
+                  </>
+                )}
               </div>
 
               <div className="service-grid updates-grid">

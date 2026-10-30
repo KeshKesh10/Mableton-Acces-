@@ -11,49 +11,50 @@ Mableton Access is our student prototype for the Georgia 311 Challenge, Team 2 �
 
 ## Problem and proposed solution
 
-Residents can have trouble finding the right City page, especially when government language or an English-only website creates an extra barrier. Mableton Access gives residents three direct paths: search for a service, browse what City departments do, or open the City's current calendar and document pages. Short department summaries are available in six languages, with direct links to the official pages for current details. This is a student prototype, not a City service.
+Residents can have trouble finding the right City page, especially when government language or an English-only website creates an extra barrier. Mableton Access offers service search, department summaries, live City calendar/document links, and an informational AI assistant. Short department summaries are available in six languages, with direct links to the official pages for current details. This is a student prototype, not a City service.
 
 ## Features
 
 - Three keyboard-accessible views for finding a service, browsing 11 City departments, and opening current meetings and documents.
 - Client-side search and category filtering across five official resource links, plus department search.
 - English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese interface and department summaries.
-- Direct links to the City's live calendar, Agenda Center, and Archive Center; the app does not copy dates or documents that could become outdated.
+- A rolling three-month view of public CivicClerk meeting records, with agenda/minutes links, video links when available, and in-page document previews, alongside direct links to the City's official calendar, Agenda Center, and Archive Center.
 - A resource details view with agency attribution, usage instructions, and source link.
-- A resident-help prompt that searches local resource links; the AI guide is labeled as coming soon and is not connected.
+- A Mableton AI Assistant backed by a server-side Gemini function, with keyword retrieval, validated source IDs, official source links, and a fallback when no relevant record exists. AI responses are informational, not official City guidance.
+- A separate local service-directory search that remains available when AI is disabled or unavailable.
 - Browser text-to-speech when a matching device voice is available.
-- Adjustable text size, high-contrast mode, visible keyboard focus, and skip navigation.
+- Adjustable text size and high-contrast controls in the top-right header, visible keyboard focus, and skip navigation.
 - A visible student-project disclaimer and a notice that the linked information needs City review.
 - An original Mableton Access wordmark in green, distinct from the City's official logo.
-- No account, resident data collection, database, external AI service, or API key.
+- No account, database, resident profile, automatic publication, or messaging. Questions sent to the assistant are processed by Gemini; do not enter sensitive personal information.
 
 ## Technology
 
-React, TypeScript, Vite, CSS, and a local JSON file. No application server or API key is required.
+React, TypeScript, Vite, CSS, static JSON, a Vercel serverless function, and Google's `@google/genai` SDK. The Gemini key is read only by the serverless function from `GEMINI_API_KEY`; it is not included in the frontend.
 
 ## Run locally
 
-Requirements: Node.js 22 or later and npm.
+Requirements: Node.js 22.13 or later and npm. Both the Vite dev server and GitHub Pages load real meeting records directly from CivicClerk's public API. Only the AI assistant requires a server-side endpoint.
 
 ```sh
 npm ci
-npm run dev
+npm run dev       # frontend with real public meeting data and PDF previews
+npm test          # API validation and retrieval tests
 ```
 
-Open the local URL printed by Vite. To create and preview a production build:
+To run the frontend and serverless function together locally, copy `.env.example` to an ignored `.env.local`, set `GEMINI_API_KEY`, change the non-secret `VITE_AI_ENABLED` flag to `true`, and run `npx vercel dev`. Do not commit `.env.local`. To create the production build:
 
 ```sh
 npm run build
-npm run preview
 ```
 
 ## Deployment
 
-The repository includes a GitHub Actions workflow for GitHub Pages. Push to `main`, then in the repository settings choose **Pages → Build and deployment → GitHub Actions**. The workflow builds the static site and deploys the `dist` directory. The Vite base path is configured for this repository name. GitHub Pages availability and terms may change; verify repository eligibility and deployment status before the demo. No custom domain or billing-enabled service is required.
+The repository includes a GitHub Actions workflow for GitHub Pages. This static deployment intentionally disables the AI assistant because Pages cannot securely host a server-side Gemini key or API route. For a working AI deployment, deploy the repository to Vercel, add `GEMINI_API_KEY` as a server-side environment variable in the project settings, and do not enable paid Gemini billing. `vercel.json` configures the function and static output. Confirm current eligibility and free-tier terms for both providers before deployment; setup and limitations are in [docs/AI_INTEGRATION.md](./docs/AI_INTEGRATION.md).
 
 ## Data sources and limitations
 
-The original resource links were supplied for this project. The department summaries are based on the City's official Departments page, checked October 29, 2026. Each summary links to the related City page. Meeting and document listings open the City's live Calendar, Agenda Center, and Archive Center rather than copying event details into this static app. See [docs/DATA_SOURCES.md](./docs/DATA_SOURCES.md) for sources and review notes.
+The original resource links were supplied for this project. The department summaries are based on the City's official Departments page, checked October 29, 2026. The AI retrieves from those summaries and the existing resource links; link-only records are not treated as verified page contents. Answers can be incomplete or wrong, and users should check the linked source. Meeting listings load real past and upcoming records directly from the public CivicClerk API; PDF.js renders published PDFs inside the app, with previous/next-page controls and links to the originals. No mock records are shipped. Official City Calendar, Agenda Center, and Archive Center links remain available. See [docs/DATA_SOURCES.md](./docs/DATA_SOURCES.md) and [docs/AI_INTEGRATION.md](./docs/AI_INTEGRATION.md) for review notes.
 
 ## Accessibility
 
@@ -69,6 +70,7 @@ The prototype includes semantic page regions, labeled search and filters, keyboa
 - [Adoption plan](./docs/ADOPTION_PLAN.md)
 - [Demo script](./docs/DEMO_SCRIPT.md)
 - [Testing checklist and results](./docs/TESTING.md)
+- [AI integration and limitations](./docs/AI_INTEGRATION.md)
 
 ## Known limitations and responsible use
 
@@ -76,8 +78,9 @@ The prototype includes semantic page regions, labeled search and filters, keyboa
 - Non-English translations are prototype drafts, not approved City translations; qualified human review and resident testing are needed before publication.
 - Speech output depends on browser support and an installed voice for the selected language. It is not a substitute for accessible text.
 - No residents have participated in a usability or accessibility study; no impact results are claimed.
-- The app does not collect personal resident information, accept reports, send messages, or provide emergency response.
-- Department summaries live in `src/data/departments.json`; a named content owner and review schedule are needed to keep them current. The meetings and documents tabs link to live City pages.
+- Do not enter personal or sensitive information in the assistant. The backend does not log question text, but questions are sent to Google Gemini for generation. The app does not accept service reports, send messages, publish AI content, or provide emergency response.
+- Gemini supports English and Spanish questions in this prototype; the translated interface does not mean AI answers are available in the other four interface languages.
+- Department summaries live in `src/data/departments.json`; a named content owner and review schedule are needed to keep them current. Meeting data is loaded on demand, not permanently archived. Source availability and browser cross-origin access are required; failures are displayed alongside official source links.
 
 ## Judging criteria
 

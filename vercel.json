@@ -1,0 +1,12 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/ask.ts": {
+      "maxDuration": 30
+    },
+    "api/city-calendar.ts": {
+      "maxDuration": 30
+    }
+  }
+}

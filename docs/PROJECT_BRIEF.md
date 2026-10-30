@@ -24,8 +24,10 @@ Mableton Access gives residents three direct paths: find a service, browse plain
 - Three top-level tabs for service search, department browsing, and meetings/documents.
 - Search and category filters for government information, resident resources, planning, City Clerk information, and a public meeting record.
 - Summaries and source links for 11 City departments, with translated draft summaries in English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese.
-- Live links to the City Calendar, Agenda Center, and Archive Center. The prototype does not copy dates or documents that could go stale.
+- A rolling three-month calendar of public meeting records, agendas, minutes, and available recordings, alongside official City Calendar, Agenda Center, and Archive Center links. The live feed is a convenience view, not a replacement for official notices.
 - Detail views with source links, agency attribution, and a reminder to confirm current information.
+- An informational Mableton AI Assistant using a server-side Gemini function, a small keyword-retrieved knowledge base, source-ID validation, and official links. It answers in English or Spanish only; a live Gemini response still needs an end-to-end test with credentials.
+- A separate local service-directory search remains available when the assistant is disabled or unavailable.
 - Browser speech output when a matching voice is installed.
 - Keyboard-operable navigation, adjustable text size, high contrast, visible focus, and responsive layouts.
 
@@ -33,17 +35,17 @@ Mableton Access gives residents three direct paths: find a service, browse plain
 
 ### Technical implementation
 
-The prototype uses React, TypeScript, Vite, CSS, and static JSON. Search runs locally in the browser. There is no database, account, AI-generated response, resident submission form, or API credential. The static build can be hosted on GitHub Pages, subject to account/repository eligibility and the platform's changing terms.
+The app uses React, TypeScript, Vite, static JSON, a Vercel serverless function, and Google's `@google/genai` SDK. Directory search runs locally. The Gemini key is held by the backend, not the browser; questions submitted to the assistant are sent to Google Gemini and are not logged or persisted by this app. There is no database, account, or resident submission/publication workflow. GitHub Pages remains a static, AI-disabled deployment; Vercel is required for the serverless route, subject to current free-plan eligibility and terms.
 
 ### Accessibility and responsible information
 
-The interface uses semantic page regions and labeled controls, keyboard-operable tabs, a skip link, visible keyboard focus, font-size controls, high contrast, and optional browser SpeechSynthesis. Five non-English languages are included as draft translations, not approved municipal translations. The language set is a pilot choice, not a measured ranking of Mableton residents' languages. The official source pages may still be in English. Neither accessibility conformance nor language quality has been audited. Human review and resident testing are prerequisites to public use.
+The interface uses semantic page regions and labeled controls, keyboard-operable tabs, a skip link, visible keyboard focus, top-right font-size and high-contrast controls, and optional browser SpeechSynthesis. AI responses have a polite screen-reader announcement, official source links, and a speech control. Five non-English interface languages are draft translations, not approved municipal translations; the AI itself accepts English and Spanish only. The language set is a pilot choice, not a measured ranking of Mableton residents' languages. The official source pages may still be in English. Neither accessibility conformance nor language quality has been audited. Human review and resident testing are prerequisites to public use.
 
 The app links to public City pages and short department summaries based on official department descriptions. It intentionally omits unverified phone numbers, hours, detailed procedures, and service eligibility claims. It collects no personal resident information and sends no messages. A City content owner should confirm agency responsibility, current URLs, and update cadence before adoption.
 
 ### Feasibility, cost, and adoption
 
-The prototype has no paid API or backend and can be built with free/open-source development tools. GitHub Pages may provide static hosting at no charge under current eligibility and terms; there is no guarantee that provider terms remain unchanged. The team has not obtained a deployment confirmation. Future costs could include domain registration, professional translation, accessibility testing, security review, staff time, or a city-supported hosting and maintenance arrangement.
+The prototype has a backend function but no billing-enabled service. Gemini model access has a limited free tier subject to project/model quotas. Vercel Hobby is for personal, non-commercial use; eligibility for this public-service context must be confirmed before deployment. GitHub Pages can host only the static demo, which disables AI. Neither provider's terms are guaranteed to remain unchanged, and the team has not obtained a deployment confirmation or verified a live Gemini answer. Future costs could include domain registration, professional translation, accessibility testing, security review, staff time, or city-supported hosting and maintenance.
 
 The adoption path is a limited city-reviewed pilot, resident usability/accessibility testing, content expansion only after verification, and a decision about linking from the official website. A named owner must review links and content regularly.
 
