@@ -26,6 +26,8 @@ export default function PdfPreview({
   const [pageText, setPageText] = useState("");
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [textFailed, setTextFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [width, setWidth] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -44,6 +46,12 @@ export default function PdfPreview({
     const controller = new AbortController();
     let active = true;
     let task: PDFDocumentLoadingTask | undefined;
+    setPdf(null);
+    setPageNumber(1);
+    setLoading(true);
+    setFailed(false);
+    setTextFailed(false);
+    setPageText("");
 
     async function loadPdf() {
       try {
@@ -60,8 +68,11 @@ export default function PdfPreview({
         task = getDocument({ data });
         const loaded = await task.promise;
         if (active) setPdf(loaded);
-      } catch {
+      } catch (error) {
         if (active) {
+          console.error("PDF preview loading failed.", {
+            type: error instanceof Error ? error.name : "UnknownError",
+          });
           setFailed(true);
           setLoading(false);
         }
@@ -72,9 +83,11 @@ export default function PdfPreview({
     return () => {
       active = false;
       controller.abort();
-      void task?.destroy();
+      void task?.destroy().catch(() => {
+        console.error("PDF preview cleanup failed.");
+      });
     };
-  }, [document.url]);
+  }, [document.url, attempt]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -85,6 +98,7 @@ export default function PdfPreview({
     let renderTask: RenderTask | undefined;
     setLoading(true);
     setFailed(false);
+    setTextFailed(false);
     setPageText("");
 
     async function renderPage() {
@@ -95,21 +109,38 @@ export default function PdfPreview({
         const scale = width / baseViewport.width;
         const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
         const viewport = page.getViewport({ scale: scale * pixelRatio });
-        targetCanvas.width = Math.ceil(viewport.width);
-        targetCanvas.height = Math.ceil(viewport.height);
-        renderTask = page.render({ canvas: targetCanvas, viewport });
+        // Render into a separate canvas so cancelled resize/page tasks cannot share it.
+        const renderedCanvas = window.document.createElement("canvas");
+        renderedCanvas.width = Math.ceil(viewport.width);
+        renderedCanvas.height = Math.ceil(viewport.height);
+        renderTask = page.render({ canvas: renderedCanvas, viewport });
         await renderTask.promise;
-        const text = await page.getTextContent();
-        if (active) {
+        if (!active) return;
+        const context = targetCanvas.getContext("2d");
+        if (!context) throw new Error("PDF canvas is unavailable");
+        targetCanvas.width = renderedCanvas.width;
+        targetCanvas.height = renderedCanvas.height;
+        context.drawImage(renderedCanvas, 0, 0);
+        setLoading(false);
+        try {
+          const text = await page.getTextContent();
+          if (!active) return;
           setPageText(
             text.items
               .flatMap((item) => ("str" in item ? [item.str] : []))
               .join(" "),
           );
-          setLoading(false);
+        } catch {
+          if (active) {
+            console.error("PDF preview text extraction failed.");
+            setTextFailed(true);
+          }
         }
-      } catch {
+      } catch (error) {
         if (active) {
+          console.error("PDF page rendering failed.", {
+            type: error instanceof Error ? error.name : "UnknownError",
+          });
           setFailed(true);
           setLoading(false);
         }
@@ -149,7 +180,19 @@ export default function PdfPreview({
         </div>
       )}
       {loading && <p role="status">{labels.pdfLoading}</p>}
-      {failed && <p className="meeting-error" role="alert">{labels.pdfError}</p>}
+      {failed && (
+        <div className="meeting-error" role="alert">
+          <p>{labels.pdfError}</p>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={() => setAttempt((current) => current + 1)}
+          >
+            {labels.retryPreview}
+          </button>
+        </div>
+      )}
+      {textFailed && <p role="status">{labels.pdfNoText}</p>}
       <div className="pdf-page" ref={containerRef} aria-busy={loading}>
         <canvas
           ref={canvasRef}

@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/ask.ts": {
-      "maxDuration": 30
+      "maxDuration": 90
     },
     "api/city-calendar.ts": {
       "maxDuration": 30

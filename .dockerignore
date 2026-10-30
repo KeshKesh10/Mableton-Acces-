@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+node_modules
+dist
+.vercel
+.DS_Store
+*.tsbuildinfo
+npm-debug.log*
+docs
+**/*.test.ts

@@ -5,16 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start": "node --experimental-strip-types server/index.ts",
     "build": "tsc -b && npm run check:api && vite build",
     "check:api": "tsc -p tsconfig.api.json --noEmit",
-    "test": "node --experimental-strip-types --test api/assistant.test.ts api/ask.test.ts api/city-calendar.test.ts",
+    "test": "node --experimental-strip-types --test api/assistant.test.ts api/ask.test.ts api/research.test.ts api/city-calendar.test.ts api/departments.test.ts dev/api.test.ts src/lib/service-matcher.test.ts server/index.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",
+    "cheerio": "^1.2.0",
+    "lucide-react": "^0.468.0",
     "pdfjs-dist": "^6.4.299",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "sirv": "^3.0.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

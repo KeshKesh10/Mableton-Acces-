@@ -1,51 +1,35 @@
-# Problem Statement
+# Problem statement
 
-## The challenge
+## Knowing what you need isn't the same as knowing where to look
 
-As one of Georgia's newest cities, Mableton faces the challenge of making government services, public information, and community resources accessible to its diverse population.
+A resident may know they want a meeting agenda, information about a permit, or help with a neglected property. They may not know the department name, the right search term, or whether the City, Cobb County, Georgia, or a federal agency handles it.
 
-Residents who face language barriers, disabilities, limited digital literacy, or difficulty navigating government websites may struggle to locate and understand essential city services.
+Government terminology, unfamiliar websites, small text, disability-related barriers, and information in a less comfortable language can make that search harder. These are the problems we designed around, not findings from a resident survey. We have not measured how often they occur or how much time this app saves.
 
-Mableton's public planning materials identify language translation, disability accommodations, technology access, and inclusive community engagement as important considerations.
+## The part we can help with
 
-Additionally, some government services are administered by the City of Mableton, while others remain the responsibility of Cobb County. This division creates the potential for confusion when residents attempt to identify the correct agency.
+Mableton Access brings a small resource directory, explanations of 11 departments, real public meeting records, and an informational AI assistant into four clear views. Residents can read short guidance and meeting PDFs in the app, while keeping the original source one click away.
 
-Our challenge is to develop a free, accessible, and multilingual digital solution that helps Mableton residents find, understand, and access verified government information regardless of language, age, disability, or technical experience.
+The interface offers six languages, text scaling, contrast controls, keyboard access, and optional speech. The guided finder and local search work without AI. The AI can read official government pages for a resident's own question; it is not limited to the example buttons.
 
-The solution must be practical for residents to use independently and realistic for a small city staff to maintain.
+That can make a starting point easier to find. It cannot deliver the service, decide jurisdiction for every issue, guarantee a correct AI answer, or make an inaccessible external document accessible. Each AI question is independent, not remembered chat history.
 
-## Background and public evidence
+## What the public sources establish
 
-The supplied public-source list includes the City of Mableton website and Resident Resource Guide, the Mableton 2045 Comprehensive Plan, the Office of the City Clerk page, and a January 24, 2024 special-meeting packet. These sources identify official starting points for city information, resident resources, planning material, city clerk information, and a public meeting record.
+The original source list contains the City website, Resident Resource Guide, 2045 Comprehensive Plan, City Clerk page, and a January 2024 meeting packet. We use them as starting points, not proof of claims about residents' experiences.
 
-**Source-access limitation:** On October 28, 2026, direct requests from the development environment to the four initially supplied `mableton.gov` pages returned HTTP 403. On October 29, the official Departments page and the current Calendar, Agenda Center, and Archive Center were reviewed through a browser research tool. Department summaries use the City's department descriptions, but do not reproduce detailed procedures. The special-meeting PDF URL was reachable, but its text was not extractable using available tools. The statement above that planning materials identify particular considerations is part of the project brief supplied by the team and must be checked against the source documents before it is treated as independently verified evidence.
+Direct requests to the original City pages were blocked with HTTP 403 on October 28, 2026. Other official department and calendar pages were reviewed through a browser research tool on October 29. Department summaries reflect those public descriptions, not verified step-by-step procedures. The historical meeting packet's contents and the comprehensive plan's findings were not independently summarized. See [Data sources](./DATA_SOURCES.md) for individual URLs and access outcomes.
 
-## Residents and barriers
+The team's supplied brief discusses translation, disability accommodations, technology access, and inclusive engagement. Those planning claims need checking against the actual source documents before being presented as independently verified evidence.
 
-The intended audience includes people who primarily speak languages other than English, older adults who prefer simple navigation, people with visual impairments or other disabilities, assistive-technology users, residents with limited digital literacy, people uncertain whether a city or county office handles an issue, and anyone looking for government information.
+## Language and access are questions for residents, too
 
-These are design considerations, not assumptions that all members of a group have the same needs. Potential barriers include finding a relevant page among many links, understanding government terminology, reading small text, using a mouse-only interface, or accessing information in a preferred language. The project has not yet tested the prevalence or severity of these barriers among Mableton residents.
+English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese are the pilot choices. They are not a measured ranking of Mableton languages. Nearby Cobb County School District translation services provide context, not city-level language-prevalence evidence.
 
-## Why it matters
+The translations are drafts, source pages may still be English-only, and browser voices vary. We need qualified language review, an accessibility audit, and resident testing before calling the design inclusive in practice.
 
-If people cannot find a reliable source or identify the responsible government organization, they may spend unnecessary time searching or fail to locate the information they need. The prototype focuses on discoverability and clear handoff to original sources; it does not resolve service delivery, agency jurisdiction, or language access by itself.
+## What success would look like
 
-## What Mableton Access is designed to solve
+In a City-reviewed pilot, ask residents to find a relevant department, a recent meeting document, and an official answer to a realistic question. Check task completion, errors, time, and feedback with consent. Pay attention to people using different languages, mobile devices, keyboards, and assistive technology.
 
-The app addresses a narrow information-navigation problem: a resident may know they need City information but not know which department or official page to open. Mableton Access offers separate paths to search five supplied resource links, browse short summaries of 11 City departments, or open the City's current calendar and document pages. The interface and department summaries have six language options. Text scaling, contrast, keyboard support, and optional speech provide additional ways to use the app.
-
-The app is especially intended to reduce the extra work of navigating City information for residents who are not comfortable using English. The translations are drafts, and the linked Mableton.gov pages may still be in English; the prototype does not guarantee translated source documents or City-approved translations.
-
-The app does **not** resolve the City/county responsibility split, provide verified step-by-step service instructions, make the official website accessible, or guarantee that an external page is available in a selected language. It helps residents find a likely official next step, then hands them off to the source organization. The meetings view fetches a short-lived rolling calendar from the public CivicClerk feed; official City Calendar, Agenda Center, and Archive Center links remain available and should be checked for authoritative notices.
-
-## Language selection and local context
-
-The prototype offers English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese. This is an inclusive pilot choice, not a statistically ranked list of languages spoken by Mableton residents. Cobb County School District's public International Welcome Center and Translation & Interpretation Department pages document multilingual support for local school families and translation/interpretation services. School-district data is only nearby context; it cannot establish Mableton city language prevalence. A city pilot should ask residents which languages to prioritize and have translations reviewed by qualified people.
-
-## Reach Every Resident
-
-The Georgia 311 Challenge's Reach Every Resident track motivates a low-cost, mobile-friendly information access approach. Search, category labels, six-language draft interface text, keyboard operation, and links to original public resources are intended to lower navigation friction. Resident testing, professional translation review, and city confirmation remain necessary before wider use.
-
-## Sources
-
-See [DATA_SOURCES.md](./DATA_SOURCES.md) for URLs, access outcomes, and use in the application. This document distinguishes project assumptions and intended outcomes from verified findings; it does not report survey results, demographic statistics, or measured impact.
+Those results would tell us whether this approach is worth maintaining and where it needs to change. Right now, we can demonstrate the features, not claim measured civic impact or City endorsement.

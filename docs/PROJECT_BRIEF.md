@@ -1,58 +1,52 @@
 # Mableton Access
-### Georgia 311 Challenge · Team 2: Reach Every Resident
-**Rakesh Olanda · Owen Brown · Charles Butler III**  
-**Morehouse College · Prototype brief · October 2026**
 
-## Page 1 — Need and solution
+**Georgia 311 Challenge - Team 2: Reach Every Resident**
 
-### Problem
+**Rakesh Olanda, Owen Brown, Charles Butler III - Morehouse College**
 
-As one of Georgia's newest cities, Mableton is working to make public information and resources easier to reach. A resident may not know which page to open, which agency to ask, or how to find information in a usable format. Language, disability, and digital-literacy barriers can add to that effort. Some responsibilities may also sit with Cobb County rather than the City.
+October 2026
 
-These are the issues our project is designed around. They are not a claim that every resident has the same experience. We have not tested the prototype with residents or measured its impact.
+## What we built, and why
 
-### Evidence and limits
+Someone looking for a permit, a meeting agenda, or help with a neglected property should not have to know the name of the right department first. Mableton Access brings a few useful starting points together, with plain-language guidance and links back to the public source.
 
-We started with five public links provided for the project: the City website, Resident Resource Guide, 2045 Comprehensive Plan, City Clerk page, and a 2024 meeting packet. On October 28, 2026, direct requests to the four supplied `mableton.gov` pages returned HTTP 403 from our development environment. On October 29, we reviewed the City's Departments page and its current Calendar, Agenda Center, and Archive Center through a browser research tool. The department summaries use the City's public department descriptions; they are not detailed service instructions. The special-meeting PDF text could not be extracted, and the 2045 plan's findings are not summarized here. See [DATA_SOURCES.md](./DATA_SOURCES.md).
+The app is an independent student project. It does not take service requests or replace the City website. We have not run a resident study, so easier access is our goal, not a measured result.
 
-### Residents and proposed solution
+## Four ways to find information
 
-Mableton Access gives residents three direct paths: find a service, browse plain-language summaries of 11 City departments, or open the City's live calendar and document pages. Residents can choose from six interface languages, adjust text size or contrast, and follow an official link for current details. The site complements existing City resources. It is a student prototype, not an official City service or an emergency reporting system.
+- **Find a service:** search or filter five saved resources and open their details.
+- **Get help:** ask an original question in English or Spanish, choose an issue in the guided finder, or search locally without AI. Only one help mode appears at a time.
+- **Departments:** browse 11 departments, expand one for a short explanation and preparation tips, then open its official page.
+- **Meetings & documents:** see recent meetings and the next three months of published CivicClerk records. Open agendas and minutes in the page, or follow available video and original-document links.
 
-### Main features
+The home page is titled “Mableton services and local information.” Below the photos, “How do I...” groups questions about property, permits, records, parks, business, and government. Each opens local resource guidance rather than sending an AI question or submitting a service request. The layout takes inspiration from a municipal directory; its content remains specific to Mableton.
 
-- Three top-level tabs for service search, department browsing, and meetings/documents.
-- Search and category filters for government information, resident resources, planning, City Clerk information, and a public meeting record.
-- Summaries and source links for 11 City departments, with translated draft summaries in English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese.
-- A rolling three-month calendar of public meeting records, agendas, minutes, and available recordings, alongside official City Calendar, Agenda Center, and Archive Center links. The live feed is a convenience view, not a replacement for official notices.
-- Detail views with source links, agency attribution, and a reminder to confirm current information.
-- An informational Mableton AI Assistant using a server-side Gemini function, a small keyword-retrieved knowledge base, source-ID validation, and official links. It answers in English or Spanish only; a live Gemini response still needs an end-to-end test with credentials.
-- A separate local service-directory search remains available when the assistant is disabled or unavailable.
-- Browser speech output when a matching voice is installed.
-- Keyboard-operable navigation, adjustable text size, high contrast, visible focus, and responsive layouts.
+The home page uses six supplied community photos, with a translucent dark-green panel behind the welcome text so the pictures remain visible. A linked City logo appears in the shared footer beside the independent-project attribution. It is not a claim of endorsement.
 
-## Page 2 — Delivery, responsibility, and impact
+## Access and language
 
-### Technical implementation
+The interface and local guidance support English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese. Text-size and contrast controls sit beside the language selector. Keyboard navigation, a skip link, visible focus, and optional speech give residents other ways to use the page. The photo carousel has pause and manual controls and respects reduced motion.
 
-The app uses React, TypeScript, Vite, static JSON, a Vercel serverless function, and Google's `@google/genai` SDK. Directory search runs locally. The Gemini key is held by the backend, not the browser; questions submitted to the assistant are sent to Google Gemini and are not logged or persisted by this app. There is no database, account, or resident submission/publication workflow. GitHub Pages remains a static, AI-disabled deployment; Vercel is required for the serverless route, subject to current free-plan eligibility and terms.
+Translations need qualified review. Speech needs a matching installed voice, and PDFs may not contain usable text. We have not completed an accessibility audit or claimed WCAG conformance. The six languages are a pilot choice, not a ranking of languages spoken in Mableton.
 
-### Accessibility and responsible information
+## What the AI actually does
 
-The interface uses semantic page regions and labeled controls, keyboard-operable tabs, a skip link, visible keyboard focus, top-right font-size and high-contrast controls, and optional browser SpeechSynthesis. AI responses have a polite screen-reader announcement, official source links, and a speech control. Five non-English interface languages are draft translations, not approved municipal translations; the AI itself accepts English and Spanish only. The language set is a pilot choice, not a measured ranking of Mableton residents' languages. The official source pages may still be in English. Neither accessibility conformance nor language quality has been audited. Human review and resident testing are prerequisites to public use.
+Gemini receives the resident's question, selects official government pages, and works from readable page text and relevant reviewed records. It can answer questions outside the suggestions and saved directory; those buttons are examples, not the only supported questions.
 
-The app links to public City pages and short department summaries based on official department descriptions. It intentionally omits unverified phone numbers, hours, detailed procedures, and service eligibility claims. It collects no personal resident information and sends no messages. A City content owner should confirm agency responsibility, current URLs, and update cadence before adoption.
+Each question is independent. The app does not send earlier turns or remember a conversation. A follow-up must repeat its topic. Citations are checked against the evidence supplied to the model, but that does not make every claim correct. The assistant is informational, not a government representative, and cannot submit a report or make a decision.
 
-### Feasibility, cost, and adoption
+## How it runs
 
-The prototype has a backend function but no billing-enabled service. Gemini model access has a limited free tier subject to project/model quotas. Vercel Hobby is for personal, non-commercial use; eligibility for this public-service context must be confirmed before deployment. GitHub Pages can host only the static demo, which disables AI. Neither provider's terms are guaranteed to remain unchanged, and the team has not obtained a deployment confirmation or verified a live Gemini answer. Future costs could include domain registration, professional translation, accessibility testing, security review, staff time, or city-supported hosting and maintenance.
+The frontend uses React, TypeScript, Vite, and local JSON. A server-side API uses Google's SDK; the key never belongs in the browser. The app has no resident accounts or database and does not store or log question text. AI questions are nevertheless sent to Google, so residents must not include sensitive information.
 
-The adoption path is a limited city-reviewed pilot, resident usability/accessibility testing, content expansion only after verification, and a decision about linking from the official website. A named owner must review links and content regularly.
+Docker serves the built app and API together. One host can share a trusted-LAN URL so a teammate needs no Node installation, key, or environment changes. Local Vite also supports the API. GitHub Pages serves a static, AI-disabled demo; Vercel is another full-stack option, not the only one.
 
-### Civic impact and judging
+Real-key English/Spanish requests and a Docker AI response have been verified locally. That is not verification of a public Vercel deployment or access from a teammate's actual device. See [Testing](./TESTING.md).
 
-We hope the separate paths and summaries make it easier to reach a useful official page without knowing its exact title. We have not measured that yet. A pilot could test whether residents can find assigned information, which searches fail, and whether the language and accessibility options help. The prototype addresses the judging categories through its service directory, department guide, multilingual interface, accessibility controls, live public-source links, no-data-collection design, and low-cost static hosting. Those are features and goals, not measured results.
+## What adoption would take
 
-### Sources
+A useful pilot needs a City content owner, checked service responsibilities and links, reviewed translations, resident testing, accessibility review, and suitable hosting/privacy/abuse controls. The prototype's per-process rate limit is not production protection. Provider quotas and hosting terms need checking; we do not promise permanent free operation or enable paid billing to work around limits.
 
-Official resource links and their access outcomes are listed in [DATA_SOURCES.md](./DATA_SOURCES.md). This two-section brief is formatted for approximately two pages when exported with standard document margins and readable type; exact pagination depends on the export settings.
+We would measure whether residents can complete realistic tasks, where they get stuck, and whether the language and access controls help. We have not collected those results yet.
+
+Source dates and access limits are in [Data sources](./DATA_SOURCES.md). The working demo is described in [Demo script](./DEMO_SCRIPT.md), and the handoff steps are in [Adoption plan](./ADOPTION_PLAN.md).

@@ -1,6 +1,8 @@
 # Mableton Access
 
-Mableton Access is our student prototype for the Georgia 311 Challenge, Team 2 — Reach Every Resident. It gives residents one place to search a small set of Mableton links and continue to the official source. This is not a City of Mableton service or an emergency reporting system.
+Looking for a meeting agenda, a City department, or somewhere to start with a local question? Mableton Access brings those starting points into one place, with short explanations and links to the original public sources.
+
+We built this independent student project for the Georgia 311 Challenge, Team 2 — Reach Every Resident. It is not a City service or an emergency reporting system.
 
 ## Team
 
@@ -9,28 +11,29 @@ Mableton Access is our student prototype for the Georgia 311 Challenge, Team 2 �
 - Charles Butler III
 - Morehouse College
 
-## Problem and proposed solution
+## Find your way around
 
-Residents can have trouble finding the right City page, especially when government language or an English-only website creates an extra barrier. Mableton Access offers service search, department summaries, live City calendar/document links, and an informational AI assistant. Short department summaries are available in six languages, with direct links to the official pages for current details. This is a student prototype, not a City service.
+- **Find a service:** search five saved resources, filter by topic, and open the details.
+- **Get help:** ask AI a question, choose a guided issue, or search locally. One mode appears at a time, so you don't have to work through a wall of panels.
+- **Departments:** learn what 11 departments do, expand one for practical starting guidance, and open its official page.
+- **Meetings & documents:** browse recent meetings and the next three months, preview published agendas/minutes, and follow available recording links.
 
-## Features
+## A few things worth knowing
 
-- Three keyboard-accessible views for finding a service, browsing 11 City departments, and opening current meetings and documents.
-- Client-side search and category filtering across five official resource links, plus department search.
-- English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese interface and department summaries.
-- A rolling three-month view of public CivicClerk meeting records, with agenda/minutes links, video links when available, and in-page document previews, alongside direct links to the City's official calendar, Agenda Center, and Archive Center.
-- A resource details view with agency attribution, usage instructions, and source link.
-- A Mableton AI Assistant backed by a server-side Gemini function, with keyword retrieval, validated source IDs, official source links, and a fallback when no relevant record exists. AI responses are informational, not official City guidance.
-- A separate local service-directory search that remains available when AI is disabled or unavailable.
-- Browser text-to-speech when a matching device voice is available.
-- Adjustable text size and high-contrast controls in the top-right header, visible keyboard focus, and skip navigation.
-- A visible student-project disclaimer and a notice that the linked information needs City review.
-- An original Mableton Access wordmark in green, distinct from the City's official logo.
-- No account, database, resident profile, automatic publication, or messaging. Questions sent to the assistant are processed by Gemini; do not enter sensitive personal information.
+- The interface and local guidance have six languages: English, Spanish, Simplified Chinese, Vietnamese, Korean, and Portuguese. Translations are drafts and need qualified review.
+- Language, text size, and contrast are together in the header. Keyboard navigation and optional matching-language speech are available throughout.
+- Departments and meetings open one card at a time. PDFs have page controls, retry, and original-document links; the app ships no mock meetings.
+- The AI answers original English/Spanish public-service questions, not just the suggestions. The server reads official government pages and gives Gemini that text and relevant reviewed records. **It does not remember earlier questions.** Repeat the topic in a follow-up.
+- Guided choices and local search share curated matching, multilingual terms, and limited typo handling without sending questions to a server. Uncertain responsibilities lead to a labeled resource guide, not an invented agency.
+- A district reference map can be expanded, but its date/boundaries are unverified. Use the official lookup to determine your district.
+- The home page starts with “Mableton services and local information,” followed by a “How do I...” section grouped by resident tasks. Each question opens the existing local resource guidance; it does not submit a request or call the AI. South Fulton screenshots inspired the grouped layout, not the service information.
+- Six supplied photos slide across the home background every three seconds. A translucent dark-green welcome panel keeps the text readable while leaving more of the photos visible, with direct help/department buttons. Pause, manual navigation, reduced motion, and high contrast are supported.
+- The shared footer includes the supplied City logo linked to the City website, separate from the independent-project attribution. It does not imply endorsement.
+- There are no accounts, stored chats, report submissions, or automatic messages. AI questions go to Google Gemini; **do not enter sensitive personal information**.
 
 ## Technology
 
-React, TypeScript, Vite, CSS, static JSON, a Vercel serverless function, and Google's `@google/genai` SDK. The Gemini key is read only by the serverless function from `GEMINI_API_KEY`; it is not included in the frontend.
+React, TypeScript, Vite, CSS, JSON, Lucide icons, PDF.js, and Google's `@google/genai` SDK. Vite development, the Docker/Node production server, and Vercel use the shared assistant handler. The key is read only on the server from `GEMINI_API_KEY`.
 
 ## Run locally
 
@@ -38,23 +41,55 @@ Requirements: Node.js 22.13 or later and npm. Both the Vite dev server and GitHu
 
 ```sh
 npm ci
-npm run dev       # frontend with real public meeting data and PDF previews
-npm test          # API validation and retrieval tests
+npm run dev       # frontend, public meetings/PDFs, and local AI API
+npm test          # routing, source-reading, API, calendar, and server tests
 ```
 
-To run the frontend and serverless function together locally, copy `.env.example` to an ignored `.env.local`, set `GEMINI_API_KEY`, change the non-secret `VITE_AI_ENABLED` flag to `true`, and run `npx vercel dev`. Do not commit `.env.local`. To create the production build:
+To enable AI locally, copy `.env.example` to an ignored `.env.local`, set `GEMINI_API_KEY`, set the non-secret `VITE_AI_ENABLED` flag to `true`, and run `npm run dev`. The Vite development server now serves `/api/ask` using the same server-side handler as Vercel; restart it after changing the key. `npx vercel dev` remains an alternative for deployment parity. Neither a static preview nor GitHub Pages hosts the AI API. Do not commit `.env.local`. To create the production build:
 
 ```sh
 npm run build
 ```
 
+## Docker: no local Node setup required
+
+Install and start Docker Desktop (or Docker Engine with Compose **2.24 or newer**). From the repository directory:
+
+```sh
+docker compose up --build -d --wait
+```
+
+Open **http://localhost:8080**. Docker builds the frontend and runs it alongside the real `/api/ask` endpoint using Node 24, so Owen does not need to install Node/npm, change his system environment, or run a separate API server. Local search, departments, meetings, PDFs, and speech controls work without a Gemini key.
+
+**AI still needs a runtime key.** Compose automatically reads the existing ignored root `.env.local` if present; set `GEMINI_API_KEY` there once for the computer hosting the app. No shell exports are needed. The Docker build excludes environment files, and no secret is baked into the image or JavaScript. Docker's frontend is built with AI enabled; `VITE_AI_ENABLED` in the runtime file is not needed. Without a key, AI requests explicitly return unavailable while all local features remain usable. Do not send a key-bearing configuration file to teammates or commit it; sharing the running URL avoids their needing a key.
+
+### Let Owen open your running app
+
+On the hosting computer, bind the port to the network for a **trusted LAN/Wi-Fi** demo:
+
+```sh
+MABLETON_BIND_ADDRESS=0.0.0.0 docker compose up --build -d --wait
+```
+
+Owen opens `http://HOST_LAN_IP:8080` in a browser on the same network. Only the host needs Docker and the key; Owen needs neither environment changes nor credentials. Keep the host awake and Docker running. Firewall rules and guest-network client isolation may prevent access. This is LAN sharing, not an internet deployment; do not forward this port on your router. For remote/public access, use an HTTPS deployment with appropriate access controls, or the documented Vercel option.
+
+The normal command defaults to loopback-only access; re-running it without `MABLETON_BIND_ADDRESS` returns the port to local-only use. The setting is command-scoped and does not change your shell configuration. If port 8080 is occupied, prefix the command with `MABLETON_PORT=8081` and use that port in the URL.
+
+```sh
+docker compose ps                    # health and published port
+docker compose logs --tail=50 app     # server diagnostics; do not print environment variables
+docker compose down                  # stop this app and its network
+```
+
+The runtime runs as an unprivileged user with a read-only filesystem. `/healthz` reports process readiness, not Gemini quota or upstream availability. The same validated API handler serves Vite, Docker, and Vercel. Direct socket addresses, not client-supplied forwarding headers, identify production rate-limit clients. A reverse proxy may therefore share one rate limit across users; configure gateway limits before public use. `npm start` runs this production server outside Docker after `npm run build`, but reads only process environment variables (it does not automatically load `.env.local`).
+
 ## Deployment
 
-The repository includes a GitHub Actions workflow for GitHub Pages. This static deployment intentionally disables the AI assistant because Pages cannot securely host a server-side Gemini key or API route. For a working AI deployment, deploy the repository to Vercel, add `GEMINI_API_KEY` as a server-side environment variable in the project settings, and do not enable paid Gemini billing. `vercel.json` configures the function and static output. Confirm current eligibility and free-tier terms for both providers before deployment; setup and limitations are in [docs/AI_INTEGRATION.md](./docs/AI_INTEGRATION.md).
+The repository includes a GitHub Actions workflow for GitHub Pages. This static deployment intentionally disables AI because Pages cannot keep a key secret or run the API. Docker above runs both parts together; Vercel is another option. For Vercel, add `GEMINI_API_KEY` server-side and `VITE_AI_ENABLED=true` at build time, and do not enable paid Gemini billing. `vercel.json` configures the function and static output. Confirm current eligibility and free-tier terms for both providers before deployment; setup and limitations are in [docs/AI_INTEGRATION.md](./docs/AI_INTEGRATION.md).
 
 ## Data sources and limitations
 
-The original resource links were supplied for this project. The department summaries are based on the City's official Departments page, checked October 29, 2026. The AI retrieves from those summaries and the existing resource links; link-only records are not treated as verified page contents. Answers can be incomplete or wrong, and users should check the linked source. Meeting listings load real past and upcoming records directly from the public CivicClerk API; PDF.js renders published PDFs inside the app, with previous/next-page controls and links to the originals. No mock records are shipped. Official City Calendar, Agenda Center, and Archive Center links remain available. See [docs/DATA_SOURCES.md](./docs/DATA_SOURCES.md) and [docs/AI_INTEGRATION.md](./docs/AI_INTEGRATION.md) for review notes.
+The original resource links were supplied for this project. The department summaries are based on the City's official Departments page, checked October 29, 2026. The AI uses those summaries and other reviewed records as optional context, plus official pages fetched per question. The interface labels successful page reads separately from manual record check dates. Blocked pages are not bypassed; saved link-only records do not verify page contents. Answers can be incomplete or wrong, and users should check the linked source. Meeting listings load real past and upcoming records directly from the public CivicClerk API; PDF.js renders published PDFs inside the app, with previous/next-page controls and links to the originals. No mock records are shipped. Official City Calendar, Agenda Center, and Archive Center links remain available. See [docs/DATA_SOURCES.md](./docs/DATA_SOURCES.md) and [docs/AI_INTEGRATION.md](./docs/AI_INTEGRATION.md) for review notes.
 
 ## Accessibility
 
@@ -84,6 +119,6 @@ The prototype includes semantic page regions, labeled search and filters, keyboa
 
 ## Judging criteria
 
-For judging, we can demonstrate the working directory, search and filters; explain the access and language choices; show that the app uses public links and collects no resident data; and describe how a small static site could be maintained. These are design choices, not measured impact or City endorsement.
+For judging, show the actual directory, department guidance, meeting PDFs, and live AI in a full-stack runtime. Explain the language and access choices, source limits, and maintenance plan. The app does not retain questions, but AI questions do leave the app for Google processing. These are design choices, not measured impact or City endorsement.
 
 Language selection reflects the team's inclusive pilot scope and nearby Cobb County School District evidence of translation and interpretation support. It is not a claim about the most-spoken languages or language rankings within Mableton; the City should validate priorities with residents.

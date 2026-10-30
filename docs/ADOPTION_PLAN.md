@@ -1,54 +1,46 @@
-# Adoption Plan
+# Adoption plan
 
-Mableton Access is a student prototype, not an official city service. Any adoption decision belongs to the City of Mableton.
+Mableton Access is an independent student project. A City pilot would need the City's agreement, a clear owner, and evidence that the app helps residents. Working software alone is not enough.
 
-## Phase 1 — Pilot
+## First: make a small pilot trustworthy
 
-- Select a small set of current official resources and services with city staff.
-- Verify responsible agency, link, eligibility, procedure, contact details, and review date for every record.
-- Review the AI knowledge base, server-side key handling, public endpoint rate limiting, and privacy disclosure before enabling it for a pilot.
-- Require a successful end-to-end test with a real Gemini key and validate unsupported questions, citations, timeouts, quota limits, and fallback behavior.
-- Have qualified translators review every supported language; do not present draft translations as approved.
-- Test accessibility with residents, including keyboard, screen-reader, mobile, language, and text-size tasks.
-- Gather feedback with consent and a minimal-data approach; publish no personal data.
+- Ask City staff to check the selected services, responsible agencies, URLs, summaries, and review dates. Do not turn preparation tips into approved procedures without checking them.
+- Have qualified reviewers check every translation, then test realistic tasks with residents, including keyboard, screen-reader, mobile, text-size, and language use.
+- Review the AI's official-page reader, reviewed records, citations, privacy wording, quotas, and failure behavior. Local real-key English/Spanish requests and a Docker answer have worked; repeat those checks in the actual pilot environment.
+- Confirm branding and keep independent attribution clear. The supplied City footer logo is a link to the City site, not permission to imply endorsement.
+- Decide who receives corrections, reviews changes, and can disable AI if something goes wrong.
 
-## Phase 2 — Expansion
+Gather feedback with consent and collect as little data as possible. We have not run a resident study or measured impact yet.
 
-- Add only additional verified services and official links.
-- Prioritize additional language support with residents and City staff; have qualified human reviewers validate every translation.
-- Prioritize fixes from accessibility and resident testing.
-- Assign a content owner and establish a scheduled link/content review process and rapid correction channel.
+## Next: learn before expanding
 
-## Phase 3 — City Integration
+Give participants tasks such as finding a department, locating a recent agenda, and identifying an official source. Record completion, mistakes, time, and feedback only under an agreed privacy plan.
 
-- Evaluate linking from the official city website and confirm branding, ownership, disclaimers, and records-retention expectations.
-- Assign accountable content and technical owners.
-- Establish change review, testing, release, link-checking, security, and maintenance procedures.
-- Define an accountable owner for AI provider quotas, prompt/knowledge-base changes, privacy review, and incident response. Do not treat the prototype's in-memory limiter as production abuse protection.
-- Keep AI output informational; require actual City staff review and approval before any generated text is reused as official communication.
-- Reassess hosting, accessibility, privacy, and security needs before adding data collection, submissions, or integrations.
+Fix the main obstacles before adding more services or languages. Agree on a review schedule and a quick correction path. Adding a link is easy; keeping its responsibilities and instructions current is the ongoing work.
 
-## Cost and sustainability
+## Before a City-facing release
 
-The static prototype can be built with free/open-source tooling and may be hosted on GitHub Pages subject to current repository terms; that version disables AI. The serverless version uses a Vercel function and Gemini's limited free-tier model access, subject to account eligibility and project quotas. No billing should be activated for this prototype. Provider terms, quota, and free-tier availability can change; confirm before deployment and do not promise permanent free hosting. No live public deployment or successful Gemini request has been verified.
+Assign named content and technical owners. Agree on hosting, access, records-retention expectations, releases, accessibility checks, incident response, and support. Have City staff approve any AI text reused in an official communication outside this app; the prototype has no approval or publication workflow.
 
-Potential future costs include staff review time, translation, accessibility audits and testing, domain registration, security review, and city-approved hosting. These amounts have not been estimated because requirements and procurement arrangements are unknown.
+The AI accepts original English/Spanish public-service questions and reads bounded official pages. It is not restricted to the saved FAQ examples, but it does not remember earlier turns. The app does not submit reports, contact agencies, or make decisions.
 
-## AI oversight and data safeguards
+Questions go to Google Gemini even though this app does not save or log their text. Review current provider handling and legal/privacy requirements. A public release also needs stronger abuse protection: the current eight-per-minute, per-process limiter is neither distributed nor persistent.
 
-The assistant is not an official City representative or decision-maker. It shows a disclaimer and source links, does not persist or log question text, and does not publish or send generated content. Questions are nevertheless sent to Google Gemini for processing, so residents must not submit personal or sensitive information. The source set is small and includes link-only entries; unsupported questions receive a fixed fallback. The prototype does not implement a staff approval workflow. Any official reuse must be reviewed and approved by City staff outside this app before publication.
+## Hosting and costs
 
-## Responsibilities, risks, and mitigations
+Docker packages the frontend and API together. A host can share a trusted-LAN URL without teammates changing their environment or receiving a key. This has been tested from the hosting computer, not Owen's actual device. LAN sharing is not a public HTTPS deployment, and the host must remain awake.
 
-| Area | Responsibility or risk | Mitigation |
-|---|---|---|
-| Content accuracy | Stale or incomplete links could misdirect residents. | City-appointed owner verifies source, agency, details, and date before publication and on a defined schedule. |
-| Translation | Draft translation may be inaccurate or misunderstood. | Qualified human review before release; label language and provide official-source links. |
-| Accessibility | Features may not meet an individual's access needs. | Test with residents and assistive technology; do not claim compliance without audit. |
-| Scope and trust | Residents may mistake the prototype for an official reporting channel. | Keep prototype disclaimer visible; do not accept reports or imply official status. |
-| Hosting | Free hosting terms or eligibility can change. | Reconfirm terms; keep a portable static build and plan a city-approved alternative if adopted. |
-| AI errors and prompt manipulation | A generated answer can be wrong or a prompt may try to override rules. | Use only retrieved records, validate source IDs, show the official link and uncertainty notice, and retain human review for official reuse. These safeguards reduce but do not eliminate errors. |
-| Privacy and abuse | A public endpoint sends questions to Google and its in-memory rate limit is not global. | Warn against sensitive data, avoid question logs, monitor provider quotas, and require stronger privacy/abuse controls before a public pilot. |
-| Maintenance | Student team may not be able to maintain the prototype after the challenge. | Transfer ownership only with city acceptance and documented responsibilities. |
+Vercel is another full-stack option; its public deployment is still unverified. GitHub Pages serves an AI-disabled static build. Free-tier eligibility, Gemini quotas, and hosting terms can change. Confirm them before a pilot and do not enable paid billing to work around prototype limits.
 
-Sustainable adoption depends on an accountable city content owner and resident-tested value, not just free hosting.
+Likely costs include staff time, translation review, accessibility work, security review, a domain, and suitable hosting. We have not estimated amounts without agreed requirements. Plan a handoff rather than assuming the student team can provide indefinite support.
+
+## Risks to keep visible
+
+| Risk | Practical response |
+|---|---|
+| An old link or unclear jurisdiction sends someone to the wrong place. | Verify each record and review it regularly. Do not infer ownership of every road or service. |
+| A translation or interface excludes someone. | Use qualified reviewers and resident/assistive-technology testing. Do not claim conformance without an audit. |
+| Someone mistakes the app for an official reporting channel. | Keep attribution and AI limits clear; do not imply that viewing guidance submits a request. |
+| An AI answer contains an unsupported claim. | Restrict sources, validate citations, display uncertainty, and require human review for official reuse. Citation checks do not prove every claim. |
+| A source blocks automated reading or a quota runs out. | Show an explicit error and keep local guidance and original links available. Do not bypass blocked pages. |
+| No one owns maintenance after the challenge. | Transfer ownership only with an accepted support and review plan. |

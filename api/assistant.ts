@@ -85,9 +85,6 @@ export function validateModelAnswer(
     typeof answer.answer !== "string" ||
     answer.answer.trim().length === 0 ||
     answer.answer.length > 1500 ||
-    /\b(?:https?:\/\/|www\.)\S+|\b[a-z\d-]+(?:\.[a-z\d-]+)*\.(?:com|org|gov|net|edu|info|io)\b/i.test(
-      answer.answer,
-    ) ||
     typeof answer.sufficient !== "boolean" ||
     !Array.isArray(answer.sourceIds) ||
     answer.sourceIds.length > 4 ||
@@ -98,9 +95,17 @@ export function validateModelAnswer(
 
   const sourceIds = answer.sourceIds as string[];
   const knownIds = new Set(availableSources.map((source) => source.id));
+  const verifiedEmails = new Set(
+    availableSources.filter((source) => sourceIds.includes(source.id)).flatMap((source) =>
+      source.description.match(/\b[a-z\d._%+-]+@[a-z\d.-]+\.[a-z]{2,}\b/gi) ?? [],
+    ).map((email) => email.toLowerCase()),
+  );
   if (
     new Set(sourceIds).size !== sourceIds.length ||
     sourceIds.some((sourceId) => !knownIds.has(sourceId)) ||
+    (answer.answer.match(
+      /\b[a-z\d._%+-]+@[a-z\d.-]+\.[a-z]{2,}\b|\b(?:https?:\/\/|www\.)\S+|\b[a-z\d-]+(?:\.[a-z\d-]+)*\.(?:com|org|gov|net|edu|info|io)\b/gi,
+    ) ?? []).some((link) => !verifiedEmails.has(link.toLowerCase())) ||
     (answer.sufficient && sourceIds.length === 0)
   ) {
     return null;

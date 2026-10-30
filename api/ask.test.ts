@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import handler from "./ask.ts";
 import type { ApiRequest, ApiResponse } from "./types.ts";
 
@@ -95,12 +95,16 @@ test("reports a missing Gemini key without exposing internal details", async () 
   }
 });
 
-test("returns a fixed unsupported answer without calling Gemini", async () => {
+test("returns unsupported when the AI cannot identify relevant government pages", async () => {
   const previousKey = process.env.GEMINI_API_KEY;
   process.env.GEMINI_API_KEY = "test-key-not-used";
+  const provider = mock.method(globalThis, "fetch", async () => new Response(
+    JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"urls":[]}' }] } }] }),
+    { headers: { "Content-Type": "application/json" } },
+  ));
   try {
     const result = await callEndpoint({
-      question: "Which services are managed by Cobb County?",
+      question: "Write a fantasy story",
       language: "en",
     });
     assert.equal(result.statusCode, 200);
@@ -110,7 +114,9 @@ test("returns a fixed unsupported answer without calling Gemini", async () => {
       sources: [],
       status: "unsupported",
     });
+    assert.equal(provider.mock.callCount(), 1);
   } finally {
+    provider.mock.restore();
     if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
     else process.env.GEMINI_API_KEY = previousKey;
   }
@@ -129,7 +135,7 @@ test("limits repeated requests from the same client", async () => {
     const request = {
       method: "POST",
       body: {
-        question: "Which services are managed by Cobb County?",
+        question: "There is an emergency",
         language: "en",
       },
       headers: {

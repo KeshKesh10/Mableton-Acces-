@@ -1,13 +1,24 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import departmentsJson from "./data/departments.json";
+import { departmentDetailLabels, departmentGuides } from "./data/department-guides";
 import officialUpdateLinks from "./data/official-updates.json";
 import servicesJson from "./data/services.json";
+import { serviceCategories, serviceIntents, type ServiceIntent } from "./data/service-intents";
 import { fetchCityCalendar } from "./lib/city-calendar";
+import { isOfficialSourceUrl } from "./lib/official-sources";
+import { matchCivicServices, type CivicMatch } from "./lib/service-matcher";
+import { speechLocales } from "./lib/speech";
+import { useSpeechSynthesis } from "./hooks/useSpeechSynthesis";
+import ListenToPageControls from "./components/ListenToPageControls";
+import GuidedServiceFinder from "./components/GuidedServiceFinder";
+import ServiceRecommendation from "./components/ServiceRecommendation";
+import HomePhotoCarousel from "./components/HomePhotoCarousel";
 import {
   assistantTranslations,
   translations,
 } from "./translations/translations";
 import { meetingTranslations } from "./translations/meeting";
+import { discoveryTranslations } from "./translations/discovery";
 import type {
   Department,
   Language,
@@ -31,14 +42,17 @@ const categories: ServiceCategory[] = [
   "public-participation",
 ];
 
-const appViews = ["services", "departments", "updates"] as const;
+const appViews = ["services", "help", "departments", "updates"] as const;
 type AppView = (typeof appViews)[number];
+const helpModes = ["ai", "guided", "local"] as const;
+type HelpMode = (typeof helpModes)[number];
 
 interface AssistantSource {
   id: string;
   title: string;
   url: string;
   checkedAt: string;
+  retrievedAt?: string;
 }
 
 interface AssistantResponse {
@@ -46,24 +60,6 @@ interface AssistantResponse {
   sources: AssistantSource[];
   status: "answered" | "unsupported";
 }
-
-const speechLocales: Record<Language, string> = {
-  en: "en-US",
-  es: "es-ES",
-  zh: "zh-CN",
-  vi: "vi-VN",
-  ko: "ko-KR",
-  pt: "pt-BR",
-};
-
-const languageNames: Record<Language, string> = {
-  en: "English",
-  es: "español",
-  zh: "chino",
-  vi: "vietnamita",
-  ko: "coreano",
-  pt: "portugués",
-};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -132,16 +128,9 @@ function isAssistantResponse(value: unknown): value is AssistantResponse {
       typeof source.title === "string" &&
       typeof source.checkedAt === "string" &&
       typeof source.url === "string" &&
-      (() => {
-        try {
-          return (
-            new URL(source.url).protocol === "https:" &&
-            trustedSourceUrls.has(source.url)
-          );
-        } catch {
-          return false;
-        }
-      })(),
+      isOfficialSourceUrl(source.url) &&
+      (source.retrievedAt === undefined ||
+        (typeof source.retrievedAt === "string" && Number.isFinite(Date.parse(source.retrievedAt)))),
   );
 }
 
@@ -173,17 +162,12 @@ const services = servicesJson.map((service, index) => {
 });
 
 const departments = departmentsJson.map((department, index) => {
-  if (!isDepartment(department)) {
+  const guide = departmentGuides[department.id];
+  if (!isDepartment(department) || !isLocalizedText(guide)) {
     throw new Error(`Invalid department data at index ${index} in departments.json`);
   }
   return department;
 });
-
-const trustedSourceUrls = new Set([
-  ...services.map((service) => service.sourceUrl),
-  ...departments.map((department) => department.sourceUrl),
-  ...officialUpdateLinks.map((update) => update.url),
-]);
 
 function findServices(
   query: string,
@@ -211,7 +195,11 @@ function findDepartments(query: string, language: Language): Department[] {
   if (!normalizedQuery) return departments;
 
   return departments.filter((department) =>
-    [department.name[language], department.description[language]]
+    [
+      department.name[language],
+      department.description[language],
+      departmentGuides[department.id][language],
+    ]
       .join(" ")
       .toLocaleLowerCase(language)
       .includes(normalizedQuery),
@@ -221,10 +209,14 @@ function findDepartments(query: string, language: Language): Department[] {
 function App() {
   const [language, setLanguage] = useState<Language>("en");
   const [activeView, setActiveView] = useState<AppView>("services");
+  const [helpMode, setHelpMode] = useState<HelpMode>("ai");
   const [query, setQuery] = useState("");
   const [departmentQuery, setDepartmentQuery] = useState("");
+  const [expandedDepartment, setExpandedDepartment] = useState<string | null>(null);
+  const [expandedMeeting, setExpandedMeeting] = useState<number | null>(null);
+  const [meetingPeriod, setMeetingPeriod] = useState<"upcoming" | "recent">("upcoming");
   const [residentQuestion, setResidentQuestion] = useState("");
-  const [residentHelpMessage, setResidentHelpMessage] = useState("");
+  const [residentMatch, setResidentMatch] = useState<CivicMatch | null>(null);
   const [assistantQuestion, setAssistantQuestion] = useState("");
   const [assistantAnswer, setAssistantAnswer] = useState<AssistantResponse | null>(null);
   const [assistantMessage, setAssistantMessage] = useState("");
@@ -233,7 +225,6 @@ function App() {
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [textScale, setTextScale] = useState(100);
   const [highContrast, setHighContrast] = useState(false);
-  const [speechMessage, setSpeechMessage] = useState("");
   const [calendarData, setCalendarData] = useState<CityCalendarData | null>(null);
   const [calendarLoading, setCalendarLoading] = useState(false);
   const [calendarError, setCalendarError] = useState(false);
@@ -242,23 +233,36 @@ function App() {
     null,
   );
   const assistantResponseRef = useRef<HTMLDivElement>(null);
+  const assistantRequestRef = useRef<AbortController | null>(null);
   const documentPreviewRef = useRef<HTMLElement>(null);
   const previewTriggerRef = useRef<HTMLButtonElement | null>(null);
   const t = translations[language];
   const meetingText = meetingTranslations[language];
+  const departmentText = departmentDetailLabels[language];
+  const discovery = discoveryTranslations[language];
+  const speech = useSpeechSynthesis(language, `${activeView}:${helpMode}`);
+  const stopSpeech = speech.stop;
+  useEffect(() => () => {
+    assistantRequestRef.current?.abort();
+    assistantRequestRef.current = null;
+  }, []);
   const ai = assistantTranslations[language];
   const assistantLanguage = language === "es" ? "es" : language === "en" ? "en" : null;
   const assistantEnabled = import.meta.env.VITE_AI_ENABLED === "true";
   const pageHeading =
     activeView === "services"
       ? t.tagline
-      : activeView === "departments"
+      : activeView === "help"
+        ? discovery.helpHeading
+        : activeView === "departments"
         ? t.departmentsHeading
         : t.updatesHeading;
   const pageDescription =
     activeView === "services"
       ? t.introduction
-      : activeView === "departments"
+      : activeView === "help"
+        ? discovery.helpDescription
+        : activeView === "departments"
         ? t.departmentsDescription
         : meetingText.description;
 
@@ -309,6 +313,41 @@ function App() {
     previewTriggerRef.current?.focus();
   }
 
+  function renderDocumentPreview() {
+    if (!selectedDocument) return null;
+    return (
+      <section
+        id="document-preview"
+        className="document-preview"
+        aria-label={selectedDocument.name}
+        ref={documentPreviewRef}
+        tabIndex={-1}
+      >
+        <div className="document-preview-heading">
+          <h4>{selectedDocument.name}</h4>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={closeDocumentPreview}
+          >
+            {meetingText.closePreview}
+          </button>
+        </div>
+        <Suspense fallback={<p role="status">{meetingText.pdfLoading}</p>}>
+          <PdfPreview
+            key={selectedDocument.id}
+            document={selectedDocument}
+            language={language}
+          />
+        </Suspense>
+        <a href={selectedDocument.url} target="_blank" rel="noreferrer">
+          {meetingText.openDocument}
+          <span className="external-icon" aria-hidden="true">↗</span>
+        </a>
+      </section>
+    );
+  }
+
   const filteredServices = useMemo(() => {
     const results = findServices(query, language, t.categoryNames);
     return category === "all"
@@ -348,85 +387,116 @@ function App() {
       <section className="meeting-section" aria-label={heading}>
         <h2>{heading}</h2>
         {meetings.length > 0 ? (
-          <div className="meeting-grid">
+          <div className="meeting-grid compact-list" role="group" aria-label={heading} tabIndex={0}>
             {meetings.map((meeting) => (
               <article className="meeting-card" key={meeting.id}>
-                <p className="meeting-date">
-                  {meetingDateTime(meeting.startsAt, language)}
-                </p>
-                <h3>{meeting.title}</h3>
-                {meeting.category && (
-                  <p className="meeting-category">{meeting.category}</p>
-                )}
-                {meeting.description && (
-                  <p className="meeting-description">{meeting.description}</p>
-                )}
-                {meeting.location && (
-                  <p className="meeting-location">
-                    <strong>{meetingText.location}:</strong> {meeting.location}
-                  </p>
-                )}
-                {meeting.documents.length > 0 && (
-                  <div className="meeting-documents">
-                    <h4>{meetingText.documentsHeading}</h4>
-                    <ul>
-                      {meeting.documents.map((document) => (
-                        <li key={document.id}>
-                          <span>
-                            <span className="meeting-document-type">
-                              {documentTypeLabel(document, meetingText)}
-                            </span>
-                            <a
-                              href={document.url}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {document.name}
-                              <span className="external-icon" aria-hidden="true">↗</span>
-                            </a>
-                          </span>
-                          <button
-                            type="button"
-                            className="text-link"
-                            aria-controls="document-preview"
-                            aria-expanded={selectedDocument?.id === document.id}
-                            onClick={(event) => {
-                              previewTriggerRef.current = event.currentTarget;
-                              setSelectedDocument((current) =>
-                                current?.id === document.id ? null : document,
-                              );
-                            }}
-                          >
-                            {selectedDocument?.id === document.id
-                              ? meetingText.hidePreview
-                              : meetingText.previewDocument}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                <div className="meeting-actions">
-                  {meeting.videoUrl && (
-                    <a
-                      className="secondary-button"
-                      href={meeting.videoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {meetingText.watchMeeting}
-                      <span className="external-icon" aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                  <a
-                    className="text-link"
-                    href={meeting.eventUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                <h3>
+                  <button
+                    type="button"
+                    className="accordion-trigger"
+                    aria-expanded={expandedMeeting === meeting.id}
+                    aria-controls={`meeting-${meeting.id}`}
+                    onClick={() => {
+                      setExpandedMeeting((current) =>
+                        current === meeting.id ? null : meeting.id,
+                      );
+                      setSelectedDocument(null);
+                    }}
                   >
-                    {meetingText.openMeeting}
-                    <span className="external-icon" aria-hidden="true">↗</span>
-                  </a>
+                    <span>
+                      <span className="meeting-date">
+                        {meetingDateTime(meeting.startsAt, language)}
+                      </span>
+                      <span>{meeting.title}</span>
+                    </span>
+                    <span className="accordion-action">
+                      {expandedMeeting === meeting.id
+                        ? meetingText.collapse
+                        : meetingText.expand}
+                      <span aria-hidden="true">{expandedMeeting === meeting.id ? " −" : " +"}</span>
+                    </span>
+                  </button>
+                </h3>
+                <div id={`meeting-${meeting.id}`} hidden={expandedMeeting !== meeting.id}>
+                  {expandedMeeting === meeting.id && (
+                    <>
+                      {meeting.category && (
+                        <p className="meeting-category">{meeting.category}</p>
+                      )}
+                      {meeting.description && (
+                        <p className="meeting-description">{meeting.description}</p>
+                      )}
+                      {meeting.location && (
+                        <p className="meeting-location">
+                          <strong>{meetingText.location}:</strong> {meeting.location}
+                        </p>
+                      )}
+                      {meeting.documents.length > 0 && (
+                        <div className="meeting-documents">
+                          <h4>{meetingText.documentsHeading}</h4>
+                          <ul>
+                            {meeting.documents.map((document) => (
+                              <li key={document.id}>
+                                <span>
+                                  <span className="meeting-document-type">
+                                    {documentTypeLabel(document, meetingText)}
+                                  </span>
+                                  <a
+                                    href={document.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    {document.name}
+                                    <span className="external-icon" aria-hidden="true">↗</span>
+                                  </a>
+                                </span>
+                                <button
+                                  type="button"
+                                  className="text-link"
+                                  aria-controls="document-preview"
+                                  aria-expanded={selectedDocument?.id === document.id}
+                                  onClick={(event) => {
+                                    previewTriggerRef.current = event.currentTarget;
+                                    setSelectedDocument((current) =>
+                                      current?.id === document.id ? null : document,
+                                    );
+                                  }}
+                                >
+                                  {selectedDocument?.id === document.id
+                                    ? meetingText.hidePreview
+                                    : meetingText.previewDocument}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      <div className="meeting-actions">
+                        {meeting.videoUrl && (
+                          <a
+                            className="secondary-button"
+                            href={meeting.videoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {meetingText.watchMeeting}
+                            <span className="external-icon" aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                        <a
+                          className="text-link"
+                          href={meeting.eventUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {meetingText.openMeeting}
+                          <span className="external-icon" aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                      {meeting.documents.some((document) => document.id === selectedDocument?.id) &&
+                        renderDocumentPreview()}
+                    </>
+                  )}
                 </div>
               </article>
             ))}
@@ -468,19 +538,16 @@ function App() {
     const question = residentQuestion.trim();
     if (!question) return;
 
-    const matches = findServices(question, language, t.categoryNames);
-    setQuery(question);
-    setCategory("all");
-    setSelectedService(null);
-    setResidentHelpMessage(
-      matches.length > 0
-        ? t.helperResults(matches.length)
-        : t.helperNoResults,
-    );
-    requestAnimationFrame(() => {
-      document.getElementById("directory-heading")?.scrollIntoView();
-      document.getElementById("service-search")?.focus({ preventScroll: true });
-    });
+    stopSpeech();
+    setResidentMatch(matchCivicServices(question, language));
+  }
+
+  function openHomeTopic(intent: ServiceIntent) {
+    setResidentQuestion(intent.question[language]);
+    setResidentMatch(matchCivicServices(intent.question[language], language, intent.id));
+    setHelpMode("local");
+    navigateToView("help");
+    document.getElementById("tab-help")?.focus();
   }
 
   async function askAssistant(event: React.FormEvent<HTMLFormElement>) {
@@ -494,10 +561,12 @@ function App() {
     }
 
     setAssistantLoading(true);
+    stopSpeech();
     setAssistantMessage("");
     setAssistantAnswer(null);
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 25_000);
+    assistantRequestRef.current = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 80_000);
 
     try {
       const response = await fetch("/api/ask", {
@@ -507,9 +576,14 @@ function App() {
         signal: controller.signal,
       });
       const body: unknown = await response.json();
+      if (assistantRequestRef.current !== controller) return;
 
       if (response.status === 429) {
         setAssistantMessage(ai.rateLimited);
+        return;
+      }
+      if (isRecord(body) && body.error === "sources_unavailable") {
+        setAssistantMessage(ai.sourcesUnavailable);
         return;
       }
       if (!response.ok || !isAssistantResponse(body)) {
@@ -520,56 +594,32 @@ function App() {
       setAssistantAnswer(body);
       requestAnimationFrame(() => assistantResponseRef.current?.focus());
     } catch {
-      setAssistantMessage(ai.unavailable);
+      if (assistantRequestRef.current === controller) setAssistantMessage(ai.unavailable);
     } finally {
       window.clearTimeout(timeout);
-      setAssistantLoading(false);
+      if (assistantRequestRef.current === controller) {
+        assistantRequestRef.current = null;
+        setAssistantLoading(false);
+      }
     }
   }
 
-  function readDescription(service: Service) {
-    speakText(
-      `${service.name[language]}. ${service.description[language]} ${service.instructions[language]}`,
-      language,
-    );
-  }
-
-  function readAssistantAnswer() {
-    if (assistantAnswer) {
-      speakText(assistantAnswer.answer, assistantLanguage ?? "en");
-    }
-  }
-
-  function speakText(text: string, speechLanguage: Language) {
-    setSpeechMessage("");
-    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-      setSpeechMessage(t.speechUnavailable);
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-    const locale = speechLocales[speechLanguage];
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find((item) => item.lang.toLowerCase().startsWith(speechLanguage));
-    if (!voice) {
-      setSpeechMessage(t.voiceUnavailable(languageNames[speechLanguage]));
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = voice.lang || locale;
-    utterance.voice = voice;
-    utterance.onerror = () => setSpeechMessage(t.speechError);
-    window.speechSynthesis.speak(utterance);
-  }
-
-  function stopSpeech() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    setSpeechMessage("");
-  }
+  const expandedDepartmentRecord = departments.find((entry) => entry.id === expandedDepartment);
+  const pageSpeech = [
+    pageHeading, pageDescription,
+    activeView === "departments" && expandedDepartmentRecord
+      ? `${expandedDepartmentRecord.name[language]}. ${expandedDepartmentRecord.description[language]}. ${departmentGuides[expandedDepartmentRecord.id][language]}`
+      : "",
+    activeView === "services" && selectedService
+      ? `${selectedService.name[language]}. ${selectedService.description[language]}. ${selectedService.instructions[language]}`
+      : "",
+    activeView === "help" && helpMode === "ai" ? assistantAnswer?.answer ?? "" : "",
+    activeView === "updates"
+      ? (meetingPeriod === "upcoming" ? calendarData?.upcomingEvents : calendarData?.recentEvents)
+        ?.filter((meeting) => meeting.id === expandedMeeting)
+        .map((meeting) => `${meeting.title}. ${meetingDateTime(meeting.startsAt, language)}. ${meeting.description ?? ""} ${meeting.location ?? ""}`).join(" ") ?? ""
+      : "",
+  ].filter(Boolean).join(". ");
 
   return (
     <div
@@ -617,7 +667,9 @@ function App() {
                 >
                   {view === "services"
                     ? t.navServices
-                    : view === "departments"
+                    : view === "help"
+                      ? discovery.helpNav
+                      : view === "departments"
                       ? t.navDepartments
                       : t.navUpdates}
                 </button>
@@ -632,8 +684,13 @@ function App() {
                 value={language}
                 onChange={(event) => {
                   setLanguage(event.target.value as Language);
-                  setSpeechMessage("");
-                  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                  stopSpeech();
+                  setResidentMatch(null);
+                  setAssistantAnswer(null);
+                  setAssistantMessage("");
+                  assistantRequestRef.current?.abort();
+                  assistantRequestRef.current = null;
+                  setAssistantLoading(false);
                 }}
               >
                 <option value="en">English</option>
@@ -682,31 +739,100 @@ function App() {
 
       <main id="main-content">
         <section
-          className={`hero${activeView === "services" ? "" : " hero-compact"}`}
+          className={`hero ${activeView === "services" ? "hero-home" : "hero-compact"}`}
           id="top"
           aria-labelledby="page-title"
         >
+          {activeView === "services" && <HomePhotoCarousel language={language} highContrast={highContrast} />}
           <div className="hero-content">
+            <div className={activeView === "services" ? "hero-welcome" : undefined}>
             <p className="eyebrow">
               {activeView === "services"
                 ? t.heroEyebrow
-                : activeView === "departments"
+                : activeView === "help"
+                  ? discovery.helpNav
+                  : activeView === "departments"
                   ? t.navDepartments
                   : t.navUpdates}
             </p>
             <h1 id="page-title">{pageHeading}</h1>
             <p className="hero-description">{pageDescription}</p>
-            <p className="prototype-notice">{t.prototypeNotice}</p>
+            {activeView === "services" && (
+              <div className="welcome-actions">
+                <button type="button" className="primary-button" onClick={() => {
+                  navigateToView("help");
+                  document.getElementById("tab-help")?.focus();
+                }}>{discovery.helpNav}<span aria-hidden="true"> →</span></button>
+                <button type="button" className="secondary-button" onClick={() => {
+                  navigateToView("departments");
+                  document.getElementById("tab-departments")?.focus();
+                }}>{t.navDepartments}</button>
+              </div>
+            )}
+            <ListenToPageControls text={pageSpeech} language={language} speech={speech} />
+            </div>
           </div>
         </section>
 
+        <div className="content-layout">
+          <section
+            className="view-panel"
+            id="main-view"
+            role="tabpanel"
+            aria-labelledby={`tab-${activeView}`}
+            tabIndex={0}
+          >
         {activeView === "services" && (
+          <section className="home-topics" aria-labelledby="home-topics-heading">
+            <h2 id="home-topics-heading">{discovery.howDoI}</h2>
+            <p>{discovery.homeTopics}</p>
+            <div className="home-topic-grid">
+              {serviceCategories.map((topic) => (
+                <section className="home-topic-group" key={topic.id} aria-labelledby={`home-topic-${topic.id}`}>
+                  <h3 id={`home-topic-${topic.id}`}>{topic.title[language]}</h3>
+                  <ul>
+                    {serviceIntents.filter((intent) => intent.category === topic.id).map((intent) => (
+                      <li key={intent.id}>
+                        <button type="button" className="text-link" onClick={() => openHomeTopic(intent)}>
+                          {intent.question[language]}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </section>
+        )}
+        {activeView === "help" && (
+          <div className="help-mode-switch" role="group" aria-label={discovery.helpModes}>
+            {helpModes.map((mode) => (
+              <button
+                type="button"
+                className="secondary-button"
+                key={mode}
+                aria-pressed={helpMode === mode}
+                aria-controls="help-content"
+                onClick={() => { stopSpeech(); setHelpMode(mode); }}
+              >
+                {mode === "ai" ? discovery.aiMode : mode === "guided" ? discovery.guidedMode : discovery.localMode}
+              </button>
+            ))}
+          </div>
+        )}
+        {activeView === "help" && <div id="help-content">
+        {helpMode === "ai" && (
           <section className="assistant-panel" aria-labelledby="assistant-heading">
             <div className="assistant-copy">
               <p className="eyebrow">{ai.automatedLabel}</p>
               <h2 id="assistant-heading">{ai.title}</h2>
               <p>{ai.description}</p>
-              <p className="assistant-disclaimer">{ai.disclaimer}</p>
+              <p className="assistant-disclaimer">{discovery.aiPrivacy}</p>
+              <p className="assistant-disclaimer">{discovery.freshQuestion}</p>
+              <details className="assistant-about">
+                <summary>{discovery.aboutAi}</summary>
+                <p className="assistant-disclaimer">{ai.disclaimer}</p>
+              </details>
             </div>
             <div className="assistant-content">
               <form className="helper-form" onSubmit={askAssistant}>
@@ -731,7 +857,9 @@ function App() {
                   </button>
                 </div>
               </form>
-              <div className="assistant-suggestions" aria-label={ai.suggestionsLabel}>
+              <details className="assistant-examples">
+                <summary>{ai.suggestionsLabel}</summary>
+                <div className="assistant-suggestions">
                 {ai.suggestions.map((suggestion) => (
                   <button
                     key={suggestion}
@@ -743,7 +871,8 @@ function App() {
                     {suggestion}
                   </button>
                 ))}
-              </div>
+                </div>
+              </details>
               {!assistantEnabled ? (
                 <p className="assistant-language-note" role="note">
                   {ai.staticUnavailable}
@@ -782,39 +911,34 @@ function App() {
                               <span className="external-icon" aria-hidden="true">↗</span>
                             </a>
                             <span className="assistant-source-date">
-                              {ai.checkedLabel}: {source.checkedAt}
+                              {source.retrievedAt ? ai.retrievedLabel : ai.checkedLabel}:{" "}
+                              {source.retrievedAt
+                                ? new Intl.DateTimeFormat(speechLocales[language], {
+                                    dateStyle: "medium",
+                                    timeZone: "America/New_York",
+                                  }).format(new Date(source.retrievedAt))
+                                : source.checkedAt}
                             </span>
                           </li>
                         ))}
                       </ul>
                     </div>
                   )}
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    onClick={readAssistantAnswer}
-                  >
-                    {ai.listen}
-                  </button>
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    onClick={stopSpeech}
-                  >
-                    {t.stopSpeech}
-                  </button>
-                  {speechMessage && (
-                    <p className="status-message" role="status">
-                      {speechMessage}
-                    </p>
-                  )}
+                  <ListenToPageControls text={assistantAnswer.answer} language={language} speech={speech} />
                 </div>
               )}
             </div>
           </section>
         )}
 
-        {activeView === "services" && (
+        {helpMode === "guided" && (
+          <GuidedServiceFinder language={language} speech={speech} onMeetings={() => {
+            navigateToView("updates");
+            document.getElementById("tab-updates")?.focus();
+          }} />
+        )}
+
+        {helpMode === "local" && (
         <section className="resident-helper" aria-labelledby="resident-helper-heading">
           <div className="helper-copy">
             <div className="helper-heading-row">
@@ -839,23 +963,17 @@ function App() {
                 {t.helperSubmit}<span aria-hidden="true">→</span>
               </button>
             </div>
-            {residentHelpMessage && (
-              <p className="helper-status" role="status" aria-live="polite">
-                {residentHelpMessage}
-              </p>
-            )}
           </form>
+          {residentMatch && (
+            <ServiceRecommendation match={residentMatch} language={language} speech={speech} onMeetings={() => {
+              navigateToView("updates");
+              document.getElementById("tab-updates")?.focus();
+            }} />
+          )}
         </section>
         )}
+        </div>}
 
-        <div className="content-layout">
-          <section
-            className="view-panel"
-            id="main-view"
-            role="tabpanel"
-            aria-labelledby={`tab-${activeView}`}
-            tabIndex={0}
-          >
           {activeView === "services" && (
           <section className="directory" aria-labelledby="directory-heading">
             <div className="directory-heading">
@@ -882,7 +1000,10 @@ function App() {
                     id="service-search"
                     type="search"
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    onChange={(event) => {
+                      setQuery(event.target.value);
+                      setSelectedService(null);
+                    }}
                     placeholder={t.searchPlaceholder}
                   />
                 </div>
@@ -892,9 +1013,10 @@ function App() {
                 <select
                   id="category-select"
                   value={category}
-                  onChange={(event) =>
-                    setCategory(event.target.value as ServiceCategory | "all")
-                  }
+                  onChange={(event) => {
+                    setCategory(event.target.value as ServiceCategory | "all");
+                    setSelectedService(null);
+                  }}
                 >
                   <option value="all">{t.allCategories}</option>
                   {categories.map((item) => (
@@ -948,24 +1070,8 @@ function App() {
                   >
                     {t.visitSource}<span className="external-icon" aria-hidden="true">↗</span>
                   </a>
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    onClick={() => readDescription(selectedService)}
-                  >
-                    {t.speech}
-                  </button>
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    onClick={stopSpeech}
-                  >
-                    {t.stopSpeech}
-                  </button>
                 </div>
-                {speechMessage && (
-                  <p className="status-message" role="status">{speechMessage}</p>
-                )}
+                <ListenToPageControls text={`${selectedService.name[language]}. ${selectedService.description[language]}. ${selectedService.instructions[language]}`} language={language} speech={speech} />
                 <p className="verification-note">
                   {t.sourceCouldNotBeReviewed} · {selectedService.checkedAt}
                 </p>
@@ -1021,7 +1127,10 @@ function App() {
                       id="department-search"
                       type="search"
                       value={departmentQuery}
-                      onChange={(event) => setDepartmentQuery(event.target.value)}
+                      onChange={(event) => {
+                        setDepartmentQuery(event.target.value);
+                        setExpandedDepartment(null);
+                      }}
                       placeholder={t.departmentSearchPlaceholder}
                     />
                   </div>
@@ -1029,27 +1138,66 @@ function App() {
               </div>
 
               {filteredDepartments.length > 0 ? (
-                <div className="service-grid">
+                <div className="department-list compact-list" role="group" aria-label={t.departmentsHeading} tabIndex={0}>
                   {filteredDepartments.map((department) => (
                     <article className="service-card department-card" key={department.id}>
-                      <p className="card-category">{t.navDepartments}</p>
-                      <h3>{department.name[language]}</h3>
-                      <p className="card-description">{department.description[language]}</p>
-                      <p className="verification-note">
-                        {t.departmentSource}: {department.sourceName}
-                        <span aria-hidden="true"> · </span>
-                        {t.departmentChecked}: {department.checkedAt}
-                      </p>
-                      <a
-                        className="primary-button"
-                        href={department.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${t.openOfficialPage}: ${department.name[language]}`}
-                      >
-                        {t.openOfficialPage}
-                        <span className="external-icon" aria-hidden="true">↗</span>
-                      </a>
+                      <h3>
+                        <button
+                          type="button"
+                          className="accordion-trigger"
+                          aria-expanded={expandedDepartment === department.id}
+                          aria-controls={`department-${department.id}`}
+                          onClick={() => setExpandedDepartment((current) =>
+                            current === department.id ? null : department.id,
+                          )}
+                        >
+                          <span>{department.name[language]}</span>
+                          <span className="accordion-action">
+                            {expandedDepartment === department.id ? meetingText.collapse : meetingText.expand}
+                            <span aria-hidden="true">{expandedDepartment === department.id ? " −" : " +"}</span>
+                          </span>
+                        </button>
+                      </h3>
+                      <div id={`department-${department.id}`} hidden={expandedDepartment !== department.id}>
+                        <p className="card-description">{department.description[language]}</p>
+                        <div className="department-details">
+                          <h4>{departmentText.help}</h4>
+                          <p>{departmentGuides[department.id][language]}</p>
+                          <h4>{departmentText.prepare}</h4>
+                          <p>{departmentText.preparation}</p>
+                          {(department.id === "city-clerk" ||
+                            department.id === "community-development") && (
+                            <button
+                              type="button"
+                              className="secondary-button"
+                              onClick={() => {
+                                navigateToView("updates");
+                                document.getElementById("tab-updates")?.focus();
+                              }}
+                            >
+                              {departmentText.meetings}
+                            </button>
+                          )}
+                        </div>
+                        {expandedDepartment === department.id && (
+                          <ListenToPageControls text={`${department.name[language]}. ${department.description[language]}. ${departmentGuides[department.id][language]}. ${departmentText.preparation}`} language={language} speech={speech} />
+                        )}
+                        <p className="verification-note">
+                          {t.departmentSource}: {department.sourceName}
+                          <span aria-hidden="true"> · </span>
+                          {t.departmentChecked}: {department.checkedAt}
+                        </p>
+                        <a
+                          className="primary-button"
+                          href={department.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${t.openOfficialPage}: ${department.name[language]}`}
+                        >
+                          {t.openOfficialPage}
+                          <span className="external-icon" aria-hidden="true">↗</span>
+                        </a>
+                      </div>
                     </article>
                   ))}
                 </div>
@@ -1089,6 +1237,7 @@ function App() {
                       setCalendarData(null);
                       setCalendarError(false);
                       setSelectedDocument(null);
+                      setExpandedMeeting(null);
                       setCalendarRequestId((current) => current + 1);
                     }}
                   >
@@ -1105,49 +1254,28 @@ function App() {
                     {meetingText.error}
                   </p>
                 )}
-                {selectedDocument && (
-                  <section
-                    id="document-preview"
-                    className="document-preview"
-                    aria-label={selectedDocument.name}
-                    ref={documentPreviewRef}
-                    tabIndex={-1}
-                  >
-                    <div className="document-preview-heading">
-                      <h2>{selectedDocument.name}</h2>
-                      <button
-                        type="button"
-                        className="secondary-button"
-                        onClick={closeDocumentPreview}
-                      >
-                        {meetingText.closePreview}
-                      </button>
-                    </div>
-                    <Suspense fallback={<p role="status">{meetingText.pdfLoading}</p>}>
-                      <PdfPreview
-                        key={selectedDocument.id}
-                        document={selectedDocument}
-                        language={language}
-                      />
-                    </Suspense>
-                    <a
-                      href={selectedDocument.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {meetingText.openDocument}
-                      <span className="external-icon" aria-hidden="true">↗</span>
-                    </a>
-                  </section>
-                )}
                 {calendarData && (
                   <>
-                    {renderMeetingSection(
+                    <div className="field-group">
+                      <label htmlFor="meeting-period">{meetingText.meetingPeriod}</label>
+                      <select
+                        id="meeting-period"
+                        value={meetingPeriod}
+                        onChange={(event) => {
+                          setMeetingPeriod(event.target.value === "recent" ? "recent" : "upcoming");
+                          setExpandedMeeting(null);
+                          setSelectedDocument(null);
+                        }}
+                      >
+                        <option value="upcoming">{meetingText.upcomingHeading}</option>
+                        <option value="recent">{meetingText.recentHeading}</option>
+                      </select>
+                    </div>
+                    {meetingPeriod === "upcoming" ? renderMeetingSection(
                       meetingText.upcomingHeading,
                       meetingText.noUpcoming,
                       calendarData.upcomingEvents,
-                    )}
-                    {renderMeetingSection(
+                    ) : renderMeetingSection(
                       meetingText.recentHeading,
                       meetingText.noRecent,
                       calendarData.recentEvents,
@@ -1187,8 +1315,15 @@ function App() {
           <p className="footer-title">{t.brand}</p>
           <p>{t.footerLabel}</p>
         </div>
-        <a href="https://www.mableton.gov/" target="_blank" rel="noreferrer">
-          {t.cityResources}<span className="external-icon" aria-hidden="true">↗</span>
+        <a className="footer-city-link" href="https://www.mableton.gov/" target="_blank" rel="noreferrer">
+          <img
+            src={`${import.meta.env.BASE_URL}mableton-georgia-logo.png`}
+            alt=""
+            width="808"
+            height="188"
+            loading="lazy"
+          />
+          <span>{t.cityResources}<span className="external-icon" aria-hidden="true">↗</span></span>
         </a>
       </footer>
     </div>

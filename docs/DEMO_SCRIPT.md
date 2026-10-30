@@ -1,41 +1,49 @@
-# Demo Script (3–5 minutes)
+# Demo script: about four minutes
 
-**Target runtime:** about 4 minutes at a steady pace.
-**Before presenting:** The department summaries are based on Mableton.gov and were checked October 29, 2026. They are navigation help, not verified service instructions. Translations are drafts, and the City pages may be in English. Demonstrate a generated AI response only after verifying the Vercel deployment and real Gemini request; GitHub Pages intentionally disables AI.
+## Before we start
 
-## Rakesh Olanda — Introduction and problem (about 45 seconds)
+Use the Docker app or the updated Vite server for a live AI demo. GitHub Pages and static preview do not host the AI endpoint. Check a fresh question and source link before presenting; quotas and government-site availability can change.
 
-“Hi, we’re Rakesh, Owen, and Charles from Morehouse College. Our project is called Mableton Access. We built it for the Georgia 311 Challenge’s Reach Every Resident track.
+Keep the host awake for LAN sharing. Prepare a short recording as backup, and never show the key or personal information. Local Gemini requests have worked; a public Vercel deployment and Owen's actual device connection have not been verified.
 
-“We wanted to make it easier to find the right City page. This is a student prototype, not an official City website or a way to report emergencies.”
+## Rakesh: why we built this (about 40 seconds)
 
-## Owen Brown — Live application demonstration (about 2 minutes)
+“Hi, we're Rakesh, Owen, and Charles from Morehouse College. This is Mableton Access.
 
-1. “The notice makes clear that this is a student prototype, not a City website.”
-2. “These tabs give residents separate ways to find a service, browse departments, or look for meetings and documents.”
-3. “In Departments, I can search for ‘permits.’ Community Development comes up with a short summary and a link to the official City page.”
-4. “Meetings and documents opens the City's current calendar, agenda center, and archive pages. We link to the live pages instead of copying dates or documents that could go out of date.”
-5. “The language menu includes English, Spanish, Chinese, Vietnamese, Korean, and Portuguese. The summaries are translated drafts, and the official pages may still be in English.”
-6. “The language, text-size, and contrast controls are together in the top-right of the page. I can use the keyboard and listen to a description when the device has a matching voice.”
-7. “The AI assistant uses a server-side Gemini endpoint and links to the records behind a supported answer. It is an informational tool, not an official City representative. It can be wrong, so residents should check the links.”
-8. “If the AI is unavailable, the separate local service-directory search still works. The static GitHub Pages demo disables AI because it cannot securely host the API key.”
+“If you want a meeting agenda or help with a property issue, knowing the right department shouldn't be the first hurdle. We built a place to start in everyday language, with public sources close at hand.”
 
-## Charles Butler III — Civic impact and adoption (about 1 minute)
+## Owen: walk through the app (about two minutes)
 
-“We haven’t tested the prototype with residents yet, so we can’t claim it has improved access. The AI integration still needs a successful real-key end-to-end test before it can be called complete. Our next step would be to ask City staff to verify the links and then test whether people can find information they’re looking for.
+1. **Home:** “The welcome text sits on a see-through green panel, so you can still enjoy the community photos. You can pause them or move through them yourself.”
+2. **Get help:** “If you're not sure where to start, this button takes you to help. You can ask AI, use the guided finder, or search locally. We show one at a time.”
+3. **Guided finder:** Choose a property concern. “This gives a likely department and its official link. It isn't submitting a report.” Use **Start over** to return to the categories.
+4. **Departments:** Search “permits” and expand Community Development. “Here's a short explanation and what might be useful to have ready. Opening another department closes this one.”
+5. **Meetings & documents:** Switch between upcoming and recent records. Expand a real meeting and preview a published PDF. “These are public CivicClerk records, not mock meetings. When a recording is available, there's a video link too. The originals stay linked.”
+6. **Access controls:** Change language, increase text size, or enable contrast. “The interface has six languages. The translations still need human review.” Demonstrate speech only if a matching voice is installed.
+7. **Footer:** “This logo opens the City website. Our own project attribution stays separate.”
 
-“The site has no resident accounts or database, and it does not retain assistant questions. In an AI-enabled deployment, the question is sent to Google Gemini, so residents should not enter sensitive information. The static GitHub Pages version keeps AI disabled. If the City wanted to try it, staff would need to own the content updates and reviewers would need to check every translation.”
+## Charles: demonstrate the AI honestly (about 50 seconds)
 
-## Team — Closing (15–30 seconds)
+“The suggested questions are examples, not a menu of everything it can answer. I'll type a different public-service question.”
 
-“That’s Mableton Access: separate paths to City resources, department information, and current official updates. Thanks for your time.”
+Try a fresh, non-personal question such as: **“I'm starting a small business in Mableton. Which City department is a useful first contact, and what can it help with?”**
 
-## Backup recorded-demo checklist
+Read the actual answer, open a citation, and explain what was supported. Do not promise that a particular wording always succeeds.
 
-- Record the current production build or local preview at desktop and mobile widths.
-- Capture all three tabs, department search, the live calendar/agenda/archive links, language switch, accessibility controls, and a service detail view.
-- Demonstrate speech only if a matching installed voice is available; otherwise show the fallback.
-- Keep the disclaimer and source-review limitation visible.
-- If no verified AI-enabled Vercel environment is available, do not type questions into a pretend chatbot or claim Gemini generated a response. Explain that the serverless implementation is present but its live Gemini call has not been verified; demonstrate the local directory instead.
-- Do not show personal data, unverified contacts, or imply city endorsement.
-- Keep a local screen recording and static build available in case internet access fails.
+“The server reads official pages and gives Gemini that text alongside relevant reviewed records. It can still get things wrong. Each question starts fresh, so a follow-up needs to repeat its topic. This isn't a chat that remembers earlier messages.”
+
+If retrieval or Gemini is unavailable, show the error and switch to local search. Do not describe a recorded or local-match answer as a new Gemini response.
+
+## Close (about 30 seconds)
+
+“We haven't tested this with residents yet, so we can't claim measured improvement. Our next step is City review of the content, qualified translation review, and testing with residents.
+
+“The app doesn't take reports or store chats. AI questions go to Google, so it isn't a place for personal information. Our goal is a clearer route to useful public information, not a replacement for the City.”
+
+## Recording checklist
+
+- Show all four tabs, one help mode at a time, and a real meeting/PDF.
+- Capture a mobile view and keyboard focus.
+- Keep independent attribution and source caveats visible where relevant.
+- Use a full-stack runtime for AI; explain failures instead of hiding them.
+- Save a backup recording, but label it as recorded if used.

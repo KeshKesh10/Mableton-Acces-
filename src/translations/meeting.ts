@@ -33,6 +33,10 @@ const meetingTranslations = {
     previousPage: "Previous page",
     nextPage: "Next page",
     page: "Page",
+    expand: "Expand",
+    collapse: "Minimize",
+    meetingPeriod: "Choose meetings to browse",
+    retryPreview: "Retry PDF preview",
   },
   es: {
     description:
@@ -66,6 +70,10 @@ const meetingTranslations = {
     previousPage: "Página anterior",
     nextPage: "Página siguiente",
     page: "Página",
+    expand: "Expandir",
+    collapse: "Minimizar",
+    meetingPeriod: "Elija las reuniones",
+    retryPreview: "Reintentar vista previa",
   },
   zh: {
     description: "查看即将举行的市政会议，以及近期会议记录、议程、会议纪要和录像。",
@@ -97,6 +105,10 @@ const meetingTranslations = {
     previousPage: "上一页",
     nextPage: "下一页",
     page: "页",
+    expand: "展开",
+    collapse: "收起",
+    meetingPeriod: "选择要浏览的会议",
+    retryPreview: "重试 PDF 预览",
   },
   vi: {
     description:
@@ -130,6 +142,10 @@ const meetingTranslations = {
     previousPage: "Trang trước",
     nextPage: "Trang tiếp",
     page: "Trang",
+    expand: "Mở rộng",
+    collapse: "Thu gọn",
+    meetingPeriod: "Chọn cuộc họp để xem",
+    retryPreview: "Thử lại bản xem trước",
   },
   ko: {
     description: "예정된 시 회의와 최근 회의 기록, 의제, 회의록 및 녹화 영상을 확인하세요.",
@@ -161,6 +177,10 @@ const meetingTranslations = {
     previousPage: "이전 페이지",
     nextPage: "다음 페이지",
     page: "페이지",
+    expand: "펼치기",
+    collapse: "접기",
+    meetingPeriod: "둘러볼 회의 선택",
+    retryPreview: "PDF 미리 보기 다시 시도",
   },
   pt: {
     description:
@@ -194,6 +214,10 @@ const meetingTranslations = {
     previousPage: "Página anterior",
     nextPage: "Próxima página",
     page: "Página",
+    expand: "Expandir",
+    collapse: "Minimizar",
+    meetingPeriod: "Escolha as reuniões",
+    retryPreview: "Tentar visualizar novamente",
   },
 } satisfies Record<Language, Record<string, string>>;
 

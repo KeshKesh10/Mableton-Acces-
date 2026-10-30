@@ -3,12 +3,10 @@ import type { Language, ServiceCategory } from "../types/service";
 export const translations = {
   en: {
     brand: "Mableton Access",
-    tagline: "Find the right place to start in Mableton.",
-    heroEyebrow: "HERE TO HELP YOU FIND YOUR WAY",
+    tagline: "Mableton services and local information",
+    heroEyebrow: "FOR MABLETON RESIDENTS",
     introduction:
-      "Search a few city resources, then follow the official link for the details.",
-    prototypeNotice:
-      "Student prototype developed for the Georgia 311 Challenge. Not an official City of Mableton website.",
+      "Find a City department, check Council meetings and records, or get help with a question about local services.",
     sourceNotice:
       "These are starting points, not verified service instructions. City pages may be in English; confirm current details with the City.",
     resourcesHeading: "What can we help you find?",
@@ -56,7 +54,7 @@ export const translations = {
     footerLabel: "An independent student project, made with care for our community.",
     residentHelp: "Search the service directory",
     helperDescription:
-      "Search the local service links if you would rather browse than ask a question.",
+      "Tell us what you're looking for. We'll look through the saved resources on this device—no AI needed.",
     helperInputLabel: "Search services and resources",
     helperPlaceholder: "Try a short phrase, like “planning” or “city clerk”",
     helperSubmit: "Find a place to start",
@@ -102,12 +100,10 @@ export const translations = {
   },
   es: {
     brand: "Mableton Access",
-    tagline: "Encuentre por dónde empezar en Mableton.",
-    heroEyebrow: "ESTAMOS AQUÍ PARA AYUDARLE",
+    tagline: "Servicios e información local de Mableton",
+    heroEyebrow: "PARA RESIDENTES DE MABLETON",
     introduction:
-      "Busque algunos recursos municipales y abra el enlace oficial para ver los detalles.",
-    prototypeNotice:
-      "Prototipo estudiantil desarrollado para el Georgia 311 Challenge. No es un sitio web oficial de la Ciudad de Mableton.",
+      "Encuentre un departamento municipal, consulte reuniones y registros del Concejo u obtenga ayuda con una pregunta sobre servicios locales.",
     sourceNotice:
       "Estos son puntos de partida, no instrucciones de servicios verificadas. Las páginas municipales pueden estar en inglés. Confirme los detalles vigentes con la Ciudad.",
     resourcesHeading: "¿Qué le gustaría encontrar?",
@@ -157,7 +153,7 @@ export const translations = {
     footerLabel: "Un proyecto estudiantil independiente, creado con cariño para la comunidad.",
     residentHelp: "Buscar en el directorio de servicios",
     helperDescription:
-      "Busque en los enlaces locales si prefiere explorar en lugar de hacer una pregunta.",
+      "Cuéntenos qué busca. Revisaremos los recursos guardados en este dispositivo, sin usar IA.",
     helperInputLabel: "Buscar servicios y recursos",
     helperPlaceholder: "Pruebe una frase corta, como «planificación» o «secretaría»",
     helperSubmit: "Encontrar por dónde empezar",
@@ -203,10 +199,9 @@ export const translations = {
   },
   zh: {
     brand: "Mableton Access",
-    tagline: "在 Mableton 找到合适的办事起点。",
-    heroEyebrow: "为您提供贴心指引",
-    introduction: "搜索城市资源，并打开官方链接查看详细信息。",
-    prototypeNotice: "本项目为 Georgia 311 Challenge 学生原型，并非 Mableton 市官方网站。",
+    tagline: "Mableton 服务与本地信息",
+    heroEyebrow: "面向 MABLETON 居民",
+    introduction: "查找市政府部门，查看市议会会议与记录，或咨询本地服务问题。",
     sourceNotice: "以下内容仅供查找入口，并非已核实的服务说明。市政府网页可能只有英文版。请向市政府确认最新信息。",
     resourcesHeading: "您想查找什么？",
     searchLabel: "搜索城市资源",
@@ -249,7 +244,7 @@ export const translations = {
     cityResources: "市政府官方网站",
     footerLabel: "这是一个独立的学生项目，旨在服务本地社区。",
     residentHelp: "您想查找什么？",
-    helperDescription: "如果您希望浏览而不是提问，可以搜索本地服务链接。",
+    helperDescription: "告诉我们您在找什么。我们会搜索此设备上保存的资源，无需AI。",
     helperInputLabel: "搜索服务和资源",
     helperPlaceholder: "试试简短词语，例如“规划”或“市书记官”",
     helperSubmit: "查找起点",
@@ -287,10 +282,9 @@ export const translations = {
   },
   vi: {
     brand: "Mableton Access",
-    tagline: "Tìm nơi phù hợp để bắt đầu ở Mableton.",
-    heroEyebrow: "CHÚNG TÔI SẴN SÀNG GIÚP BẠN",
-    introduction: "Tìm kiếm một số tài nguyên của Thành phố, sau đó mở liên kết chính thức để xem chi tiết.",
-    prototypeNotice: "Dự án mẫu của sinh viên cho Georgia 311 Challenge. Đây không phải trang web chính thức của Thành phố Mableton.",
+    tagline: "Dịch vụ và thông tin địa phương tại Mableton",
+    heroEyebrow: "DÀNH CHO CƯ DÂN MABLETON",
+    introduction: "Tìm phòng ban Thành phố, xem cuộc họp và hồ sơ Hội đồng, hoặc nhận trợ giúp về dịch vụ địa phương.",
     sourceNotice: "Đây là các liên kết tham khảo, không phải hướng dẫn dịch vụ đã được xác minh. Trang của Thành phố có thể chỉ bằng tiếng Anh. Vui lòng xác nhận thông tin mới nhất với Thành phố.",
     resourcesHeading: "Bạn muốn tìm thông tin gì?",
     searchLabel: "Tìm kiếm tài nguyên thành phố",
@@ -333,7 +327,7 @@ export const translations = {
     cityResources: "Trang web chính thức của Thành phố",
     footerLabel: "Dự án độc lập của sinh viên, được thực hiện vì cộng đồng địa phương.",
     residentHelp: "Bạn đang tìm gì?",
-    helperDescription: "Tìm trong các liên kết dịch vụ tại chỗ nếu bạn muốn duyệt thay vì đặt câu hỏi.",
+    helperDescription: "Cho chúng tôi biết bạn đang tìm gì. Chúng tôi sẽ tìm trong tài nguyên lưu trên thiết bị này, không cần AI.",
     helperInputLabel: "Tìm dịch vụ và tài nguyên",
     helperPlaceholder: "Thử một cụm từ ngắn như “quy hoạch” hoặc “thư ký thành phố”",
     helperSubmit: "Tìm nơi để bắt đầu",
@@ -376,10 +370,9 @@ export const translations = {
   },
   ko: {
     brand: "Mableton Access",
-    tagline: "Mableton에서 필요한 정보를 찾는 첫걸음.",
-    heroEyebrow: "필요한 정보를 찾도록 도와드릴게요",
-    introduction: "시 자료를 검색한 뒤 공식 링크에서 자세한 내용을 확인하세요.",
-    prototypeNotice: "Georgia 311 Challenge를 위해 만든 학생 프로토타입입니다. Mableton 시 공식 웹사이트가 아닙니다.",
+    tagline: "Mableton 서비스와 지역 정보",
+    heroEyebrow: "MABLETON 주민을 위한 안내",
+    introduction: "시 담당 부서를 찾고, 시의회 회의와 기록을 확인하거나 지역 서비스에 대해 도움을 받으세요.",
     sourceNotice: "아래 링크는 정보를 찾기 위한 출발점이며, 확인된 서비스 안내가 아닙니다. 시 페이지는 영어로만 제공될 수 있습니다. 최신 내용은 시에 확인해 주세요.",
     resourcesHeading: "어떤 정보를 찾고 계신가요?",
     searchLabel: "시 자료 검색",
@@ -422,7 +415,7 @@ export const translations = {
     cityResources: "시 공식 웹사이트",
     footerLabel: "지역사회를 위해 만든 독립적인 학생 프로젝트입니다.",
     residentHelp: "무엇을 찾고 계신가요?",
-    helperDescription: "질문 대신 둘러보고 싶다면 이 기기의 서비스 링크를 검색하세요.",
+    helperDescription: "찾으시는 내용을 알려주세요. AI 없이 이 기기에 저장된 자료를 찾아드립니다.",
     helperInputLabel: "서비스 및 자료 검색",
     helperPlaceholder: "“도시 계획” 또는 “시 서기실”처럼 짧게 입력해 보세요",
     helperSubmit: "정보 찾기",
@@ -460,10 +453,9 @@ export const translations = {
   },
   pt: {
     brand: "Mableton Access",
-    tagline: "Encontre por onde começar em Mableton.",
-    heroEyebrow: "ESTAMOS AQUI PARA AJUDAR",
-    introduction: "Busque recursos da Cidade e abra o link oficial para ver os detalhes.",
-    prototypeNotice: "Protótipo estudantil desenvolvido para o Georgia 311 Challenge. Não é o site oficial da Cidade de Mableton.",
+    tagline: "Serviços e informações locais de Mableton",
+    heroEyebrow: "PARA MORADORES DE MABLETON",
+    introduction: "Encontre um departamento municipal, consulte reuniões e registros do Conselho ou tire dúvidas sobre serviços locais.",
     sourceNotice: "Estes são pontos de partida, não instruções de serviços verificadas. As páginas da Cidade podem estar apenas em inglês. Confirme as informações atuais com a Cidade.",
     resourcesHeading: "O que você gostaria de encontrar?",
     searchLabel: "Buscar recursos da cidade",
@@ -507,7 +499,7 @@ export const translations = {
     cityResources: "Site oficial da Cidade",
     footerLabel: "Um projeto estudantil independente, feito com carinho para a comunidade local.",
     residentHelp: "O que você está procurando?",
-    helperDescription: "Pesquise os links locais se preferir navegar em vez de fazer uma pergunta.",
+    helperDescription: "Conte o que você procura. Vamos pesquisar os recursos salvos neste dispositivo, sem usar IA.",
     helperInputLabel: "Pesquisar serviços e recursos",
     helperPlaceholder: "Experimente uma frase curta, como “planejamento” ou “secretaria municipal”",
     helperSubmit: "Encontrar por onde começar",
@@ -556,15 +548,17 @@ export const assistantTranslations = {
     title: "Ask Mableton AI",
     automatedLabel: "Automated informational assistance",
     description:
-      "Ask about Mableton city services and find information in official public resources.",
+      "Ask your own question about public services. The AI can read official government pages beyond the examples below.",
     disclaimer:
-      "Not a City representative or decision-maker. AI answers may be wrong and use only the records provided. When AI is enabled, questions in English or Spanish are sent to Google Gemini; do not include personal or sensitive information. Check official sources before acting.",
+      "Not a City representative or decision-maker. Questions in English or Spanish are sent to Google Gemini, which can read official government pages and use reviewed local records. Page access and answers may be incomplete or wrong. Do not include personal, financial, or sensitive information. Check the cited sources before acting.",
     questionLabel: "Ask a question (English or Spanish)",
     placeholder: "For example, “Where can I find city meeting information?”",
     submit: "Ask",
-    loading: "Checking official resources…",
+    loading: "Reading official government sources…",
     sourcesLabel: "Official sources",
     checkedLabel: "Information checked",
+    retrievedLabel: "Page read",
+    sourcesUnavailable: "The government pages could not be read right now. Please try again; the service directory below is still available.",
     listen: "Listen to this answer",
     responseLabel: "Mableton AI response",
     languageNotice:
@@ -581,22 +575,24 @@ export const assistantTranslations = {
       "Where can I find city meeting information?",
       "How do I contact city government?",
       "Where can I find planning and zoning information?",
-      "Which services are managed by Cobb County?",
+      "What does the City Clerk help residents with?",
     ],
   },
   es: {
     title: "Pregunte a la IA de Mableton",
     automatedLabel: "Asistencia informativa automatizada",
     description:
-      "Pregunte sobre los servicios de la Ciudad de Mableton y encuentre información en recursos públicos oficiales.",
+      "Haga su propia pregunta sobre servicios públicos. La IA puede leer páginas gubernamentales oficiales más allá de los ejemplos.",
     disclaimer:
-      "No representa a la Ciudad ni toma decisiones oficiales. Las respuestas de IA pueden ser incorrectas y solo usan los registros proporcionados. Cuando la IA está habilitada, las preguntas en inglés o español se envían a Google Gemini; no incluya información personal ni confidencial. Consulte las fuentes oficiales antes de actuar.",
+      "No representa a la Ciudad ni toma decisiones oficiales. Las preguntas en inglés o español se envían a Google Gemini, que puede leer páginas gubernamentales y usar registros locales revisados. El acceso y las respuestas pueden ser incompletos o incorrectos. No incluya información personal, financiera ni confidencial. Consulte las fuentes citadas antes de actuar.",
     questionLabel: "Haga una pregunta (en inglés o español)",
     placeholder: "Por ejemplo: «¿Dónde encuentro información sobre las reuniones municipales?»",
     submit: "Preguntar",
-    loading: "Consultando los recursos oficiales…",
+    loading: "Leyendo fuentes gubernamentales oficiales…",
     sourcesLabel: "Fuentes oficiales",
     checkedLabel: "Información revisada",
+    retrievedLabel: "Página leída",
+    sourcesUnavailable: "No se pudieron leer las páginas gubernamentales. Inténtelo de nuevo; el directorio de servicios sigue disponible.",
     listen: "Escuchar esta respuesta",
     responseLabel: "Respuesta de la IA de Mableton",
     languageNotice:
@@ -613,7 +609,7 @@ export const assistantTranslations = {
       "¿Dónde encuentro información sobre las reuniones municipales?",
       "¿Cómo me comunico con el gobierno municipal?",
       "¿Dónde encuentro información sobre planificación y zonificación?",
-      "¿Qué servicios administra el condado de Cobb?",
+      "¿Qué hace la Secretaría Municipal?",
     ],
   },
   zh: {
@@ -621,13 +617,15 @@ export const assistantTranslations = {
     automatedLabel: "自动信息协助",
     description: "询问 Mableton 市服务，并查找官方公共资源中的信息。",
     disclaimer:
-      "本助手不代表市政府，也不作官方决定。AI 答案可能有误，且只使用提供的记录。启用 AI 后，英语或西班牙语问题会发送至 Google Gemini；请勿输入个人或敏感信息。采取行动前请查看官方来源。",
+      "本助手不代表市政府，也不作官方决定。英语或西班牙语问题会发送至 Google Gemini，以读取政府官方网页和已审查的本地记录。访问和答案可能不完整或有误。请勿输入个人、财务或敏感信息。采取行动前请查看引用的来源。",
     questionLabel: "提问（支持英语或西班牙语）",
     placeholder: "例如：“在哪里可以查看市议会会议资料？”",
     submit: "提问",
     loading: "正在查找官方资源…",
     sourcesLabel: "官方来源",
     checkedLabel: "信息核对日期",
+    retrievedLabel: "网页读取日期",
+    sourcesUnavailable: "目前无法读取政府网页。请重试；下方服务目录仍可使用。",
     listen: "朗读此回答",
     responseLabel: "Mableton AI 回答",
     languageNotice: "此助手目前仅用英语或西班牙语回答。请切换页面语言后提问。",
@@ -640,7 +638,7 @@ export const assistantTranslations = {
       "在哪里可以查看市政会议资料？",
       "如何联系市政府？",
       "在哪里可以查找规划和分区信息？",
-      "哪些服务由科布县管理？",
+      "市书记官办公室可以为居民提供哪些帮助？",
     ],
   },
   vi: {
@@ -648,13 +646,15 @@ export const assistantTranslations = {
     automatedLabel: "Hỗ trợ thông tin tự động",
     description: "Hỏi về dịch vụ của Thành phố Mableton và tìm thông tin trong các nguồn công khai chính thức.",
     disclaimer:
-      "Trợ lý không đại diện cho Thành phố và không đưa ra quyết định chính thức. Câu trả lời AI có thể sai và chỉ sử dụng các hồ sơ được cung cấp. Khi AI được bật, câu hỏi bằng tiếng Anh hoặc tiếng Tây Ban Nha sẽ được gửi đến Google Gemini; không nhập thông tin cá nhân hoặc nhạy cảm. Hãy kiểm tra nguồn chính thức trước khi hành động.",
+      "Trợ lý không đại diện cho Thành phố hoặc đưa ra quyết định chính thức. Câu hỏi tiếng Anh hoặc Tây Ban Nha được gửi đến Google Gemini để đọc trang chính phủ và hồ sơ địa phương đã xem xét. Truy cập và câu trả lời có thể thiếu hoặc sai. Không nhập thông tin cá nhân, tài chính hay nhạy cảm. Kiểm tra nguồn trích dẫn trước khi hành động.",
     questionLabel: "Đặt câu hỏi (bằng tiếng Anh hoặc tiếng Tây Ban Nha)",
     placeholder: "Ví dụ: “Tôi có thể tìm thông tin cuộc họp của Thành phố ở đâu?”",
     submit: "Hỏi",
     loading: "Đang tìm trong nguồn chính thức…",
     sourcesLabel: "Nguồn chính thức",
     checkedLabel: "Ngày kiểm tra thông tin",
+    retrievedLabel: "Ngày đọc trang",
+    sourcesUnavailable: "Hiện không thể đọc trang chính phủ. Hãy thử lại; danh mục dịch vụ vẫn khả dụng.",
     listen: "Nghe câu trả lời này",
     responseLabel: "Câu trả lời từ Mableton AI",
     languageNotice: "Trợ lý hiện chỉ trả lời bằng tiếng Anh hoặc tiếng Tây Ban Nha. Hãy đổi ngôn ngữ trang trước khi hỏi.",
@@ -667,7 +667,7 @@ export const assistantTranslations = {
       "Tôi có thể tìm thông tin cuộc họp của Thành phố ở đâu?",
       "Làm thế nào để liên hệ chính quyền Thành phố?",
       "Tôi có thể tìm thông tin quy hoạch và phân vùng ở đâu?",
-      "Dịch vụ nào do Quận Cobb quản lý?",
+      "Văn phòng Thư ký Thành phố giúp cư dân những gì?",
     ],
   },
   ko: {
@@ -675,13 +675,15 @@ export const assistantTranslations = {
     automatedLabel: "자동 정보 안내",
     description: "Mableton 시 서비스에 관해 질문하고 공식 공개 자료에서 정보를 찾아보세요.",
     disclaimer:
-      "이 도우미는 시를 대표하거나 공식 결정을 내리지 않습니다. AI 답변은 틀릴 수 있으며 제공된 기록만 사용합니다. AI가 활성화되면 영어 또는 스페인어 질문이 Google Gemini로 전송됩니다. 개인 정보나 민감한 정보는 입력하지 말고, 조치를 취하기 전에 공식 출처를 확인하세요.",
+      "시를 대표하거나 공식 결정을 내리지 않습니다. 영어 또는 스페인어 질문은 공식 정부 웹페이지와 검토된 지역 기록을 읽는 Google Gemini로 전송됩니다. 접근과 답변은 불완전하거나 틀릴 수 있습니다. 개인, 금융 또는 민감한 정보를 입력하지 마세요. 행동하기 전에 인용된 출처를 확인하세요.",
     questionLabel: "질문하기 (영어 또는 스페인어)",
     placeholder: "예: “시의회 회의 정보는 어디에서 찾을 수 있나요?”",
     submit: "질문하기",
     loading: "공식 자료를 확인하는 중…",
     sourcesLabel: "공식 출처",
     checkedLabel: "정보 확인일",
+    retrievedLabel: "페이지 읽은 날짜",
+    sourcesUnavailable: "현재 정부 페이지를 읽을 수 없습니다. 다시 시도하세요. 서비스 목록은 계속 이용할 수 있습니다.",
     listen: "답변 듣기",
     responseLabel: "Mableton AI 답변",
     languageNotice: "현재 영어와 스페인어로만 답변합니다. 질문하려면 페이지 언어를 변경하세요.",
@@ -694,7 +696,7 @@ export const assistantTranslations = {
       "시 회의 정보는 어디에서 찾을 수 있나요?",
       "시 정부에 어떻게 연락하나요?",
       "도시 계획 및 용도지역 정보는 어디에서 찾을 수 있나요?",
-      "콥 카운티가 관리하는 서비스는 무엇인가요?",
+      "시 서기관실은 주민에게 어떤 도움을 주나요?",
     ],
   },
   pt: {
@@ -702,13 +704,15 @@ export const assistantTranslations = {
     automatedLabel: "Assistência informativa automatizada",
     description: "Pergunte sobre os serviços da Cidade de Mableton e encontre informações em fontes públicas oficiais.",
     disclaimer:
-      "Este assistente não representa a Cidade nem toma decisões oficiais. As respostas de IA podem estar erradas e usam somente os registros fornecidos. Quando a IA estiver ativada, perguntas em inglês ou espanhol serão enviadas ao Google Gemini; não inclua informações pessoais ou confidenciais. Consulte as fontes oficiais antes de agir.",
+      "Não representa a Cidade nem toma decisões oficiais. Perguntas em inglês ou espanhol são enviadas ao Google Gemini, que pode ler páginas governamentais oficiais e registros locais revisados. O acesso e as respostas podem ser incompletos ou incorretos. Não inclua dados pessoais, financeiros ou confidenciais. Confira as fontes citadas antes de agir.",
     questionLabel: "Faça uma pergunta (em inglês ou espanhol)",
     placeholder: "Por exemplo: “Onde encontro informações sobre reuniões municipais?”",
     submit: "Perguntar",
     loading: "Consultando fontes oficiais…",
     sourcesLabel: "Fontes oficiais",
     checkedLabel: "Informação verificada em",
+    retrievedLabel: "Página lida",
+    sourcesUnavailable: "Não foi possível ler as páginas governamentais. Tente novamente; o diretório de serviços continua disponível.",
     listen: "Ouvir esta resposta",
     responseLabel: "Resposta da IA de Mableton",
     languageNotice: "Este assistente responde em inglês e espanhol. Altere o idioma da página para um deles antes de perguntar.",
@@ -721,7 +725,7 @@ export const assistantTranslations = {
       "Onde encontro informações sobre reuniões municipais?",
       "Como entro em contato com o governo municipal?",
       "Onde encontro informações sobre planejamento e zoneamento?",
-      "Quais serviços são administrados pelo Condado de Cobb?",
+      "Como a Secretaria Municipal ajuda os moradores?",
     ],
   },
 } satisfies Record<Language, AssistantTranslation>;
@@ -778,6 +782,8 @@ type AssistantTranslation = {
   loading: string;
   sourcesLabel: string;
   checkedLabel: string;
+  retrievedLabel: string;
+  sourcesUnavailable: string;
   listen: string;
   responseLabel: string;
   languageNotice: string;

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { getKnowledgeRecords } from "./knowledge.ts";
+import { assistantTranslations } from "../src/translations/translations.ts";
 import {
   retrieveRelevantSources,
   unsupportedAnswer,
@@ -27,6 +29,39 @@ const sources: KnowledgeRecord[] = [
   },
 ];
 
+test("every English and Spanish suggested question retrieves its supporting official record", () => {
+  const expectedSources = [
+    "resident:district",
+    "update:calendar",
+    "resident:contacts",
+    "department:community-development",
+    "department:city-clerk",
+  ];
+  for (const language of ["en", "es"] as const) {
+    const questions = assistantTranslations[language].suggestions;
+    assert.equal(questions.length, expectedSources.length);
+    questions.forEach((question, index) => {
+      const retrieved = retrieveRelevantSources(question, getKnowledgeRecords(language));
+      assert.ok(
+        retrieved.some((record) => record.id === expectedSources[index]),
+        `${language}: ${question} did not retrieve ${expectedSources[index]}`,
+      );
+    });
+  }
+});
+
+test("new resident guidance does not invent County responsibilities or a resident's district", () => {
+  assert.deepEqual(
+    retrieveRelevantSources("Which services are managed by Cobb County?", getKnowledgeRecords("en")),
+    [],
+  );
+  const district = getKnowledgeRecords("en").find((record) => record.id === "resident:district");
+  assert.ok(district);
+  assert.equal(district.url, "https://www.mableton.gov/1247/Find-My-District");
+  assert.match(district.description, /cannot look up an address/);
+  assert.match(district.description, /do not ask residents to submit their address/);
+});
+
 test("retrieves a related government record", () => {
   assert.deepEqual(
     retrieveRelevantSources("Where do I find zoning permits?", sources).map(
@@ -34,6 +69,17 @@ test("retrieves a related government record", () => {
     ),
     ["department:community-development"],
   );
+});
+
+test("calendar guidance keeps app navigation separate from the official website", () => {
+  for (const language of ["en", "es"] as const) {
+    const calendar = getKnowledgeRecords(language).find((record) => record.id === "update:calendar");
+    assert.ok(calendar);
+    assert.match(calendar.description, /this app, not the official City website/);
+    assert.match(calendar.description, /own Meetings & documents tab/);
+    assert.match(calendar.description, /do not contain individual meeting dates/);
+    assert.equal(calendar.url, "https://www.mableton.gov/Calendar.aspx");
+  }
 });
 
 test("does not retrieve unrelated records for Cobb County responsibility", () => {
@@ -59,6 +105,20 @@ test("matches Spanish questions against translated department labels", () => {
   );
 });
 
+test("matches a Spanish department question with only one distinctive name term", () => {
+  const clerk: KnowledgeRecord = {
+    ...sources[0],
+    title: "Office of the City Clerk / Oficina de la Secretaría Municipal",
+    searchText: "Ayuda a residentes a encontrar actas y registros",
+  };
+  assert.deepEqual(
+    retrieveRelevantSources(
+      "¿Qué hace la Secretaría Municipal y cómo ayuda a los residentes?",
+      [clerk],
+    ).map((source) => source.id),
+    ["department:city-clerk"],
+  );
+});
 test("retrieves a live meeting source and ignores a weak council keyword match", () => {
   const meetingSource: KnowledgeRecord = {
     id: "update:calendar",
@@ -124,6 +184,22 @@ test("accepts only source identifiers from the retrieved records", () => {
     ),
     null,
   );
+});
+
+test("contact emails are accepted only when present in a cited source", () => {
+  const department = {
+    ...sources[0],
+    description: "Contact the department at clerk@example.gov for records information.",
+  };
+  const value = {
+    answer: "Contact clerk@example.gov for records information.",
+    sourceIds: [department.id],
+    sufficient: true,
+  };
+  assert.ok(validateModelAnswer(value, [department]));
+  assert.equal(validateModelAnswer(value, sources), null);
+  assert.equal(validateModelAnswer({ ...value, answer: "Contact invented@example.gov." }, [department]), null);
+  assert.equal(validateModelAnswer({ ...value, sourceIds: [sources[1].id] }, [department, sources[1]]), null);
 });
 
 test("rejects malformed or uncited sufficient answers", () => {
