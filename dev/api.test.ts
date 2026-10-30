@@ -35,7 +35,7 @@ test("the local HTTP bridge serves the real assistant handler and validates requ
     const tooLarge = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: "x".repeat(4097),
+      body: "x".repeat(32769),
     });
     assert.equal(tooLarge.status, 413);
     const unsupported = await fetch(url, {

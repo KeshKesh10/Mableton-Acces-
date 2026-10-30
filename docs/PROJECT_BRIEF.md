@@ -33,7 +33,7 @@ Translations need qualified review. Speech needs a matching installed voice, and
 
 Gemini receives the resident's question, selects official government pages, and works from readable page text and relevant reviewed records. It can answer questions outside the suggestions and saved directory; those buttons are examples, not the only supported questions.
 
-Each question is independent. The app does not send earlier turns or remember a conversation. A follow-up must repeat its topic. Citations are checked against the evidence supplied to the model, but that does not make every claim correct. The assistant is informational, not a government representative, and cannot submit a report or make a decision.
+The app sends the last four question/answer exchanges with follow-ups. This page-only history is cleared on refresh, language change, or Clear conversation; it is not saved in browser storage. Citations are checked against the evidence supplied to the model, but that does not make every claim correct. The assistant is informational, not a government representative, and cannot submit a report or make a decision.
 
 ## How it runs
 

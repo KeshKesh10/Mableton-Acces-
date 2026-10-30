@@ -13,6 +13,7 @@ import ListenToPageControls from "./components/ListenToPageControls";
 import GuidedServiceFinder from "./components/GuidedServiceFinder";
 import ServiceRecommendation from "./components/ServiceRecommendation";
 import HomePhotoCarousel from "./components/HomePhotoCarousel";
+import { MAX_CONVERSATION_TURNS } from "./lib/conversation";
 import {
   assistantTranslations,
   translations,
@@ -218,7 +219,8 @@ function App() {
   const [residentQuestion, setResidentQuestion] = useState("");
   const [residentMatch, setResidentMatch] = useState<CivicMatch | null>(null);
   const [assistantQuestion, setAssistantQuestion] = useState("");
-  const [assistantAnswer, setAssistantAnswer] = useState<AssistantResponse | null>(null);
+  const [conversation, setConversation] = useState<{ question: string; response: AssistantResponse }[]>([]);
+  const assistantAnswer = conversation.at(-1)?.response;
   const [assistantMessage, setAssistantMessage] = useState("");
   const [assistantLoading, setAssistantLoading] = useState(false);
   const [category, setCategory] = useState<ServiceCategory | "all">("all");
@@ -563,7 +565,6 @@ function App() {
     setAssistantLoading(true);
     stopSpeech();
     setAssistantMessage("");
-    setAssistantAnswer(null);
     const controller = new AbortController();
     assistantRequestRef.current = controller;
     const timeout = window.setTimeout(() => controller.abort(), 80_000);
@@ -572,7 +573,10 @@ function App() {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, language: assistantLanguage }),
+        body: JSON.stringify({
+          question, language: assistantLanguage,
+          history: conversation.map((turn) => ({ question: turn.question, answer: turn.response.answer })),
+        }),
         signal: controller.signal,
       });
       const body: unknown = await response.json();
@@ -595,7 +599,8 @@ function App() {
         return;
       }
 
-      setAssistantAnswer(body);
+      setConversation((turns) => [...turns, { question, response: body }].slice(-MAX_CONVERSATION_TURNS));
+      setAssistantQuestion("");
       requestAnimationFrame(() => assistantResponseRef.current?.focus());
     } catch {
       if (assistantRequestRef.current === controller) {
@@ -692,7 +697,7 @@ function App() {
                   setLanguage(event.target.value as Language);
                   stopSpeech();
                   setResidentMatch(null);
-                  setAssistantAnswer(null);
+                  setConversation([]);
                   setAssistantMessage("");
                   assistantRequestRef.current?.abort();
                   assistantRequestRef.current = null;
@@ -841,6 +846,16 @@ function App() {
               </details>
             </div>
             <div className="assistant-content">
+              <button type="button" className="secondary-button" disabled={!conversation.length && !assistantLoading}
+                onClick={() => {
+                  assistantRequestRef.current?.abort();
+                  assistantRequestRef.current = null;
+                  setAssistantLoading(false);
+                  setConversation([]);
+                  setAssistantQuestion("");
+                  setAssistantMessage("");
+                  stopSpeech();
+                }}>{discovery.clearConversation}</button>
               <form className="helper-form" onSubmit={askAssistant}>
                 <label htmlFor="assistant-question">{ai.questionLabel}</label>
                 <div className="helper-input-row">
@@ -896,21 +911,22 @@ function App() {
                   {assistantMessage}
                 </p>
               )}
-              {assistantAnswer && (
+              {conversation.map((turn, index) => (
                 <div
                   className="assistant-response"
-                  ref={assistantResponseRef}
+                  key={index}
+                  ref={index === conversation.length - 1 ? assistantResponseRef : undefined}
                   tabIndex={-1}
                   role="region"
                   aria-label={ai.responseLabel}
-                  aria-live="polite"
                 >
-                  <p>{assistantAnswer.answer}</p>
-                  {assistantAnswer.sources.length > 0 && (
+                  <p><strong>{turn.question}</strong></p>
+                  <p>{turn.response.answer}</p>
+                  {turn.response.sources.length > 0 && (
                     <div className="assistant-sources">
                       <h3>{ai.sourcesLabel}</h3>
                       <ul>
-                        {assistantAnswer.sources.map((source) => (
+                        {turn.response.sources.map((source) => (
                           <li key={source.id}>
                             <a href={source.url} target="_blank" rel="noreferrer">
                               {source.title}
@@ -930,9 +946,9 @@ function App() {
                       </ul>
                     </div>
                   )}
-                  <ListenToPageControls text={assistantAnswer.answer} language={language} speech={speech} />
+                  <ListenToPageControls text={`${turn.question}. ${turn.response.answer}`} language={language} speech={speech} />
                 </div>
-              )}
+              ))}
             </div>
           </section>
         )}

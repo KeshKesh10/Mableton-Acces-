@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getKnowledgeRecords } from "./knowledge.ts";
+import { getKnowledgeRecords, getUpcomingMeetingKnowledge } from "./knowledge.ts";
 import { assistantTranslations } from "../src/translations/translations.ts";
 import {
   retrieveRelevantSources,
@@ -63,6 +63,50 @@ test("new resident guidance does not invent County responsibilities or a residen
   assert.equal(district.url, "https://www.mableton.gov/1247/Find-My-District");
   assert.match(district.description, /cannot look up an address/);
   assert.match(district.description, /do not ask residents to submit their address/);
+});
+
+test("map picture questions retrieve district evidence without relying on live page access", () => {
+  for (const [language, question] of [
+    ["en", "can i see a picture of the map of mableton?"],
+    ["es", "¿Puedo ver un mapa de Mableton?"],
+  ] as const) {
+    const records = retrieveRelevantSources(question, getKnowledgeRecords(language));
+    const district = records.find((record) => record.id === "resident:district");
+    assert.ok(district);
+    assert.match(district.description, /text-only/);
+    assert.match(district.description, /unverified reference material/);
+  }
+});
+
+test("assistant evidence excludes historical non-allowlisted links", () => {
+  for (const language of ["en", "es"] as const) {
+    assert.ok(getKnowledgeRecords(language).every((record) =>
+      new URL(record.url).hostname.endsWith(".gov") ||
+      new URL(record.url).hostname === "mabletonga.portal.civicclerk.com",
+    ));
+  }
+});
+
+test("live meeting evidence preserves local time and empty-feed uncertainty", async () => {
+  const load = async () => ({
+    checkedAt: "2026-10-30T16:00:00.000Z",
+    recentRangeStart: "2026-07-30", upcomingRangeEnd: "2027-01-30",
+    recentEvents: [], upcomingEvents: [{
+      id: 1, title: "City Council Meeting", startsAt: "2026-11-02T18:30:00Z",
+      category: "Council", description: "", location: "City Hall",
+      eventUrl: "https://mabletonga.portal.civicclerk.com/event/1",
+      videoUrl: null, documents: [],
+    }],
+    calendarUrl: "https://www.mableton.gov/Calendar.aspx",
+    portalUrl: "https://mabletonga.portal.civicclerk.com",
+  });
+  const record = await getUpcomingMeetingKnowledge(load);
+  assert.match(record.description, /6:30 PM/);
+  assert.match(record.description, /November 2, 2026/);
+  assert.match(record.description, /City Council Meeting/);
+  const empty = await getUpcomingMeetingKnowledge(async () => ({ ...await load(), upcomingEvents: [] }));
+  assert.match(empty.description, /not that no meeting will be held/);
+  await assert.rejects(getUpcomingMeetingKnowledge(async () => { throw new Error("unavailable"); }));
 });
 
 test("retrieves a related government record", () => {

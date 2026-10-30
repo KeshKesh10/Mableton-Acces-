@@ -7,6 +7,8 @@ The application includes an assistant UI and a server-side Gemini research pipel
 The assistant is disabled in the GitHub Pages build. Pages only hosts static files and cannot keep a key secret or run the API. Use Vite development, the Docker/Node server, or a configured Vercel deployment for AI. Local guidance remains available either way.
 
 ## Is it conversational or a fixed FAQ?
+Upcoming-meeting questions in English/Spanish now fetch the same validated CivicClerk schedule used by the app, with an eight-second feed budget. Successful feed retrieval skips URL planning and goes directly to generated synthesis. Feed failure is logged and falls back to the normal evidence pipeline, never invented dates. AI evidence excludes links outside the official-source allowlist; an old historical document remains in the link-only directory but is not eligible as AI evidence.
+
 Missed-trash questions now retrieve a reviewed summary of Cobb County's official Garbage Collection page, checked October 30, 2026. Its private-hauler guidance is explicitly scoped to unincorporated Cobb County; it does not establish a Mableton municipal collection service. The model still writes the answer and may read the official page. It should direct residents to their existing provider, ask for a company name rather than personal details if needed, and never choose a hauler or claim to submit a report.
 
 Follow-up page reading accepts URLs from either successfully read page links or reviewed local records. Already-read URLs are skipped rather than treated as invented navigation. Unknown URLs and invented citations are still rejected. A request with no new evidence returns insufficient evidence rather than repeatedly reading the same page. Permit guidance explicitly distinguishes City limits from a Mableton mailing address and must not infer City permitting authority from County information alone.
@@ -14,7 +16,7 @@ Follow-up page reading accepts URLs from either successfully read page links or 
 
 The suggestion buttons are just examples. Residents can type a new public-service question, and Gemini chooses official pages and generates an answer from their text and reviewed records. The guided finder and local search are separate, deterministic tools; they do not call AI.
 
-This is **not a multi-turn chat**. The browser sends only the current question and language. Earlier questions and answers are not included, even while the latest answer remains on screen. For a follow-up, repeat the topic rather than asking only “what about that?” The UI explains this before submission.
+This now supports **page-only multi-turn chat**. The last four successful question/answer exchanges are shown and sent with follow-ups. Refreshing, changing language, or choosing Clear conversation removes that context from this page; it is not saved in browser storage or a server conversation database. This does not control Google's retention policies. History is untrusted context for resolving topics, never evidence for facts or citations. Failed requests leave the previous conversation intact and the draft available for retry. The interface explains the four-exchange limit before submission.
 
 Fresh English small-business and Spanish missed-meeting questions returned HTTP 200, generated answers, and official citations through the real Docker endpoint on October 30, 2026. Together with the earlier tax/pothole checks and the no-local-records regression test, these show that the assistant is not restricted to its suggested questions. They do not prove every generated claim correct or every topic answerable.
 
@@ -26,7 +28,7 @@ Google's official [GenAI SDK documentation](https://ai.google.dev/gemini-api/doc
 
 ## Architecture
 
-1. The browser sends `{ question, language }` as JSON to same-origin `POST /api/ask`.
+1. The browser sends `{ question, language, history }` as JSON to same-origin `POST /api/ask`. History is optional for older clients, capped at four question/answer pairs of 500/1500 characters each, with a 32 KiB request-body limit.
 2. The shared handler validates content type, request size, question length (1–500 characters), and language (`en` or `es`). It applies a best-effort in-memory limit of eight requests per minute. Vercel supplies the forwarded client address; the standalone Node server replaces that header with the socket address so a caller cannot choose its limiter identity. Clients behind a reverse proxy may share a limit.
 3. Keyword retrieval selects up to four reviewed local records as optional context. A lack of keyword matches no longer prevents a Gemini request.
 4. [`api/research.ts`](../api/research.ts) asks Gemini to select up to four relevant official page URLs. Agency starting points are navigation hints, not saved answers or a closed list of topics. New agencies can be selected by their `.gov` homepage, and deeper paths should come from the supplied directory or actual discovered links. The shared URL policy restricts reads and citations to HTTPS `.gov` pages or the two known Mableton CivicClerk hosts; credentials, custom ports, non-government sites, and lookalike domains are rejected.
@@ -121,7 +123,7 @@ Responses are labeled automated informational assistance, include an uncertainty
 | Government pages could not be read | Direct official-page reads and landing-page recovery failed. Retry later; no failed-page citation is displayed. Some sites block automated readers. |
 | Invalid response or timeout | Retry later; no raw provider error is returned to residents. Check server logs only for the generic status category, never resident question text. |
 | Spanish query finds no saved record | Saved records are optional context now. Gemini can still select and read relevant government pages, then answer in Spanish. |
-| A short follow-up loses the topic | Earlier turns are not sent. Repeat the subject in the new question; the prototype has no conversational memory. |
+| A short follow-up loses the topic | Only the last four successful exchanges are sent. Refresh, language change, and Clear conversation reset context. Repeat older topics or clarify an ambiguous reference. |
 
 ## Local key verification
 

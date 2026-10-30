@@ -1,5 +1,6 @@
-import { getKnowledgeRecords } from "./knowledge.ts";
+import { getKnowledgeRecords, getUpcomingMeetingKnowledge } from "./knowledge.ts";
 import { researchAnswer, ResearchError } from "./research.ts";
+import { isConversationHistory, MAX_ASSISTANT_BODY_BYTES } from "../src/lib/conversation.ts";
 import type { ApiRequest, ApiResponse } from "./types.ts";
 import {
   retrieveRelevantSources,
@@ -72,7 +73,7 @@ export default async function handler(
   }
 
   const contentLength = Number(request.headers["content-length"] ?? 0);
-  if (contentLength > 4096) {
+  if (contentLength > MAX_ASSISTANT_BODY_BYTES) {
     return setError(response, 413, "request_too_large");
   }
 
@@ -85,9 +86,11 @@ export default async function handler(
   const question =
     typeof requestData.question === "string" ? requestData.question.trim() : "";
   const language = requestData.language;
+  const history = requestData.history ?? [];
   if (
     question.length === 0 ||
     question.length > MAX_QUESTION_LENGTH ||
+    !isConversationHistory(history) ||
     (language !== "en" && language !== "es")
   ) {
     return setError(response, 400, "invalid_request");
@@ -104,8 +107,9 @@ export default async function handler(
   }
 
   const answerLanguage: AssistantLanguage = language;
+  const contextQuestion = [...history.map((turn) => turn.question), question].join("\n");
   const relevantSources = retrieveRelevantSources(
-    question,
+    contextQuestion,
     getKnowledgeRecords(answerLanguage),
   );
   if (/\b(911|emergency|emergencia)\b/i.test(question)) {
@@ -117,7 +121,15 @@ export default async function handler(
   }
 
   try {
-    const result = await researchAnswer(apiKey, question, answerLanguage, relevantSources);
+    if (/\b(meetings?|reuni[oó]n|reuniones)\b/i.test(contextQuestion) &&
+      /\b(next|upcoming|when|pr[oó]xim[ao]s?|cu[aá]ndo)\b/i.test(contextQuestion)) {
+      try {
+        relevantSources.unshift(await getUpcomingMeetingKnowledge());
+      } catch {
+        console.error("Live assistant meeting schedule could not be loaded.");
+      }
+    }
+    const result = await researchAnswer(apiKey, question, answerLanguage, relevantSources, undefined, history);
     if (!result) {
       return response.status(200).json({
         answer: unsupportedAnswer(question, answerLanguage),

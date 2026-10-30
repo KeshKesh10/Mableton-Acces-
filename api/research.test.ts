@@ -196,6 +196,50 @@ test("repeated navigation without new evidence returns insufficient instead of a
   }
 });
 
+test("fresh meeting evidence skips planning and HTML reads", async () => {
+  const provider = mock.method(globalThis, "fetch", async () => providerResponse({
+    answer: "The next listed meeting is the Planning Commission on November 5 at 6:30 PM. Schedules can change.",
+    sufficient: true, sourceIds: ["live:upcoming-meetings"], followUpUrls: [],
+  }));
+  try {
+    const result = await researchAnswer("test", "When is the next meeting?", "en", [{
+      id: "live:upcoming-meetings", title: "Live City meeting schedule",
+      agency: "City of Mableton CivicClerk",
+      description: "Planning Commission, November 5, 2026 at 6:30 PM.",
+      url: "https://mabletonga.portal.civicclerk.com", checkedAt: "2026-10-30",
+    }], async () => { assert.fail("Fresh feed should not need HTML reads"); });
+    assert.equal(provider.mock.callCount(), 1);
+    assert.equal(result?.status, "answered");
+  } finally {
+    provider.mock.restore();
+  }
+});
+
+test("follow-up context reaches planning and synthesis without becoming citation evidence", async () => {
+  const history = [{ question: "How do I find my Council district?", answer: "Use the official district map." }];
+  const bodies: string[] = [];
+  let calls = 0;
+  const provider = mock.method(globalThis, "fetch", async (_input: unknown, init?: RequestInit) => {
+    bodies.push(String(init?.body));
+    return ++calls === 1 ? providerResponse({ urls: ["https://www.mableton.gov/"] })
+      : providerResponse({
+        answer: "Use the City's district map.", sufficient: true,
+        sourceIds: ["page:0"], followUpUrls: [],
+      });
+  });
+  try {
+    const result = await researchAnswer("test", "Where can I see it?", "en", [], async (url) => page(url), history);
+    assert.equal(result?.status, "answered");
+    for (const body of bodies) {
+      assert.match(body, /conversationHistory/);
+      assert.match(body, /Council district/);
+    }
+    assert.deepEqual(result?.sources.map((source) => source.id), ["page:0"]);
+  } finally {
+    provider.mock.restore();
+  }
+});
+
 test("unused suggested navigation cannot break a supported cited answer or trigger more reading", async () => {
   let calls = 0;
   const readUrls: string[] = [];

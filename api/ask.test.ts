@@ -65,7 +65,7 @@ test("rejects unsupported methods and non-JSON requests", async () => {
 
 test("rejects oversized and invalid request inputs", async () => {
   assert.equal(
-    (await callEndpoint({}, { contentLength: "5000" })).statusCode,
+    (await callEndpoint({}, { contentLength: "32769" })).statusCode,
     413,
   );
   assert.equal(
@@ -79,6 +79,16 @@ test("rejects oversized and invalid request inputs", async () => {
   );
 });
 
+test("rejects malformed or oversized conversation history", async () => {
+  for (const history of [
+    "not-an-array", [{}], [{ question: "Hello", answer: 42 }],
+    [{ question: "x".repeat(501), answer: "Answer" }],
+    [{ question: "Hello", answer: "x".repeat(1501) }],
+    Array(5).fill({ question: "Hello", answer: "Answer" }),
+  ]) {
+    assert.equal((await callEndpoint({ question: "What next?", language: "en", history })).statusCode, 400);
+  }
+});
 test("reports a missing Gemini key without exposing internal details", async () => {
   const previousKey = process.env.GEMINI_API_KEY;
   delete process.env.GEMINI_API_KEY;

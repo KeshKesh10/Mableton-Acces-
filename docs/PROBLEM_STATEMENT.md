@@ -12,7 +12,7 @@ Mableton Access brings a small resource directory, explanations of 11 department
 
 The interface offers six languages, text scaling, contrast controls, keyboard access, and optional speech. The guided finder and local search work without AI. The AI can read official government pages for a resident's own question; it is not limited to the example buttons.
 
-That can make a starting point easier to find. It cannot deliver the service, decide jurisdiction for every issue, guarantee a correct AI answer, or make an inaccessible external document accessible. Each AI question is independent, not remembered chat history.
+That can make a starting point easier to find. It cannot deliver the service, decide jurisdiction for every issue, guarantee a correct AI answer, or make an inaccessible external document accessible. AI follow-ups use up to four exchanges of temporary page-only conversation history, not a persistent resident profile.
 
 ## What the public sources establish
 

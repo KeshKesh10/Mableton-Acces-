@@ -3,6 +3,8 @@ import officialUpdates from "../src/data/official-updates.json" with { type: "js
 import services from "../src/data/services.json" with { type: "json" };
 import { districtResource } from "../src/data/district.ts";
 import { electionsResource } from "../src/data/elections.ts";
+import { isOfficialSourceUrl } from "../src/lib/official-sources.ts";
+import { fetchCityCalendar } from "../src/lib/city-calendar.ts";
 import type { AssistantLanguage, KnowledgeRecord } from "./assistant.ts";
 
 const residentRecords: KnowledgeRecord[] = [
@@ -28,10 +30,10 @@ const residentRecords: KnowledgeRecord[] = [
   },
   {
     id: "resident:district",
-    title: "Find My District / Encuentre su distrito del Concejo Municipal",
+    title: "Map of Mableton / Find My District / Mapa de Mableton / Encuentre su distrito del Concejo Municipal",
     agency: "City of Mableton",
     description:
-      "The City's Find My District page provides an interactive map. Enter your home or business address in that official map to check whether it is within City limits; if it is, the map displays the City Council district number. Then use the representative list on that page to identify your Council representative. This assistant cannot look up an address or determine a resident's district; do not ask residents to submit their address in this chat.",
+      "The City's Find My District page provides an interactive map. Enter your home or business address in that official map to check whether it is within City limits; if it is, the map displays the City Council district number. Then use the representative list on that page to identify your Council representative. This assistant cannot look up an address or determine a resident's district; do not ask residents to submit their address in this chat. AI responses are text-only and cannot display a map image. Within Mableton Access, Get help > Guided finder has an expandable district reference image; that image is unverified reference material, not an address lookup or confirmed current boundary map. The official interactive map is linked separately.",
     searchText:
       "City Council district representative map address boundaries find my district distrito concejo municipal mapa dirección representante límites",
     url: districtResource.sourceUrl,
@@ -96,5 +98,27 @@ export function getKnowledgeRecords(language: AssistantLanguage): KnowledgeRecor
       url: update.url,
       checkedAt: update.checkedAt,
     })),
-  ];
+  ].filter((record) => isOfficialSourceUrl(record.url));
+}
+
+export async function getUpcomingMeetingKnowledge(
+  loadCalendar = fetchCityCalendar,
+): Promise<KnowledgeRecord> {
+  const calendar = await loadCalendar(AbortSignal.timeout(8_000));
+  const meetings = calendar.upcomingEvents.map((meeting) => ({
+    title: meeting.title,
+    localDateTime: new Intl.DateTimeFormat("en-US", {
+      dateStyle: "full", timeStyle: "short", timeZone: "UTC",
+    }).format(new Date(meeting.startsAt)),
+    location: meeting.location,
+    url: meeting.eventUrl,
+  }));
+  return {
+    id: "live:upcoming-meetings",
+    title: "Live City meeting schedule",
+    agency: "City of Mableton CivicClerk",
+    description: `Live published upcoming meetings, read ${calendar.checkedAt}. Dates and times below are City-local wall-clock times. Coverage ends ${calendar.upcomingRangeEnd}. An empty list means no upcoming records were returned in this window, not that no meeting will be held. Do not treat historical records as upcoming. Distinguish Council meetings from other boards; confirm changes on the official portal. ${JSON.stringify(meetings)}`,
+    url: calendar.portalUrl,
+    checkedAt: calendar.checkedAt.slice(0, 10),
+  };
 }

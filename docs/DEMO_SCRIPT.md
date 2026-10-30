@@ -30,7 +30,7 @@ Try a fresh, non-personal question such as: **“I'm starting a small business i
 
 Read the actual answer, open a citation, and explain what was supported. Do not promise that a particular wording always succeeds.
 
-“The server reads official pages and gives Gemini that text alongside relevant reviewed records. It can still get things wrong. Each question starts fresh, so a follow-up needs to repeat its topic. This isn't a chat that remembers earlier messages.”
+“The server reads official pages and gives Gemini that text alongside relevant reviewed records. It can still get things wrong. Follow-up questions use the last four exchanges while this page is open. Refreshing, changing language, or clearing the conversation resets them.”
 
 If retrieval or Gemini is unavailable, show the error and switch to local search. Do not describe a recorded or local-match answer as a new Gemini response.
 

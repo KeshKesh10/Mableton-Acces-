@@ -20,7 +20,7 @@ The home page has a translucent dark-green welcome panel over community photos, 
 
 The directory filters saved resources in the browser. Guided choices and local question matching share the same curated routing, including multilingual terms and limited typo handling. They do not call Gemini. Unknown responsibilities lead to a clearly labeled starting point rather than an invented agency.
 
-The AI path is different. The server asks Gemini to choose relevant official pages, reads bounded HTML, and can follow actual links discovered on those pages. Gemini then reasons across that text and reviewed local records. The answer's source IDs must match supplied evidence. It is not a fixed FAQ or unrestricted web search. Each request starts fresh; earlier questions are not sent as chat history.
+The AI path is different. The server asks Gemini to choose relevant official pages, reads bounded HTML, and can follow actual links discovered on those pages. Gemini then reasons across that text and reviewed local records. The answer's source IDs must match supplied evidence. It is not a fixed FAQ or unrestricted web search. Follow-ups include the last four exchanges as untrusted context, not factual evidence. Refreshing, changing language, or clearing the conversation resets the page-only history.
 
 Meetings come from the public CivicClerk feed, not mock data. The app shows rolling three-month recent/upcoming windows, expandable meeting cards, available recordings, and PDF.js previews. The original City calendar, agenda, and archive pages remain available if a feed or preview fails.
 

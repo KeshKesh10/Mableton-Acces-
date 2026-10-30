@@ -29,7 +29,7 @@ export async function handleAsk(request: IncomingMessage, response: ServerRespon
     for await (const chunk of request) {
       const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
       size += buffer.length;
-      if (size > 4096) {
+      if (size > MAX_ASSISTANT_BODY_BYTES) {
         result.status(413).json({ error: "request_too_large" });
         return;
       }
@@ -49,3 +49,4 @@ export async function handleAsk(request: IncomingMessage, response: ServerRespon
     else response.destroy();
   }
 }
+import { MAX_ASSISTANT_BODY_BYTES } from "../src/lib/conversation.ts";
