@@ -1,4 +1,8 @@
 # Data Sources
+## Voting and elections
+
+The [Cobb County Elections and Voter Registration page](https://www.cobbcounty.gov/elections) was read on October 30, 2026. Its saved summary covers registration assistance and official links for registration status, polling locations, voting options, and election dates. It supplies local search, guided choices, and AI evidence; no individual voter information, eligibility decision, precinct assignment, or election deadline is stored in the summary. Residents use the official tools for personal lookups and current details. The six interface translations still need human review.
+
 
 The app is a resident-friendly starting point for finding City information. Department descriptions below are short summaries of the City's official department listings, not City-approved translations, complete service catalogs, or instructions. Each summary links to the City page where residents can confirm current information.
 

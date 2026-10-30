@@ -21,6 +21,9 @@ export interface ServiceIntent {
 }
 
 export const serviceIntents: ServiceIntent[] = [
+  { id: "voting", category: "government", resources: ["resident:elections"],
+    question: l("How do I register to vote or find my polling place?", "¿Cómo me inscribo para votar o encuentro mi lugar de votación?", "如何登记投票或查找投票地点？", "Làm sao đăng ký cử tri hoặc tìm địa điểm bỏ phiếu?", "유권자 등록이나 투표소 확인은 어떻게 하나요?", "Como me cadastro para votar ou encontro meu local de votação?"),
+    terms: l("voting|vote|voter|election|elections|register to vote|registration|polling place|polling location|absentee ballot|sample ballot", "votar|voto|votación|votante|elecciones|elección|inscripción electoral|lugar de votación|boleta|papeleta", "投票|选举|选民|登记投票|投票地点|选票", "bầu cử|cử tri|bỏ phiếu|đăng ký cử tri|địa điểm bỏ phiếu", "투표|선거|유권자|투표소|유권자 등록", "votar|voto|votação|eleições|eleição|eleitoral|local de votação|cadastro eleitoral") },
   { id: "property", category: "property", resources: ["department:code-enforcement"],
     question: l("I'm concerned about a neglected property.", "Me preocupa una propiedad abandonada.", "我担心一处无人维护的房产。", "Tôi lo về nhà đất bị bỏ hoang.", "방치된 부동산이 걱정됩니다.", "Estou preocupado com um imóvel abandonado."),
     terms: l("abandoned property|abandoned house|neglected house|neglected property|overgrown|code enforcement|property maintenance", "propiedad abandonada|casa abandonada|descuidada|maleza|cumplimiento de códigos", "废弃房屋|无人维护|杂草|法规执法", "nhà bỏ hoang|đất bỏ hoang|bị bỏ hoang|cỏ dại|thực thi quy định", "방치된|빈집|잡초|규정 집행", "imóvel abandonado|casa abandonada|terreno abandonado|mato|fiscalização") },

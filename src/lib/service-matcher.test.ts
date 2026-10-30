@@ -68,6 +68,22 @@ test("unknown ownership, unrelated questions, and empty input cannot invent a ro
   assert.throws(() => getCivicResource("department:invented"), /Missing or unsafe/);
 });
 
+test("voting searches find the reviewed elections resource rather than the generic guide", () => {
+  const cases = [
+    ["voting", "en"], ["Where do I vote?", "en"], ["voter registration", "en"],
+    ["Where is my polling place?", "en"], ["absentee ballot", "en"],
+    ["votación", "es"], ["选民登记", "zh"], ["đăng ký cử tri", "vi"],
+    ["투표소", "ko"], ["cadastro eleitoral", "pt"],
+  ] as const;
+  for (const [question, language] of cases) {
+    const match = matchCivicServices(question, language);
+    assert.equal(match.unresolved, false, question);
+    assert.ok(match.resources.some((resource) =>
+      resource.id === "resident:elections" && resource.sourceUrl === "https://www.cobbcounty.gov/elections",
+    ), question);
+  }
+});
+
 test("saved resource names and every department remain reachable in local search", () => {
   for (const language of ["en", "es", "zh", "vi", "ko", "pt"] as const) {
     for (const entry of [...departments, ...services.filter((service) => isOfficialSourceUrl(service.sourceUrl))]) {

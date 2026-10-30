@@ -7,6 +7,8 @@ The application includes an assistant UI and a server-side Gemini research pipel
 The assistant is disabled in the GitHub Pages build. Pages only hosts static files and cannot keep a key secret or run the API. Use Vite development, the Docker/Node server, or a configured Vercel deployment for AI. Local guidance remains available either way.
 
 ## Is it conversational or a fixed FAQ?
+Missed-trash questions now retrieve a reviewed summary of Cobb County's official Garbage Collection page, checked October 30, 2026. Its private-hauler guidance is explicitly scoped to unincorporated Cobb County; it does not establish a Mableton municipal collection service. The model still writes the answer and may read the official page. It should direct residents to their existing provider, ask for a company name rather than personal details if needed, and never choose a hauler or claim to submit a report.
+
 Follow-up page reading accepts URLs from either successfully read page links or reviewed local records. Already-read URLs are skipped rather than treated as invented navigation. Unknown URLs and invented citations are still rejected. A request with no new evidence returns insufficient evidence rather than repeatedly reading the same page. Permit guidance explicitly distinguishes City limits from a Mableton mailing address and must not infer City permitting authority from County information alone.
 
 

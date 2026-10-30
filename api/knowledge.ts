@@ -2,9 +2,30 @@ import departments from "../src/data/departments.json" with { type: "json" };
 import officialUpdates from "../src/data/official-updates.json" with { type: "json" };
 import services from "../src/data/services.json" with { type: "json" };
 import { districtResource } from "../src/data/district.ts";
+import { electionsResource } from "../src/data/elections.ts";
 import type { AssistantLanguage, KnowledgeRecord } from "./assistant.ts";
 
 const residentRecords: KnowledgeRecord[] = [
+  {
+    id: electionsResource.id,
+    title: electionsResource.name.en,
+    agency: "Cobb County Elections and Voter Registration",
+    description: electionsResource.description.en,
+    searchText: "voting vote voter registration elections polling place absentee ballot votar votación elecciones votante inscripción electoral",
+    url: electionsResource.sourceUrl,
+    checkedAt: electionsResource.checkedAt,
+  },
+  {
+    id: "resident:garbage-collection",
+    title: "Garbage Collection / Recolección de basura",
+    agency: "Cobb County Sustainability, Waste, and Beautification",
+    description:
+      "The official County Garbage Collection page says, under Unincorporated Cobb County, that the County department does not provide trash collection; private companies do. Service issues must be worked out between the resident and their garbage provider. The page lists permitted haulers and customer-service phone numbers, without endorsing them or guaranteeing availability. Residents who do not know their provider can check with their HOA or neighbors. This County guidance does not establish a City of Mableton collection program or identify an individual resident's provider. For missed pickup, direct residents to their existing provider, not an arbitrary company from the list; ask for the provider's name, not an address or account number, if more specific contact guidance is needed. This app cannot submit a missed-pickup report or dispatch a truck.",
+    searchText:
+      "trash garbage waste rubbish missed pickup not picked up pick up collection hauler provider basura recolección recogida recoger no recogieron residuos proveedor",
+    url: "https://www.cobbcounty.gov/swb/garbage-collection",
+    checkedAt: "2026-10-30",
+  },
   {
     id: "resident:district",
     title: "Find My District / Encuentre su distrito del Concejo Municipal",

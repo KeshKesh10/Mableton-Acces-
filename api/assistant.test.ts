@@ -52,9 +52,12 @@ test("every English and Spanish suggested question retrieves its supporting offi
 
 test("new resident guidance does not invent County responsibilities or a resident's district", () => {
   assert.deepEqual(
-    retrieveRelevantSources("Which services are managed by Cobb County?", getKnowledgeRecords("en")),
-    [],
+    retrieveRelevantSources("Which services are managed by Cobb County?", getKnowledgeRecords("en")).map((record) => record.id),
+    ["resident:elections", "resident:garbage-collection"],
   );
+  const garbage = getKnowledgeRecords("en").find((record) => record.id === "resident:garbage-collection");
+  assert.ok(garbage);
+  assert.match(garbage.description, /does not provide trash collection/);
   const district = getKnowledgeRecords("en").find((record) => record.id === "resident:district");
   assert.ok(district);
   assert.equal(district.url, "https://www.mableton.gov/1247/Find-My-District");
@@ -227,4 +230,18 @@ test("rejects malformed or uncited sufficient answers", () => {
 test("emergency fallback provides the fixed 911 instruction in both languages", () => {
   assert.match(unsupportedAnswer("I have an emergency", "en"), /call 911/);
   assert.match(unsupportedAnswer("Tengo una emergencia", "es"), /llame al 911/);
+});
+test("missed garbage questions retrieve verified provider guidance in English and Spanish", () => {
+  for (const [language, question] of [
+    ["en", "My trash was not pick up? Who do I need to speak to?"],
+    ["en", "Who do I contact when my trash is not picked up?"],
+    ["es", "No recogieron mi basura. ¿Con quién debo hablar?"],
+  ] as const) {
+    const sources = retrieveRelevantSources(question, getKnowledgeRecords(language));
+    const garbage = sources.find((source) => source.id === "resident:garbage-collection");
+    assert.ok(garbage);
+    assert.equal(garbage.url, "https://www.cobbcounty.gov/swb/garbage-collection");
+    assert.match(garbage.description, /does not establish a City of Mableton collection program/);
+    assert.match(garbage.description, /existing provider/);
+  }
 });

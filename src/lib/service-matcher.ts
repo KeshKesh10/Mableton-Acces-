@@ -2,6 +2,7 @@ import departments from "../data/departments.json" with { type: "json" };
 import services from "../data/services.json" with { type: "json" };
 import updates from "../data/official-updates.json" with { type: "json" };
 import { districtResource } from "../data/district.ts";
+import { electionsResource } from "../data/elections.ts";
 import { serviceIntents } from "../data/service-intents.ts";
 import { isOfficialSourceUrl } from "./official-sources.ts";
 import { translations } from "../translations/translations.ts";
@@ -37,6 +38,7 @@ const resources: CivicResource[] = [
     checkedAt: entry.checkedAt,
   })),
   districtResource,
+  electionsResource,
 ];
 
 export function getCivicResource(id: string): CivicResource {

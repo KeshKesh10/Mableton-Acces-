@@ -961,7 +961,11 @@ function App() {
                 id="resident-question"
                 type="search"
                 value={residentQuestion}
-                onChange={(event) => setResidentQuestion(event.target.value)}
+                onChange={(event) => {
+                  setResidentQuestion(event.target.value);
+                  setResidentMatch(null);
+                  stopSpeech();
+                }}
                 placeholder={t.helperPlaceholder}
                 required
               />
