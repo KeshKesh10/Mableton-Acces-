@@ -220,5 +220,6 @@ test("research UI labels and error messages exist in all six languages", () => {
   for (const labels of Object.values(assistantTranslations)) {
     assert.ok(labels.retrievedLabel.trim());
     assert.ok(labels.sourcesUnavailable.trim());
+    assert.ok(labels.timeout.trim());
   }
 });

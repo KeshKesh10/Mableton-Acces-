@@ -2,7 +2,13 @@
 
 ## Latest checks: October 30, 2026
 
-The current automated suite has **51 passing tests**. Frontend/API/server type checks and production builds pass, including the GitHub Pages subpath build. The shared Docker app was rebuilt and reached healthy status. A health check confirms the server is ready; it does not test Gemini's quota or every external source.
+### Intermittent AI failures
+
+Varied live questions through the Vite endpoint reproduced a Spanish meeting-records timeout and one rejected model response for business help. Explicit retries of both questions returned cited answers. Permit, pothole, driver-license, tax, and district questions also returned answers; these checks do not establish factual accuracy or uninterrupted provider availability. A district question submitted through the browser form returned HTTP 200 with a source link.
+
+Model calls now allow 15 seconds instead of 12, without automatic retries. The UI distinguishes a timeout from a general failure and points English/Spanish users to the actual Local search control rather than a nonexistent directory below the form. A new endpoint test covers timeout handling; the suite has **52 passing tests** and the production build passes. Increasing the budget reduces premature timeouts but cannot guarantee provider availability or valid output.
+
+The current automated suite has **52 passing tests**. Frontend/API/server type checks and production builds pass, including the GitHub Pages subpath build. The shared Docker app was rebuilt and reached healthy status. A health check confirms the server is ready; it does not test Gemini's quota or every external source.
 
 This pass checked the home welcome panel, the new footer logo, and the paths most likely to leave someone stuck:
 

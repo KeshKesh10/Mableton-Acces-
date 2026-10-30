@@ -586,6 +586,10 @@ function App() {
         setAssistantMessage(ai.sourcesUnavailable);
         return;
       }
+      if (isRecord(body) && body.error === "assistant_timeout") {
+        setAssistantMessage(ai.timeout);
+        return;
+      }
       if (!response.ok || !isAssistantResponse(body)) {
         setAssistantMessage(ai.unavailable);
         return;
@@ -594,7 +598,9 @@ function App() {
       setAssistantAnswer(body);
       requestAnimationFrame(() => assistantResponseRef.current?.focus());
     } catch {
-      if (assistantRequestRef.current === controller) setAssistantMessage(ai.unavailable);
+      if (assistantRequestRef.current === controller) {
+        setAssistantMessage(controller.signal.aborted ? ai.timeout : ai.unavailable);
+      }
     } finally {
       window.clearTimeout(timeout);
       if (assistantRequestRef.current === controller) {

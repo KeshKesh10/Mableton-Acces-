@@ -8,6 +8,7 @@ import {
 } from "./assistant.ts";
 
 const MODEL = "gemini-3.1-flash-lite";
+const MODEL_TIMEOUT_MS = 15_000;
 
 export class ResearchError extends Error {
   readonly code: "invalid_model_response" | "sources_unavailable";
@@ -76,7 +77,7 @@ export async function researchAnswer(
         required: ["urls"],
       },
       maxOutputTokens: 500,
-      httpOptions: { timeout: 12_000, retryOptions: { attempts: 1 } },
+      httpOptions: { timeout: MODEL_TIMEOUT_MS, retryOptions: { attempts: 1 } },
     },
   });
   const urls = validateResearchPlan(parseJson(plan.text));
@@ -157,7 +158,7 @@ Return JSON with answer (plain text, at most 1500 characters, NO website URLs, s
           required: ["answer", "sourceIds", "sufficient", "followUpUrls"],
         },
         maxOutputTokens: 1000,
-        httpOptions: { timeout: 12_000, retryOptions: { attempts: 1 } },
+        httpOptions: { timeout: MODEL_TIMEOUT_MS, retryOptions: { attempts: 1 } },
       },
     });
     const value = parseJson(response.text);

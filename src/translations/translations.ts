@@ -558,7 +558,8 @@ export const assistantTranslations = {
     sourcesLabel: "Official sources",
     checkedLabel: "Information checked",
     retrievedLabel: "Page read",
-    sourcesUnavailable: "The government pages could not be read right now. Please try again; the service directory below is still available.",
+    sourcesUnavailable: "The government pages could not be read right now. Please try again, or choose Local search above to browse saved resources.",
+    timeout: "The AI took too long to respond. Please try your question again, or choose Local search above to browse saved resources without AI.",
     listen: "Listen to this answer",
     responseLabel: "Mableton AI response",
     languageNotice:
@@ -566,7 +567,7 @@ export const assistantTranslations = {
     staticUnavailable:
       "The AI assistant is disabled in this build. You can still search the verified service directory below.",
     unavailable:
-      "The AI assistant is temporarily unavailable. You can still search the verified service directory below.",
+      "The AI could not answer right now. Please try again, or choose Local search above to browse saved resources without AI.",
     rateLimited:
       "The assistant has reached its request limit for now. Please try again later or search the service directory below.",
     suggestionsLabel: "Suggested questions",
@@ -592,7 +593,8 @@ export const assistantTranslations = {
     sourcesLabel: "Fuentes oficiales",
     checkedLabel: "Información revisada",
     retrievedLabel: "Página leída",
-    sourcesUnavailable: "No se pudieron leer las páginas gubernamentales. Inténtelo de nuevo; el directorio de servicios sigue disponible.",
+    sourcesUnavailable: "No se pudieron leer las páginas gubernamentales. Inténtelo de nuevo o elija Búsqueda local arriba para consultar los recursos guardados.",
+    timeout: "La IA tardó demasiado en responder. Inténtelo de nuevo o elija Búsqueda local arriba para consultar los recursos guardados sin IA.",
     listen: "Escuchar esta respuesta",
     responseLabel: "Respuesta de la IA de Mableton",
     languageNotice:
@@ -600,7 +602,7 @@ export const assistantTranslations = {
     staticUnavailable:
       "El asistente de IA está desactivado en esta versión. Aún puede buscar en el directorio de servicios verificados de abajo.",
     unavailable:
-      "El asistente de IA no está disponible temporalmente. Aún puede buscar en el directorio de servicios verificados.",
+      "La IA no pudo responder ahora. Inténtelo de nuevo o elija Búsqueda local arriba para consultar los recursos guardados sin IA.",
     rateLimited:
       "El asistente alcanzó su límite de solicitudes por ahora. Inténtelo más tarde o busque en el directorio de servicios.",
     suggestionsLabel: "Preguntas sugeridas",
@@ -626,6 +628,7 @@ export const assistantTranslations = {
     checkedLabel: "信息核对日期",
     retrievedLabel: "网页读取日期",
     sourcesUnavailable: "目前无法读取政府网页。请重试；下方服务目录仍可使用。",
+    timeout: "AI 回答超时。请重试，或选择上方的“本地搜索”，无需 AI 即可浏览已保存的资源。",
     listen: "朗读此回答",
     responseLabel: "Mableton AI 回答",
     languageNotice: "此助手目前仅用英语或西班牙语回答。请切换页面语言后提问。",
@@ -655,6 +658,7 @@ export const assistantTranslations = {
     checkedLabel: "Ngày kiểm tra thông tin",
     retrievedLabel: "Ngày đọc trang",
     sourcesUnavailable: "Hiện không thể đọc trang chính phủ. Hãy thử lại; danh mục dịch vụ vẫn khả dụng.",
+    timeout: "AI phản hồi quá lâu. Hãy thử lại hoặc chọn Tìm trên thiết bị ở trên để xem tài nguyên đã lưu mà không cần AI.",
     listen: "Nghe câu trả lời này",
     responseLabel: "Câu trả lời từ Mableton AI",
     languageNotice: "Trợ lý hiện chỉ trả lời bằng tiếng Anh hoặc tiếng Tây Ban Nha. Hãy đổi ngôn ngữ trang trước khi hỏi.",
@@ -684,6 +688,7 @@ export const assistantTranslations = {
     checkedLabel: "정보 확인일",
     retrievedLabel: "페이지 읽은 날짜",
     sourcesUnavailable: "현재 정부 페이지를 읽을 수 없습니다. 다시 시도하세요. 서비스 목록은 계속 이용할 수 있습니다.",
+    timeout: "AI 응답 시간이 초과되었습니다. 다시 시도하거나 위의 기기 내 검색에서 AI 없이 저장된 자료를 찾아보세요.",
     listen: "답변 듣기",
     responseLabel: "Mableton AI 답변",
     languageNotice: "현재 영어와 스페인어로만 답변합니다. 질문하려면 페이지 언어를 변경하세요.",
@@ -713,6 +718,7 @@ export const assistantTranslations = {
     checkedLabel: "Informação verificada em",
     retrievedLabel: "Página lida",
     sourcesUnavailable: "Não foi possível ler as páginas governamentais. Tente novamente; o diretório de serviços continua disponível.",
+    timeout: "A IA demorou demais para responder. Tente novamente ou escolha Busca local acima para consultar os recursos salvos sem IA.",
     listen: "Ouvir esta resposta",
     responseLabel: "Resposta da IA de Mableton",
     languageNotice: "Este assistente responde em inglês e espanhol. Altere o idioma da página para um deles antes de perguntar.",
@@ -784,6 +790,7 @@ type AssistantTranslation = {
   checkedLabel: string;
   retrievedLabel: string;
   sourcesUnavailable: string;
+  timeout: string;
   listen: string;
   responseLabel: string;
   languageNotice: string;

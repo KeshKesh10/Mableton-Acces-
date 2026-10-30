@@ -66,7 +66,7 @@ Prompt instructions and successful page retrieval are not a claim-level factual 
 - `VITE_AI_ENABLED` is a non-secret build-time UI flag only; it does not contain or protect the API key. The frontend stays disabled unless the deployment explicitly sets it to `true`.
 - The API is same-origin and returns no CORS permission for other origins.
 - Requests must be JSON; questions are limited to 500 characters; unsupported languages are rejected.
-- Each model call has a 12-second timeout and no hidden SDK retries. Page batches run in parallel with ten-second read budgets, bounded fallback/navigation rounds, and one-megabyte responses. The browser allows 80 seconds and the Vercel function limit is 90 seconds. Errors do not return a fabricated successful answer.
+- Each model call has a 15-second timeout and no hidden SDK retries. Page batches run in parallel with ten-second read budgets, bounded fallback/navigation rounds, and one-megabyte responses. The browser allows 80 seconds and the Vercel function limit is 90 seconds. Errors do not return a fabricated successful answer.
 - The in-memory rate limit is a lightweight prototype safeguard only. Serverless instances do not share the map, so this is not a durable or global quota.
 - The API is unauthenticated and public on a Vercel deployment. Restrict the Gemini key to the intended API where possible, monitor free-tier quotas, and do not add billing. A production service needs stronger abuse protection and an accountable operator.
 - Do not log questions, credentials, or raw provider errors. The function only logs a generic failure category and numeric status.

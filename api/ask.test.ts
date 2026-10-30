@@ -122,6 +122,27 @@ test("returns unsupported when the AI cannot identify relevant government pages"
   }
 });
 
+test("reports provider timeouts explicitly without exposing provider details", async () => {
+  const previousKey = process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY = "test-key-not-used";
+  const provider = mock.method(globalThis, "fetch", async () => {
+    throw new DOMException("Provider request timed out", "TimeoutError");
+  });
+  try {
+    const result = await callEndpoint({
+      question: "Where can I find meeting records?",
+      language: "en",
+    });
+    assert.equal(result.statusCode, 504);
+    assert.deepEqual(result.body, { error: "assistant_timeout" });
+    assert.equal(provider.mock.callCount(), 1);
+  } finally {
+    provider.mock.restore();
+    if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previousKey;
+  }
+});
+
 test("limits repeated requests from the same client", async () => {
   const previousKey = process.env.GEMINI_API_KEY;
   process.env.GEMINI_API_KEY = "test-key-not-used";
