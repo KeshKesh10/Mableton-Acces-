@@ -4,11 +4,15 @@
 
 ### Intermittent AI failures
 
+An additional 20-question live run through the Vite endpoint, with requests spaced ten seconds apart, returned 11 cited answers, five unsupported/boundary responses, and four HTTP 502 `invalid_model_response` errors. Mean request time was 4.8 seconds and the slowest was 19 seconds, excluding spacing. The failures were the next Council meeting, abandoned-property contact, missed trash pickup, and an ambiguous follow-up. The exact English permit question returned insufficient evidence in this run despite an earlier successful retry. The voter-registration answer was vague, and the Spanish permit answer did not clearly resolve City-versus-County jurisdiction. Off-topic and secret requests were declined; the emergency response directed the user to 911. All generated answers had source links, but this was not a claim-level factual audit. These results remain unresolved reliability/quality issues, not passing acceptance checks.
+
+The exact home-building-permit question reproduced an `invalid_model_response`: the model requested a reviewed district-resource URL plus an already-read County homepage. Follow-up navigation now permits reviewed resource URLs and skips already-read pages while continuing to reject invented destinations. Two new regressions cover these cases; **54 tests pass** and the production build passes. A live retry returned a cited answer distinguishing City limits from unincorporated Cobb County. The first post-fix attempt still timed out, so this is not evidence that provider timeouts are eliminated.
+
 Varied live questions through the Vite endpoint reproduced a Spanish meeting-records timeout and one rejected model response for business help. Explicit retries of both questions returned cited answers. Permit, pothole, driver-license, tax, and district questions also returned answers; these checks do not establish factual accuracy or uninterrupted provider availability. A district question submitted through the browser form returned HTTP 200 with a source link.
 
 Model calls now allow 15 seconds instead of 12, without automatic retries. The UI distinguishes a timeout from a general failure and points English/Spanish users to the actual Local search control rather than a nonexistent directory below the form. A new endpoint test covers timeout handling; the suite has **52 passing tests** and the production build passes. Increasing the budget reduces premature timeouts but cannot guarantee provider availability or valid output.
 
-The current automated suite has **52 passing tests**. Frontend/API/server type checks and production builds pass, including the GitHub Pages subpath build. The shared Docker app was rebuilt and reached healthy status. A health check confirms the server is ready; it does not test Gemini's quota or every external source.
+The current automated suite has **54 passing tests**. Frontend/API/server type checks and production builds pass, including the GitHub Pages subpath build. The shared Docker app was rebuilt and reached healthy status. A health check confirms the server is ready; it does not test Gemini's quota or every external source.
 
 This pass checked the home welcome panel, the new footer logo, and the paths most likely to leave someone stuck:
 

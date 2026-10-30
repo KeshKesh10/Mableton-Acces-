@@ -7,6 +7,8 @@ The application includes an assistant UI and a server-side Gemini research pipel
 The assistant is disabled in the GitHub Pages build. Pages only hosts static files and cannot keep a key secret or run the API. Use Vite development, the Docker/Node server, or a configured Vercel deployment for AI. Local guidance remains available either way.
 
 ## Is it conversational or a fixed FAQ?
+Follow-up page reading accepts URLs from either successfully read page links or reviewed local records. Already-read URLs are skipped rather than treated as invented navigation. Unknown URLs and invented citations are still rejected. A request with no new evidence returns insufficient evidence rather than repeatedly reading the same page. Permit guidance explicitly distinguishes City limits from a Mableton mailing address and must not infer City permitting authority from County information alone.
+
 
 The suggestion buttons are just examples. Residents can type a new public-service question, and Gemini chooses official pages and generates an answer from their text and reviewed records. The guided finder and local search are separate, deterministic tools; they do not call AI.
 

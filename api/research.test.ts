@@ -143,6 +143,59 @@ test("invented citations and undiscovered navigation are rejected", async () => 
   }
 });
 
+test("follow-up reading accepts reviewed resource URLs and skips already read pages", async () => {
+  const homepage = "https://www.cobbcounty.gov/";
+  const cityResource = "https://www.mableton.gov/1247/Find-My-District";
+  const readUrls: string[] = [];
+  let calls = 0;
+  const provider = mock.method(globalThis, "fetch", async () => {
+    calls++;
+    if (calls === 1) return providerResponse({ urls: [homepage] });
+    if (calls === 2) return providerResponse({
+      answer: "Need to check City limits.", sufficient: false,
+      sourceIds: ["page:0", "resident:district"], followUpUrls: [cityResource, homepage],
+    });
+    return providerResponse({
+      answer: "Use the City's district resource to check whether the property is inside City limits.",
+      sufficient: true, sourceIds: ["page:1"], followUpUrls: [],
+    });
+  });
+  try {
+    const result = await researchAnswer("test", "Where can I get a building permit for my home in Mableton?", "en", [{
+      id: "resident:district", title: "Find My District", agency: "City of Mableton",
+      description: "Check City limits and Council district.", url: cityResource, checkedAt: "2026-10-29",
+    }], async (url) => { readUrls.push(url); return page(url); });
+    assert.deepEqual(readUrls, [homepage, cityResource]);
+    assert.equal(result?.status, "answered");
+    assert.equal(result?.sources[0]?.url, cityResource);
+    assert.equal(calls, 3);
+  } finally {
+    provider.mock.restore();
+  }
+});
+
+test("repeated navigation without new evidence returns insufficient instead of an invalid response", async () => {
+  let calls = 0;
+  const readUrls: string[] = [];
+  const provider = mock.method(globalThis, "fetch", async () => ++calls === 1
+    ? providerResponse({ urls: ["https://www.cobbcounty.gov/"] })
+    : providerResponse({
+      answer: "The available page does not confirm the permit office.",
+      sufficient: false, sourceIds: [], followUpUrls: ["https://www.cobbcounty.gov/"],
+    }));
+  try {
+    const result = await researchAnswer("test", "Building permits?", "en", [], async (url) => {
+      readUrls.push(url);
+      return page(url);
+    });
+    assert.equal(result, null);
+    assert.deepEqual(readUrls, ["https://www.cobbcounty.gov/"]);
+    assert.equal(calls, 2);
+  } finally {
+    provider.mock.restore();
+  }
+});
+
 test("unused suggested navigation cannot break a supported cited answer or trigger more reading", async () => {
   let calls = 0;
   const readUrls: string[] = [];
