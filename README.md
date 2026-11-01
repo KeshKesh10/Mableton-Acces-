@@ -7,9 +7,12 @@ We built this independent student project for the Georgia 311 Challenge, Team 2 
 ## Team
 
 - Rakesh Olanda
-- Owen Brown
-- Charles Butler III
+- Owynn Brown
 - Morehouse College
+
+## Copyright and reuse
+
+Copyright © 2026 Rakesh Olanda and Owynn Brown. All rights reserved for original project code and materials. No license is granted to copy, modify, or distribute those materials; contact the copyright holders for permission. Third-party assets, City materials, and dependencies are excluded and remain subject to their own rights and terms.
 
 ## Find your way around
 

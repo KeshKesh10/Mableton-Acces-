@@ -2,7 +2,7 @@
 
 **Georgia 311 Challenge - Team 2: Reach Every Resident**
 
-**Rakesh Olanda, Owen Brown, Charles Butler III - Morehouse College**
+**Rakesh Olanda, Owynn Brown - Morehouse College**
 
 October 2026
 
