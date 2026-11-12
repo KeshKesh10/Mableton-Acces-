@@ -90,6 +90,30 @@ The runtime runs as an unprivileged user with a read-only filesystem. `/healthz`
 
 ## Deployment
 
+### Cloudflare Workers (static frontend)
+
+The checked-in `wrangler.jsonc` targets the renamed Worker `mableton-access` and serves `dist`. The dashboard Worker name must match this name; the GitHub repository name remains unchanged. Wrangler is pinned in the development dependencies so builds do not need automatic framework setup.
+
+In Cloudflare Workers Builds, use:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: the repository root
+- Build variable: `VITE_AI_ENABLED=false` in Production and Previews
+
+Commit and push the configuration changes before retrying the failed build. The production URL is `https://mableton-access.rakeshbarker.workers.dev/`.
+
+This configuration deploys only the frontend, not the `/api/ask` handler. A runtime `GEMINI_API_KEY` secret alone does not enable AI on this Worker. Keep AI disabled until a Cloudflare-compatible backend is added. Local search, departments, and browser-loaded public meetings remain available.
+
+To validate without uploading:
+
+```sh
+VITE_AI_ENABLED=false npm run build
+npx wrangler deploy --dry-run
+```
+
+### Other deployment options
+
 The repository includes a GitHub Actions workflow for GitHub Pages. This static deployment intentionally disables AI because Pages cannot keep a key secret or run the API. Docker above runs both parts together; Vercel is another option. For Vercel, add `GEMINI_API_KEY` server-side and `VITE_AI_ENABLED=true` at build time, and do not enable paid Gemini billing. `vercel.json` configures the function and static output. Confirm current eligibility and free-tier terms for both providers before deployment; setup and limitations are in [docs/AI_INTEGRATION.md](./docs/AI_INTEGRATION.md).
 
 ## Data sources and limitations
