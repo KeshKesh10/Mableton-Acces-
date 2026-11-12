@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.api.json",
+  "include": ["worker/**/*.ts", ".wrangler/worker-configuration.d.ts"]
+}

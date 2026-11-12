@@ -1,10 +1,11 @@
-import type { IncomingMessage, ServerResponse } from "node:http";
+import type { IncomingMessage } from "node:http";
 
-export interface ApiRequest extends IncomingMessage {
+export interface ApiRequest extends Pick<IncomingMessage, "method" | "headers"> {
   body: unknown;
 }
 
-export interface ApiResponse extends ServerResponse {
+export interface ApiResponse {
+  setHeader(name: string, value: string): unknown;
   status(statusCode: number): ApiResponse;
   json(body: unknown): ApiResponse;
 }

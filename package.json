@@ -7,8 +7,10 @@
     "dev": "vite",
     "start": "node --experimental-strip-types server/index.ts",
     "build": "tsc -b && npm run check:api && vite build",
+    "build:worker": "VITE_AI_ENABLED=true npm run build",
+    "check:worker": "wrangler types .wrangler/worker-configuration.d.ts && tsc -p tsconfig.worker.json --noEmit",
     "check:api": "tsc -p tsconfig.api.json --noEmit",
-    "test": "node --experimental-strip-types --test api/assistant.test.ts api/ask.test.ts api/research.test.ts api/city-calendar.test.ts api/departments.test.ts dev/api.test.ts src/lib/service-matcher.test.ts server/index.test.ts",
+    "test": "node --experimental-strip-types --test api/assistant.test.ts api/ask.test.ts api/research.test.ts api/city-calendar.test.ts api/departments.test.ts dev/api.test.ts src/lib/service-matcher.test.ts server/index.test.ts worker/index.test.ts worker/government-pages.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

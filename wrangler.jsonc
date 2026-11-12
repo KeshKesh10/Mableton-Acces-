@@ -1,9 +1,16 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "mableton-access",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-11-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": {
+    "command": "npm run build:worker"
+  },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "single-page-application"
   },
   "observability": {

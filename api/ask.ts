@@ -1,5 +1,6 @@
 import { getKnowledgeRecords, getUpcomingMeetingKnowledge } from "./knowledge.ts";
 import { researchAnswer, ResearchError } from "./research.ts";
+import { readGovernmentPage } from "./government-pages.ts";
 import { isConversationHistory, MAX_ASSISTANT_BODY_BYTES } from "../src/lib/conversation.ts";
 import type { ApiRequest, ApiResponse } from "./types.ts";
 import {
@@ -60,6 +61,7 @@ function setError(
 export default async function handler(
   request: ApiRequest,
   response: ApiResponse,
+  readPage: typeof readGovernmentPage = readGovernmentPage,
 ) {
   response.setHeader("Cache-Control", "no-store");
   if (request.method !== "POST") {
@@ -129,7 +131,7 @@ export default async function handler(
         console.error("Live assistant meeting schedule could not be loaded.");
       }
     }
-    const result = await researchAnswer(apiKey, question, answerLanguage, relevantSources, undefined, history);
+    const result = await researchAnswer(apiKey, question, answerLanguage, relevantSources, readPage, history);
     if (!result) {
       return response.status(200).json({
         answer: unsupportedAnswer(question, answerLanguage),

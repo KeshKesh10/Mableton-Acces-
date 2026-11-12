@@ -90,25 +90,27 @@ The runtime runs as an unprivileged user with a read-only filesystem. `/healthz`
 
 ## Deployment
 
-### Cloudflare Workers (static frontend)
+### Cloudflare Workers (frontend and AI API)
 
-The checked-in `wrangler.jsonc` targets the renamed Worker `mableton-access` and serves `dist`. The dashboard Worker name must match this name; the GitHub repository name remains unchanged. Wrangler is pinned in the development dependencies so builds do not need automatic framework setup.
+The checked-in `wrangler.jsonc` targets the renamed Worker `mableton-access`, serves `dist`, and routes `/api/*` to `worker/index.ts` before single-page-app fallback. The dashboard Worker name must match this name; the GitHub repository name remains unchanged. Wrangler is pinned in the development dependencies so builds do not need automatic framework setup.
 
 In Cloudflare Workers Builds, use:
 
-- Build command: `npm run build`
+- Build command: `npm run build:worker`
 - Deploy command: `npx wrangler deploy`
 - Root directory: the repository root
-- Build variable: `VITE_AI_ENABLED=false` in Production and Previews
+- Runtime Variables and Secrets: add `GEMINI_API_KEY` as a **Secret** in Production, and separately in Previews if AI is needed there. Do not add the key as a build variable or a `VITE_` variable.
+
+The Worker build explicitly enables the AI interface; Wrangler also runs this build before deployment, so the existing `npm run build` dashboard command cannot leave the deployed chat box disabled. Local `.env.local` settings do not configure Cloudflare's runtime secrets. A missing runtime key returns an explicit HTTP 503 rather than a fabricated answer.
+
+The Worker delegates to the shared assistant handler, with the same JSON, body-size, language, history, citation, and per-instance rate-limit checks. It uses Cloudflare's `CF-Connecting-IP` rather than caller-supplied forwarding identities. Its government-page reader uses Workers-compatible DNS and fetch APIs, validates official URLs and public DNS addresses on every redirect, and bounds HTML reads to one megabyte. Unlike the Node reader, Workers does not support HTTPS DNS address pinning; do not add private-network/VPC bindings to this public page reader.
 
 Commit and push the configuration changes before retrying the failed build. The production URL is `https://mableton-access.rakeshbarker.workers.dev/`.
-
-This configuration deploys only the frontend, not the `/api/ask` handler. A runtime `GEMINI_API_KEY` secret alone does not enable AI on this Worker. Keep AI disabled until a Cloudflare-compatible backend is added. Local search, departments, and browser-loaded public meetings remain available.
 
 To validate without uploading:
 
 ```sh
-VITE_AI_ENABLED=false npm run build
+npm run check:worker
 npx wrangler deploy --dry-run
 ```
 

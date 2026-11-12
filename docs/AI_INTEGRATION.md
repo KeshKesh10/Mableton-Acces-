@@ -74,7 +74,7 @@ Prompt instructions and successful page retrieval are not a claim-level factual 
 - Requests must be JSON; questions are limited to 500 characters; unsupported languages are rejected.
 - Each model call has a 15-second timeout and no hidden SDK retries. Page batches run in parallel with ten-second read budgets, bounded fallback/navigation rounds, and one-megabyte responses. The browser allows 80 seconds and the Vercel function limit is 90 seconds. Errors do not return a fabricated successful answer.
 - The in-memory rate limit is a lightweight prototype safeguard only. Serverless instances do not share the map, so this is not a durable or global quota.
-- The API is unauthenticated and public on a Vercel deployment. Restrict the Gemini key to the intended API where possible, monitor free-tier quotas, and do not add billing. A production service needs stronger abuse protection and an accountable operator.
+- The API is unauthenticated and public on Vercel and Cloudflare Workers deployments. Restrict the Gemini key to the intended API where possible, monitor free-tier quotas, and do not add billing. A production service needs stronger abuse protection and an accountable operator.
 - Do not log questions, credentials, or raw provider errors. The function only logs a generic failure category and numeric status.
 
 ## Environment and local setup
@@ -92,6 +92,8 @@ Docker is an additional full-stack runtime; see [README.md](../README.md#docker-
 The `.env.example` value is only a placeholder. A missing or invalid key disables the API safely; it must never be replaced with a browser-visible variable.
 
 ## Deployment
+
+Cloudflare Workers serves both the frontend and `/api/ask`; see [Worker deployment setup](../README.md#cloudflare-workers-frontend-and-ai-api). Add `GEMINI_API_KEY` as a runtime **Secret** in Production and separately in Previews when needed. `npm run build:worker` enables the public AI interface, and Wrangler runs this command before deployment. The local `.env.local` file is not uploaded and does not configure Cloudflare. The Worker uses the shared validation and synthesis logic with a Workers-compatible bounded page reader; it does not call the Node-only `dns.lookup` or use unsupported HTTPS lookup callbacks. Worker runtime tests use dummy credentials and mocked model responses, not a live production Gemini key.
 
 For an AI-enabled deployment, connect the repository to Vercel, add `GEMINI_API_KEY` as a server-side environment variable and `VITE_AI_ENABLED=true` as a build-time environment variable for the intended environment, then deploy. The `VITE_` flag is public and is not the key. `vercel.json` configures the Vite build output and `api/ask.ts` function. Verify the API with a real English/Spanish request and confirm a source link before sharing the deployment.
 
@@ -115,9 +117,9 @@ Responses are labeled automated informational assistance, include an uncertainty
 
 | Symptom | Check |
 |---|---|
-| Assistant is disabled on the current deployment | GitHub Pages is static by design. Use Vite development, Docker, or a configured Vercel deployment with the API. |
+| Assistant is disabled on the current deployment | GitHub Pages is static by design. On Cloudflare, deploy the updated Worker configuration, which runs `npm run build:worker`. Vite development, Docker, and configured Vercel deployments also support AI. |
 | `/api/ask` returns 404 locally | Use the updated `npm run dev` server, not a static preview, and restart Vite. Its local middleware serves the same assistant handler as Vercel. |
-| `assistant_unavailable` / 503 | Confirm the host's runtime `GEMINI_API_KEY`, then restart Vite, recreate the Compose container, or redeploy Vercel as appropriate. Never put the key in a `VITE_` variable. |
+| `assistant_unavailable` / 503 | Confirm the host's runtime `GEMINI_API_KEY`, then restart Vite, recreate the Compose container, redeploy Vercel, or save/deploy the Cloudflare runtime secret in the appropriate Production/Preview environment. Never put the key in a `VITE_` variable. |
 | Rate-limit response | Wait and retry; the app applies a small per-instance limit and Google also enforces project/model quotas. |
 | No source or “cannot verify” answer | The question may be outside public-service scope, or readable official evidence may be insufficient. Add the service or agency name, or check official sources directly. |
 | Government pages could not be read | Direct official-page reads and landing-page recovery failed. Retry later; no failed-page citation is displayed. Some sites block automated readers. |
